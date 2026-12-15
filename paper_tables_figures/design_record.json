@@ -1,0 +1,245 @@
+{
+ "kind": "paper_design_record_v1",
+ "role": "paper design",
+ "name": "design of the noise maps and the noise test: 8 noise realisations per row of the noise maps and 50 Gaussian realisations in the noise test",
+ "noise_maps": {
+  "note": "Rows of the noise maps (Table V, Figure 2 and the restricted-prior column): each mass pair, neutron-star signal (median EOS, draw 1393, NSlow against PBHlow) and black-hole signal (PBHlow against NSlow), one run pair per noise seed.",
+  "option_expected_seeds": "1-4,17-20",
+  "rows": [
+   {
+    "m1": 0.5,
+    "m2": 0.3,
+    "signal": "NS",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.5,
+    "m2": 0.3,
+    "signal": "PBH",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.5,
+    "m2": 0.5,
+    "signal": "NS",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.5,
+    "m2": 0.5,
+    "signal": "PBH",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.8,
+    "m2": 0.4,
+    "signal": "NS",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.8,
+    "m2": 0.4,
+    "signal": "PBH",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.7,
+    "m2": 0.5,
+    "signal": "NS",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.7,
+    "m2": 0.5,
+    "signal": "PBH",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.6,
+    "m2": 0.6,
+    "signal": "NS",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "m1": 0.6,
+    "m2": 0.6,
+    "signal": "PBH",
+    "seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  ]
+ },
+ "noise_test": {
+  "note": "Noise test (Figure 3 and its statistic): both models (PBH with |chi| <= 0.9 and PBHlow, gated) on every Gaussian realisation, every real-noise window and the zero-noise data; the observed value comes from the four observed runs with the same likelihood.",
+  "option_nt_gauss_seeds": "1-50",
+  "gaussian_seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50
+  ],
+  "real_windows_gps": [
+   1267720256,
+   1267721280,
+   1267722304,
+   1267723328,
+   1267726037,
+   1267728085,
+   1267729109,
+   1267730133,
+   1267731157
+  ],
+  "zero_noise_pair": true,
+  "observed_runs": {
+   "count": 4,
+   "models": [
+    "PBH0.9",
+    "PBHlow"
+   ],
+   "sampler_seeds": [
+    20261207,
+    20261208
+   ],
+   "likelihood": "RB"
+  },
+  "models": [
+   "PBH0.9",
+   "PBHlow"
+  ]
+ }
+}

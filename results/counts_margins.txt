@@ -1,0 +1,14 @@
+0.5+0.3 NS   n 8 | rho_th 6: full 6, restricted 6, both 6 | rho_th 7: full 6, restricted 6, both 6 | rho_th 8: full 6, restricted 6, both 6
+0.5+0.3 PBH  n 8 | rho_th 6: full 6, restricted 6, both 6 | rho_th 7: full 6, restricted 6, both 6 | rho_th 8: full 6, restricted 6, both 6
+0.5+0.5 NS   n 8 | rho_th 6: full 2, restricted 2, both 2 | rho_th 7: full 2, restricted 2, both 2 | rho_th 8: full 2, restricted 2, both 2
+0.5+0.5 PBH  n 8 | rho_th 6: full 6, restricted 6, both 6 | rho_th 7: full 6, restricted 6, both 6 | rho_th 8: full 6, restricted 6, both 6
+0.8+0.4 NS   n 8 | rho_th 6: full 3, restricted 3, both 3 | rho_th 7: full 3, restricted 3, both 3 | rho_th 8: full 3, restricted 3, both 3
+0.8+0.4 PBH  n 8 | rho_th 6: full 1, restricted 1, both 1 | rho_th 7: full 1, restricted 1, both 1 | rho_th 8: full 1, restricted 1, both 1
+0.7+0.5 NS   n 8 | rho_th 6: full 4, restricted 4, both 4 | rho_th 7: full 4, restricted 4, both 4 | rho_th 8: full 4, restricted 4, both 4
+0.7+0.5 PBH  n 8 | rho_th 6: full 3, restricted 3, both 3 | rho_th 7: full 3, restricted 3, both 3 | rho_th 8: full 3, restricted 3, both 3
+0.6+0.6 NS   n 8 | rho_th 6: full 2, restricted 2, both 2 | rho_th 7: full 2, restricted 2, both 2 | rho_th 8: full 2, restricted 2, both 2
+0.6+0.6 PBH  n 8 | rho_th 6: full 6, restricted 6, both 6 | rho_th 7: full 6, restricted 6, both 6 | rho_th 8: full 6, restricted 6, both 6
+counted realisations 80; rows where a restricted count differs from the full count: none
+smallest |ln B + Delta - 3|: 0.1094 (0.8+0.4 NS, realisation 1, rho_th 6: ln B 3.0623, Delta +0.0471, restricted ln B 3.1094)
+smallest |ln B - 3|: 0.0484 (0.6+0.6 PBH, realisation 2, ln B 3.0484)
+the five smallest |ln B + Delta - 3|: [('0.1094', '0.8+0.4 NS', 1, '6'), ('0.1104', '0.8+0.4 NS', 1, '7'), ('0.1181', '0.8+0.4 NS', 1, '8'), ('0.1837', '0.6+0.6 NS', 17, '8'), ('0.2183', '0.8+0.4 NS', 2, '6')]

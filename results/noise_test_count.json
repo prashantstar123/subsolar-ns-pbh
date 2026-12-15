@@ -1,0 +1,326 @@
+{
+ "combinations": [
+  {
+   "T_obs": 6.866360710002482,
+   "c": 0,
+   "combination": "wide a with narrow a",
+   "cp95_upper": 0.4857691512008063,
+   "known": true,
+   "m": 18,
+   "mixed": false,
+   "p_high": 0.37254901960784315,
+   "p_low": 0.0196078431372549,
+   "real_noise_at_or_above": {
+    "at_or_above": 0,
+    "stretches": 9,
+    "without_value": 7
+   }
+  },
+  {
+   "T_obs": 6.794505652971566,
+   "c": 0,
+   "combination": "wide a with narrow b",
+   "cp95_upper": 0.4857691512008063,
+   "known": true,
+   "m": 18,
+   "mixed": true,
+   "p_high": 0.37254901960784315,
+   "p_low": 0.0196078431372549,
+   "real_noise_at_or_above": {
+    "at_or_above": 0,
+    "stretches": 9,
+    "without_value": 7
+   }
+  },
+  {
+   "T_obs": 6.370724253356457,
+   "c": 0,
+   "combination": "wide b with narrow a",
+   "cp95_upper": 0.4857691512008063,
+   "known": true,
+   "m": 18,
+   "mixed": true,
+   "p_high": 0.37254901960784315,
+   "p_low": 0.0196078431372549,
+   "real_noise_at_or_above": {
+    "at_or_above": 0,
+    "stretches": 9,
+    "without_value": 7
+   }
+  },
+  {
+   "T_obs": 6.2988691963255405,
+   "c": 0,
+   "combination": "wide b with narrow b",
+   "cp95_upper": 0.4857691512008063,
+   "known": true,
+   "m": 18,
+   "mixed": false,
+   "p_high": 0.37254901960784315,
+   "p_low": 0.0196078431372549,
+   "real_noise_at_or_above": {
+    "at_or_above": 0,
+    "stretches": 9,
+    "without_value": 7
+   }
+  }
+ ],
+ "gaussian": {
+  "nt_g001": {
+   "T": -0.6964105619117618,
+   "status": "valid"
+  },
+  "nt_g002": {
+   "T": 0.056433054618537426,
+   "status": "valid"
+  },
+  "nt_g003": {
+   "T": -0.3069119295105338,
+   "status": "valid"
+  },
+  "nt_g004": {
+   "T": -0.8362624747678638,
+   "status": "valid"
+  },
+  "nt_g005": {
+   "T": -0.8921568896621466,
+   "status": "valid"
+  },
+  "nt_g006": {
+   "T": null,
+   "status": "no valid value (wide repeat needed, narrow valid)"
+  },
+  "nt_g007": {
+   "T": 0.5552217736840248,
+   "status": "valid"
+  },
+  "nt_g008": {
+   "T": -1.8122579650953412,
+   "status": "valid"
+  },
+  "nt_g009": {
+   "T": -0.2416096106171608,
+   "status": "valid"
+  },
+  "nt_g010": {
+   "T": 0.0804127985611558,
+   "status": "valid"
+  },
+  "nt_g011": {
+   "T": 0.06439794786274433,
+   "status": "valid"
+  },
+  "nt_g012": {
+   "T": -0.321229494176805,
+   "status": "valid"
+  },
+  "nt_g013": {
+   "T": -0.6861269753426313,
+   "status": "valid"
+  },
+  "nt_g014": {
+   "T": 1.0892034731805325,
+   "status": "valid"
+  },
+  "nt_g015": {
+   "T": -0.3831949383020401,
+   "status": "valid"
+  },
+  "nt_g016": {
+   "T": 2.7201679721474648,
+   "status": "valid"
+  },
+  "nt_g017": {
+   "T": -0.5708912806585431,
+   "status": "valid"
+  },
+  "nt_g018": {
+   "T": -1.3669535806402564,
+   "status": "valid"
+  },
+  "nt_g019": {
+   "T": -0.43694538716226816,
+   "status": "valid"
+  },
+  "nt_g020": {
+   "T": -1.4282140312716365,
+   "status": "valid"
+  },
+  "nt_g021": {
+   "T": -0.4874491384252906,
+   "status": "valid"
+  },
+  "nt_g022": {
+   "T": null,
+   "status": "no valid value (wide valid, narrow missing)"
+  },
+  "nt_g023": {
+   "T": 0.6651495303958654,
+   "status": "valid"
+  },
+  "nt_g024": {
+   "T": 0.06213844381272793,
+   "status": "valid"
+  },
+  "nt_g025": {
+   "T": null,
+   "status": "no valid value (wide valid, narrow missing)"
+  },
+  "nt_g026": {
+   "T": -0.52905557397753,
+   "status": "valid"
+  },
+  "nt_g027": {
+   "T": 0.09787860419601202,
+   "status": "valid"
+  },
+  "nt_g028": {
+   "T": null,
+   "status": "no valid value (wide valid, narrow missing)"
+  },
+  "nt_g029": {
+   "T": 0.12771210260689259,
+   "status": "valid"
+  },
+  "nt_g030": {
+   "T": 0.4365423135459423,
+   "status": "valid"
+  },
+  "nt_g031": {
+   "T": null,
+   "status": "no valid value (wide valid, narrow missing)"
+  },
+  "nt_g032": {
+   "T": -0.7372452700510621,
+   "status": "valid"
+  },
+  "nt_g033": {
+   "T": -0.32654951699078083,
+   "status": "valid"
+  },
+  "nt_g034": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_g035": {
+   "T": -0.1616395302116871,
+   "status": "valid"
+  },
+  "nt_g036": {
+   "T": 0.6989514045417309,
+   "status": "valid"
+  },
+  "nt_g037": {
+   "T": null,
+   "status": "no valid value (wide valid, narrow missing)"
+  },
+  "nt_g038": {
+   "T": null,
+   "status": "no valid value (wide repeat needed, narrow valid)"
+  },
+  "nt_g039": {
+   "T": -0.4065150758251548,
+   "status": "valid"
+  },
+  "nt_g040": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_g041": {
+   "T": null,
+   "status": "no valid value (wide valid, narrow missing)"
+  },
+  "nt_g042": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow valid)"
+  },
+  "nt_g043": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_g044": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_g045": {
+   "T": null,
+   "status": "no valid value (wide repeat needed, narrow valid)"
+  },
+  "nt_g046": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_g047": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_g048": {
+   "T": -0.024231497198343277,
+   "status": "valid"
+  },
+  "nt_g049": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_g050": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  }
+ },
+ "mode": "count --final",
+ "noise_free": {
+  "T": -0.06396266865102973,
+  "status": "valid"
+ },
+ "quoted": {
+  "c_plus_m": 18,
+  "combination": "wide a with narrow a",
+  "cp95_upper": 0.4857691512008063,
+  "p": 0.37254901960784315
+ },
+ "real_noise": {
+  "nt_r720256": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow valid)"
+  },
+  "nt_r721280": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_r722304": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_r723328": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow valid)"
+  },
+  "nt_r726037": {
+   "T": -0.029595439322292805,
+   "status": "valid"
+  },
+  "nt_r728085": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_r729109": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  },
+  "nt_r730133": {
+   "T": 0.3878142461180687,
+   "status": "valid"
+  },
+  "nt_r731157": {
+   "T": null,
+   "status": "no valid value (wide missing, narrow missing)"
+  }
+ },
+ "run_notes": {},
+ "spread": {
+  "p_high_max": 0.37254901960784315,
+  "p_high_min": 0.37254901960784315,
+  "p_low_min": 0.0196078431372549
+ },
+ "unresolved_or_without_value": 18
+}

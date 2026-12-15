@@ -1,0 +1,257 @@
+{
+ "identity": {
+  "inputs": {
+   "code_sha256": "51d3c1174520a7c3bbf5d554bf200f774b50ea11089630e8964923d74f36248a",
+   "eos_indexed_sha256": null,
+   "fastlike_sha256": {
+    "fastlike_check_v1.py": "b46f2a1e3f1fc05f97d35290f1b0a0ce393dbd0ba252f25ea703340e98d79a5d",
+    "fastlike_v3.py": "f2fd153aa413af86b9e4c785a5b64f774153cd314219d1ed369f8d1afb03ccd9"
+   },
+   "noise_test": {
+    "params_sha256": "5cef3f55a8a660aba09fb8b4ca19dbf3ab799ee1ed12b5d74fd31cc30d7369f9",
+    "windows_json_sha256": "591355def60e959075b0a3a8d1d5961c8d72dc94ec902a91e6fd0365591a12ec"
+   },
+   "psd_sha256": {
+    "H1": "3a5c5b898c2e413b763eb8fe21fad11c7dc58e04c62df3b13d07747cf8ebd478",
+    "L1": "20e8bf77ab24fa1edab1f67592ee225420d9e964aa7330e6e4571823fcb39461",
+    "V1": "d54474a14ea8dddfaf4a4b796ce00e3548aae57b6d1c764148eefd5d407a0146"
+   },
+   "strain_sha256": {
+    "H1": {
+     "H-H1_GWOSC_O3b_4KHZ_R1-1267724288-4096.hdf5": "2485d3bc888708168fdeb2553829d35266d71a3df7fa6632859c55dad726fb2c"
+    },
+    "L1": {
+     "L-L1_GWOSC_O3b_4KHZ_R1-1267724288-4096.hdf5": "7ee50ac98488467cf36167515b398bb6819057d842177ac47a69c03c04111e12"
+    },
+    "V1": {
+     "V-V1_GWOSC_O3b_4KHZ_R1-1267724288-4096.hdf5": "b6238afdd7d305a5385e65a71a627cee8d3ef02ce3d997023c4751e55c6fbcbb"
+    }
+   },
+   "table_sha256": null
+  },
+  "schema": "ssm_pe_h5_gated_seed_v3 run identity 1",
+  "settings": {
+   "bilby_incorrect_psd_normalization": "",
+   "check_point_delta_t": 900,
+   "dmax": 300.0,
+   "dmin": 5.0,
+   "dquadmon_kappa1": null,
+   "dur": 1024,
+   "fast_likelihood_v12": {
+    "check": "fastlike_check_v1",
+    "module": "fastlike_v3",
+    "note": "exact: every likelihood value equal to bilby RelativeBinningGravitationalWaveTransient; added after the default seed, so the seed is that of the same v11 configuration",
+    "startup_points": {
+     "around_fiducial": 50,
+     "prior_transform": 150
+    },
+    "tolerance": 1e-09,
+    "waveform": "bit-identical to the code source at every check point"
+   },
+   "flo": 25.0,
+   "fmax": 1600.0,
+   "fs": 4096.0,
+   "gate_half_width": 1.0,
+   "gate_shape": "inverse Tukey: zero within the half-width, cosine taper over the taper width",
+   "gate_taper": 0.5,
+   "gates": {
+    "H1": [
+     425.25,
+     425.75,
+     426.25,
+     447.25,
+     795.75,
+     796.25,
+     796.75,
+     797.25,
+     797.75,
+     798.25,
+     798.75,
+     799.25,
+     799.75,
+     800.25,
+     800.75,
+     801.25,
+     801.75,
+     802.25,
+     802.75,
+     803.25,
+     803.75,
+     804.25,
+     804.75,
+     805.25,
+     805.75
+    ],
+    "L1": [
+     135.25
+    ]
+   },
+   "highpass": "Butterworth order 8, 15 Hz, sosfiltfilt",
+   "isco_taper": true,
+   "kappa1": null,
+   "likelihood": "RelativeBinningGravitationalWaveTransient (bilby 2.8.1), phase marginalised, epsilon 0.005, chi 1, fiducial = the SSM_RB_FIDUCIAL point (moved like the injection in noise-test real mode), source src_pbh at the bin edges (analysis band [FLO, FMAX] for the fiducial waveform), distance sampled (UniformSourceFrame, Planck15)",
+   "likelihood_rb": {
+    "chi": 1,
+    "epsilon": 0.005,
+    "fiducial_file_sha256": "5cef3f55a8a660aba09fb8b4ca19dbf3ab799ee1ed12b5d74fd31cc30d7369f9",
+    "fiducial_model": "PBHlow",
+    "fiducial_parameters": {
+     "chi_1": 0.021329801262305655,
+     "chi_2": 0.04964957111663116,
+     "chirp_mass": 0.35195937199976607,
+     "dec": -0.6617974104939846,
+     "geocent_time": 1267727058.972101,
+     "luminosity_distance": 79.72739627412793,
+     "mass_ratio": 0.677556079278094,
+     "phase": 0.0,
+     "psi": 1.562503183336042,
+     "ra": 3.8531473191760597,
+     "theta_jn": 0.9256288861695214
+    },
+    "fiducial_parameters_file": {
+     "chi_1": 0.021329801262305655,
+     "chi_2": 0.04964957111663116,
+     "chirp_mass": 0.35195937199976607,
+     "dec": -0.6617974104939846,
+     "geocent_time": 1267725970.972101,
+     "luminosity_distance": 79.72739627412793,
+     "mass_ratio": 0.677556079278094,
+     "phase": 0.0,
+     "psi": 1.562503183336042,
+     "ra": 3.773809097730183,
+     "theta_jn": 0.9256288861695214
+    },
+    "fiducial_time_shift_s": 1088,
+    "likelihood": "RB"
+   },
+   "mass_prior": "UniformInComponentsChirpMass, UniformInComponentsMassRatio",
+   "maxmcmc": 500000,
+   "mc_hi": 0.357,
+   "mc_lo": 0.349,
+   "model": "PBH",
+   "naccept": 60,
+   "nlive": 250,
+   "noise_test": {
+    "gps": 1267726037,
+    "kind": "real"
+   },
+   "noise_test_detail": {
+    "gate_rule": {
+     "bands": [
+      [
+       25,
+       40
+      ],
+      [
+       40,
+       60
+      ],
+      [
+       60,
+       100
+      ],
+      [
+       100,
+       200
+      ],
+      [
+       200,
+       500
+      ]
+     ],
+     "bin_s": 0.5,
+     "gate_half_width_s": 1.0,
+     "gate_taper_s": 0.5,
+     "threshold": 20.0
+    },
+    "gates_source": "window JSON",
+    "injection_fit_model": "PBHlow",
+    "injection_model": "black-hole branch of src: TaylorF2 (binary_neutron_star_frequency_sequence), Lambda = 0, dQuadMon = 0, tanh taper at f_ISCO, on [FLO, FMAX]; bilby InterferometerList.inject_signal in the frequency domain after the noise is complete",
+    "injection_parameters": {
+     "chi_1": 0.021329801262305655,
+     "chi_2": 0.04964957111663116,
+     "chirp_mass": 0.35195937199976607,
+     "dec": -0.6617974104939846,
+     "geocent_time": 1267727058.972101,
+     "luminosity_distance": 79.72739627412793,
+     "mass_ratio": 0.677556079278094,
+     "phase": 0.0,
+     "psi": 1.562503183336042,
+     "ra": 3.8531473191760597,
+     "theta_jn": 0.9256288861695214
+    },
+    "injection_parameters_file": {
+     "chi_1": 0.021329801262305655,
+     "chi_2": 0.04964957111663116,
+     "chirp_mass": 0.35195937199976607,
+     "dec": -0.6617974104939846,
+     "geocent_time": 1267725970.972101,
+     "luminosity_distance": 79.72739627412793,
+     "mass_ratio": 0.677556079278094,
+     "phase": 0.0,
+     "psi": 1.562503183336042,
+     "ra": 3.773809097730183,
+     "theta_jn": 0.9256288861695214
+    },
+    "mode": "real",
+    "noise": "GWOSC strain of the window on [t0 - 64, t0 + DUR + 64) from its 4096-s files, then the v3 lines (15-Hz high-pass, crop to [t0, t0 + DUR), gates, Tukey roll-off, FFT); spectra work_rn_128s_v5/<t0>/ (expected sha256)",
+    "onsource_start": 1267724949,
+    "onsource_trig": 1267725971.0234,
+    "schema": "ssm_pe_h5_gated_seed_v4_noisetest NT 1",
+    "sky": "earthfixed",
+    "spectra_key": "work_rn_128s_v5",
+    "strain_files": {
+     "H1": [
+      "H-H1_GWOSC_O3b_4KHZ_R1-1267724288-4096.hdf5"
+     ],
+     "L1": [
+      "L-L1_GWOSC_O3b_4KHZ_R1-1267724288-4096.hdf5"
+     ],
+     "V1": [
+      "V-V1_GWOSC_O3b_4KHZ_R1-1267724288-4096.hdf5"
+     ]
+    },
+    "window_shift_s": 1088,
+    "window_t0": 1267726037
+   },
+   "npool": 15,
+   "q_max": 1.0,
+   "q_min": 0.125,
+   "rolloff": 0.4,
+   "sample": "acceptance-walk",
+   "sampler": "dynesty",
+   "seed": 914510393,
+   "speedups_v9": {
+    "distance_marginalization": true,
+    "note": "exact for black holes: distance marginalised with bilby's lookup table over the same UniformSourceFrame prior; sky sampled as zenith/azimuth in the H1-L1 frame (isotropic) and time at H1 (uniform, same width)",
+    "sky_frame": "H1L1",
+    "time_reference": "H1"
+   },
+   "spin_bound": 0.9,
+   "spin_prior": "AlignedSpin, a uniform on [0, spin_bound]",
+   "start": 1267726037,
+   "t0": 1267724288,
+   "time_prior": "trig +- 0.1 s",
+   "trig": 1267727059.0234,
+   "z_table": {
+    "cosmology": "Planck15",
+    "method": "bilby luminosity_distance_to_redshift at the nodes, linear interpolation, error outside",
+    "nodes": 2951
+   }
+  },
+  "versions": {
+   "astropy": "8.0.1",
+   "bilby": "2.8.1",
+   "dynesty": "3.1.0",
+   "h5py": "3.16.0",
+   "lal": "7.7.1",
+   "lalsimulation": "6.2.1",
+   "numpy": "2.2.6",
+   "python": "3.11.15",
+   "scipy": "1.13.1"
+  }
+ },
+ "label": "ssm_v3nt_real_t1267726037_PBH_chi0.9_isco_rbe0.005_fmax1600_mUIC_dl5-300_gated04187e_seed914510393_nl250_id2ec622e5d2a5",
+ "repeat_key": "02c661e8d40a",
+ "run_id": "2ec622e5d2a5"
+}

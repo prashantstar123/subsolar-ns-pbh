@@ -1,0 +1,29 @@
+{
+ "kind": "restricted_prior_validate_inputs",
+ "created": "2026-12-15 16:39:18 KST",
+ "code_sha256": "292326e590ff2d82e304c2c4e1c30532ae7b4c76042e464507789c3ced426752",
+ "python": "bin/python",
+ "python_version": "3.11.15",
+ "thread_env": {
+  "OMP_NUM_THREADS": "2",
+  "OPENBLAS_NUM_THREADS": "2",
+  "MKL_NUM_THREADS": "2"
+ },
+ "rb_dirs": [
+  "analysis/restricted_prior_lines_noise_maps",
+  "final_build_20261215_v3/mbrep"
+ ],
+ "t4_summary": "summary_20261215_112606/restricted_prior_decision_map.json",
+ "t4_summary_sha256": "222edb9b1ff83a04171676923122b7062e2c76bdc741bcd8c76f0cbae39f9f12",
+ "counts": {
+  "prior_records": 20,
+  "fractions_checked": 1335,
+  "prior_files_checked": 20,
+  "posterior_lines": 181,
+  "rb_dirs_without_prior_records": 1,
+  "t4_runs": 122
+ },
+ "failures": [],
+ "undefined": [],
+ "status": "ALL PASS"
+}

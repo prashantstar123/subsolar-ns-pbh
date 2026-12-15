@@ -1,0 +1,4275 @@
+{
+ "kind": "restricted_noisemap_summary_v2",
+ "builder": "restricted_prior_table5.py",
+ "created": "2026-12-15 16:39:27",
+ "rows": [
+  {
+   "pair": "0.5 + 0.3",
+   "m1": 0.5,
+   "m2": 0.3,
+   "signal": "NS",
+   "num": "NSlow",
+   "den": "PBHlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    1.4282841163742592,
+    7.057656101938159,
+    8.904167777584568,
+    3.9675839155771797,
+    7.056002035933389,
+    0.13822052810793295,
+    3.897725736006093,
+    6.213324580935177
+   ],
+   "delta": {
+    "6": [
+     0.10507953735783904,
+     0.29891157380629974,
+     0.1859426335749319,
+     0.10283212079374593,
+     0.11806574139873671,
+     0.06838597400372493,
+     0.17884016556215077,
+     0.25591146158775224
+    ],
+    "7": [
+     0.12243532791079925,
+     0.707934001217069,
+     0.45861386622196587,
+     0.1193124924443758,
+     0.21230931528134445,
+     0.003967106042190416,
+     0.36608317740031104,
+     0.5765237963840875
+    ],
+    "8": [
+     0.1649553523187075,
+     1.3838605441343805,
+     1.0441087711893413,
+     0.2003751139208383,
+     0.49731716189716124,
+     -0.10008305381793381,
+     0.6935083213657904,
+     1.0997852222763616
+    ]
+   },
+   "prior_files": [
+    "priors/prior_NSinj_NSlow_m0.5_0.3_id1d611da87a91_s7.json",
+    "priors/prior_NSinj_PBHlow_m0.5_0.3_id42e8f3009a56_s7.json"
+   ],
+   "prior_fraction": {
+    "NSlow": {
+     "6": 0.005651300947101945,
+     "7": 0.0036271689071551835,
+     "8": 0.002465013128918059
+    },
+    "PBHlow": {
+     "6": 0.006254427711587337,
+     "7": 0.004016822720266208,
+     "8": 0.0027311803770233623
+    }
+   },
+   "noise_free_lnB": 6.071795279412392,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.16424615101064766,
+     "err_mean": 0.028602947813451664,
+     "median": 0.14845295348044374,
+     "min": 0.06838597400372493,
+     "max": 0.29891157380629974,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.24355200403712018,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.3208973853627679,
+     "err_mean": 0.08746526015889187,
+     "median": 0.28919624634082775,
+     "min": 0.003967106042190416,
+     "max": 0.707934001217069,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.571707670422299,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.6229784291605809,
+     "err_mean": 0.1849516782813415,
+     "median": 0.5954127416314758,
+     "min": -0.10008305381793381,
+     "max": 1.3838605441343805,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 1.1383111896231455,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "NSlow": {
+      "run_id": "1d611da87a91",
+      "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_1d611da87a91",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_e07a6a591cd1_id1d611da87a91/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_1d611da87a91_result.json",
+      "result_sha256": "1bd2ef98f769105fec04e90d74e296399748b8f386a5adc001edd7ae451b1440",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:26"
+     },
+     "PBHlow": {
+      "run_id": "42e8f3009a56",
+      "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_42e8f3009a56",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_7188501abfb5_id42e8f3009a56/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_42e8f3009a56_result.json",
+      "result_sha256": "aa3f31824687eaadadb9f0555687cc5a67458b7bc1e0c43163f739a19323a40f",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:54"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "NSlow": {
+       "run_id": "4481990eff96",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4481990eff96",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_bf8c1fdaf7c9_id4481990eff96/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4481990eff96_result.json",
+       "result_sha256": "4f18ee67602de09e353d9f34791393520e57b3d16f52c6e3ade4700c85114d36",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:55"
+      },
+      "PBHlow": {
+       "run_id": "66bd83844818",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_66bd83844818",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_13d5c2159cff_id66bd83844818/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_66bd83844818_result.json",
+       "result_sha256": "3a628fc1249f1419ce4762377a6805846f0d80a0579b201afe6f87a3490d478f",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:81"
+      }
+     },
+     {
+      "seed": 2,
+      "NSlow": {
+       "run_id": "704fb44fb33b",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_704fb44fb33b",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m05_03_NS_NSlow_n2/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_704fb44fb33b_result.json",
+       "result_sha256": "b3d856c17736a4e700f5a54c119e2df4f1580ef15bea59ae00766b7b654c0b41",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:87"
+      },
+      "PBHlow": {
+       "run_id": "6aa9c9cd068a",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_6aa9c9cd068a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m05_03_NS_PBHlow_n2/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_6aa9c9cd068a_result.json",
+       "result_sha256": "ffd4df8dfc453aa397c2cceae175b6ebf7d0d9d2118cf0ae62aeda8366d7b280",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:83"
+      }
+     },
+     {
+      "seed": 3,
+      "NSlow": {
+       "run_id": "359b2d81ef7f",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_359b2d81ef7f",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_ef59602ceb8d_id359b2d81ef7f/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_359b2d81ef7f_result.json",
+       "result_sha256": "8bb345bebdd6a037b2339d4c137d775334c3eb8bce4047c527243067758fdf0f",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:43"
+      },
+      "PBHlow": {
+       "run_id": "16e0c5235ebd",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_16e0c5235ebd",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_ed4355beef94_id16e0c5235ebd/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_16e0c5235ebd_result.json",
+       "result_sha256": "3afd1aafc468987a6ee078cac173f803b9169fc3cd16822f204cdef8169a896d",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:21"
+      }
+     },
+     {
+      "seed": 4,
+      "NSlow": {
+       "run_id": "d374defffa72",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d374defffa72",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_4f9ca4889c45_idd374defffa72/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d374defffa72_result.json",
+       "result_sha256": "25d710b87311f33d6257ac708da6f77d405ec4cb46ed9400b28da69688a58064",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:151"
+      },
+      "PBHlow": {
+       "run_id": "a1c29e8f6d76",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a1c29e8f6d76",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_d9657c2708e3_ida1c29e8f6d76/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a1c29e8f6d76_result.json",
+       "result_sha256": "b315e4a387e0280add7881704343d14c7b61d728236e6216b850bcd9187d3f90",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:119"
+      }
+     },
+     {
+      "seed": 17,
+      "NSlow": {
+       "run_id": "32807586e62e",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_32807586e62e",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_bd1e89fb40b9_id32807586e62e/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_32807586e62e_result.json",
+       "result_sha256": "b171b40839e61b4031752b50c75b4e1243e7b9cfb575bdd387de315fcecbe6c0",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:42"
+      },
+      "PBHlow": {
+       "run_id": "da0d1da6fed5",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_da0d1da6fed5",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_ff892db5936b_idda0d1da6fed5/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_da0d1da6fed5_result.json",
+       "result_sha256": "49f39c3fd277ddc72222a78fdc0baea91e761fdc9364036df9a564b260387e1b",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:156"
+      }
+     },
+     {
+      "seed": 18,
+      "NSlow": {
+       "run_id": "3ea1c3dc55c6",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_3ea1c3dc55c6",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_7ec2094e6620_id3ea1c3dc55c6/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_3ea1c3dc55c6_result.json",
+       "result_sha256": "640ae687278db8a7610c193920d010518ed2dab77a6d11ae6796e60bcb338bb4",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:49"
+      },
+      "PBHlow": {
+       "run_id": "f6f513b2b3a4",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f6f513b2b3a4",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_81db9d3ffbca_idf6f513b2b3a4/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f6f513b2b3a4_result.json",
+       "result_sha256": "f6b14c337527058564f2ee613b8033a19d00d6ffcf5a12853f776cfa72db3977",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:174"
+      }
+     },
+     {
+      "seed": 19,
+      "NSlow": {
+       "run_id": "a773641038ee",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a773641038ee",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_3233f096cb8b_ida773641038ee/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a773641038ee_result.json",
+       "result_sha256": "2a0fcae439faa096c3259754379d9bdf49bab58c0604fec84eef735f9d336e7d",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:123"
+      },
+      "PBHlow": {
+       "run_id": "c1a687fbe7eb",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c1a687fbe7eb",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_8a6704af0a84_idc1a687fbe7eb/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c1a687fbe7eb_result.json",
+       "result_sha256": "0e4f50ff423571e210cef09147564372e64e79f269c91dd543e5224802a7a69e",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:137"
+      }
+     },
+     {
+      "seed": 20,
+      "NSlow": {
+       "run_id": "5322d2ab2678",
+       "label": "fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5322d2ab2678",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.3_chi0.0_snr9_a31ab5fec83f_id5322d2ab2678/fast_NSinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5322d2ab2678_result.json",
+       "result_sha256": "25ec8e51e64e2396cc53c6906c7ab8b5b1151d41d5b688bde7e107861c024e71",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:66"
+      },
+      "PBHlow": {
+       "run_id": "261f209431f3",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_261f209431f3",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_83d782029b36_id261f209431f3/fast_NSinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_261f209431f3_result.json",
+       "result_sha256": "e111c92706720545e767016de39a5069f4686a1a91a0246bef1298db3f02a90e",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:36"
+      }
+     }
+    ],
+    "prior_files": {
+     "NSlow": {
+      "file": "priors/prior_NSinj_NSlow_m0.5_0.3_id1d611da87a91_s7.json",
+      "run_id": "1d611da87a91",
+      "setup_key": "1a668ab5ab44c081",
+      "how": "made from the selected zero-noise run 1d611da87a91"
+     },
+     "PBHlow": {
+      "file": "priors/prior_NSinj_PBHlow_m0.5_0.3_id42e8f3009a56_s7.json",
+      "run_id": "42e8f3009a56",
+      "setup_key": "7a576450ccdc95a6",
+      "how": "made from the selected zero-noise run 42e8f3009a56"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.5 + 0.3",
+   "m1": 0.5,
+   "m2": 0.3,
+   "signal": "PBH",
+   "num": "PBHlow",
+   "den": "NSlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    -2.057310731680838,
+    8.701062695130439,
+    1.3173749312417407,
+    5.376146590923204,
+    4.314945371481299,
+    5.095470250922052,
+    9.484983276035596,
+    5.3827871395616445
+   ],
+   "delta": {
+    "6": [
+     -0.11819245950391899,
+     -0.03695217801315298,
+     -0.10072558411494725,
+     -0.06575659730812955,
+     -0.08919599570272485,
+     0.45776998369112665,
+     -0.10051512542738283,
+     -0.08221111995263719
+    ],
+    "7": [
+     -0.16723789603116668,
+     0.19424593296769554,
+     -0.09361672264067167,
+     0.07553318054353131,
+     -0.031554622754459416,
+     1.0489813487867425,
+     -0.08796172045986062,
+     0.013828098757143081
+    ],
+    "8": [
+     -0.26201935815235,
+     0.7290611238305491,
+     -0.0546954157936943,
+     0.40912962808544506,
+     0.12028800829453168,
+     1.8157088035294713,
+     0.0015192683201741275,
+     0.2807034120716674
+    ]
+   },
+   "prior_files": [
+    "priors/prior_PBHinj_PBHlow_m0.5_0.3_id64af9368476d_s7.json",
+    "priors/prior_PBHinj_NSlow_m0.5_0.3_id009e74cf3997_s7.json"
+   ],
+   "prior_fraction": {
+    "PBHlow": {
+     "6": 0.006254427711587337,
+     "7": 0.004016822720266208,
+     "8": 0.0027311803770233623
+    },
+    "NSlow": {
+     "6": 0.005651300947101945,
+     "7": 0.0036271689071551835,
+     "8": 0.002465013128918059
+    }
+   },
+   "noise_free_lnB": 6.539790242254236,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": -0.016972384541470875,
+     "err_mean": 0.06838327410549384,
+     "median": -0.08570355782768102,
+     "min": -0.11819245950391899,
+     "max": 0.45776998369112665,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.05305305151779294,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.11902719989611926,
+     "err_mean": 0.13862304995695698,
+     "median": -0.008863261998658167,
+     "min": -0.16723789603116668,
+     "max": 1.0489813487867425,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.39558497160059414,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.3799619337732243,
+     "err_mean": 0.2316732118261434,
+     "median": 0.20049571018309953,
+     "min": -0.26201935815235,
+     "max": 1.8157088035294713,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.9801622014800788,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "PBHlow": {
+      "run_id": "64af9368476d",
+      "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_64af9368476d",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_3a3dd2746bff_id64af9368476d/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_64af9368476d_result.json",
+      "result_sha256": "94d9722249ed1bc3acbdcdf711270d502b18d41191346d9d757351e8488a6e2d",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:80"
+     },
+     "NSlow": {
+      "run_id": "009e74cf3997",
+      "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_009e74cf3997",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_6100148a85e4_id009e74cf3997/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_009e74cf3997_result.json",
+      "result_sha256": "8dc3da259c7fb55a8f57b1e7517f4972cc803b0a24fafdfef7473bb0b8b39836",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:3"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "PBHlow": {
+       "run_id": "3ebe3d4be6b9",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_3ebe3d4be6b9",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_ed8752d644af_id3ebe3d4be6b9/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_3ebe3d4be6b9_result.json",
+       "result_sha256": "3c1b24b2c0fe83f58eac6cb8840200135eae143bb6f086cf44efaf7bdd49547e",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:50"
+      },
+      "NSlow": {
+       "run_id": "192722eae2f7",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_192722eae2f7",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_e7953799f607_id192722eae2f7/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_192722eae2f7_result.json",
+       "result_sha256": "06189fe1211b070d659fd20c1cf931427167ec78b0f2a7bc8e9f617641535afa",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:24"
+      }
+     },
+     {
+      "seed": 2,
+      "PBHlow": {
+       "run_id": "faa681f9fe28",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_faa681f9fe28",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m05_03_PBH_PBHlow_n2/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_faa681f9fe28_result.json",
+       "result_sha256": "bc0f6a16e004c8468a0c8c56e616d0d489d42c37e39dff10cf1d1d8de10efc3a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:179"
+      },
+      "NSlow": {
+       "run_id": "6fb5b44397f4",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_6fb5b44397f4",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m05_03_PBH_NSlow_n2/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_6fb5b44397f4_result.json",
+       "result_sha256": "2d71af412c5b67e98dc472e4133fc71e6e4cf39782a23b5323854c3b41d43194",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:88"
+      }
+     },
+     {
+      "seed": 3,
+      "PBHlow": {
+       "run_id": "2332d041a691",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_2332d041a691",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_91c9a55f43db_id2332d041a691/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_2332d041a691_result.json",
+       "result_sha256": "af2b15860085994ddd193bef4ad959a18e4b3b2f9aa12762a328a668ed437786",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:35"
+      },
+      "NSlow": {
+       "run_id": "656dcec0d9cb",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_v14_656dcec0d9cb",
+       "likelihood": "MB",
+       "code": "subsolar_injection.py",
+       "used_in": "Table V (designated multibanded replacement of 72ffc16b0f82)",
+       "result": "runs/v15_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_a79cf8972851_id656dcec0d9cb/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_v14_656dcec0d9cb_result.json",
+       "result_sha256": "91327c2fbc9669990615550b7dbef3dfd2d9e79972025a034b7017469301e993",
+       "result_sha256_from": "collector output",
+       "line": "mbrep/posterior_lines.jsonl:1"
+      }
+     },
+     {
+      "seed": 4,
+      "PBHlow": {
+       "run_id": "9569c134a8d2",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_9569c134a8d2",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_7cd372fa57c2_id9569c134a8d2/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_9569c134a8d2_result.json",
+       "result_sha256": "f57ed9de54f00e33774693f2ef1b067d872b5809a3bf9182c8f53f6709597bf2",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:110"
+      },
+      "NSlow": {
+       "run_id": "34e8150c423c",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_34e8150c423c",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_4231af092b13_id34e8150c423c/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_34e8150c423c_result.json",
+       "result_sha256": "575cf823f1ea141a2498a6e7d298022a37feacdaad0370fdaceec87cd63f397c",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:44"
+      }
+     },
+     {
+      "seed": 17,
+      "PBHlow": {
+       "run_id": "29e42f1f877b",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_29e42f1f877b",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_9614786d53ac_id29e42f1f877b/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_29e42f1f877b_result.json",
+       "result_sha256": "8324390bc27f1e62700a459af544e827f3d14095ae13b024cec332264f7b4cc8",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:40"
+      },
+      "NSlow": {
+       "run_id": "3f321702ce96",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_3f321702ce96",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_493ad7a5e1a4_id3f321702ce96/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_3f321702ce96_result.json",
+       "result_sha256": "575dc70a4adbf94907e3bab76c56afb5c6ad6db485df7c46ae8dd3cc7c77e8b6",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:52"
+      }
+     },
+     {
+      "seed": 18,
+      "PBHlow": {
+       "run_id": "b5d69f269e72",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_b5d69f269e72",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_5d7f3cc903b0_idb5d69f269e72/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_b5d69f269e72_result.json",
+       "result_sha256": "47bf2e9fb3723ed1a1fd08de2355eb2d6ba2157a621003e252deedefa7a1fa05",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:132"
+      },
+      "NSlow": {
+       "run_id": "623427643274",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_623427643274",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_492131b9518d_id623427643274/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_623427643274_result.json",
+       "result_sha256": "98d21501da6bf8785a68f821f820125eb850013603954fdee44f131ce9f31357",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:79"
+      }
+     },
+     {
+      "seed": 19,
+      "PBHlow": {
+       "run_id": "e8a0b58f49d9",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e8a0b58f49d9",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_699239bdff17_ide8a0b58f49d9/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e8a0b58f49d9_result.json",
+       "result_sha256": "c850073ed7010d9eb2a611a96818a536c82ec4777975029587681cfdd228f592",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:166"
+      },
+      "NSlow": {
+       "run_id": "b5a321c8ae96",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_b5a321c8ae96",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_97d08948584e_idb5a321c8ae96/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_b5a321c8ae96_result.json",
+       "result_sha256": "3f09c759fc122f58abbb7e433ef609dfefef06c4597e77e85dcd7ae3ecee4bc3",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:131"
+      }
+     },
+     {
+      "seed": 20,
+      "PBHlow": {
+       "run_id": "fa008bce08c2",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_fa008bce08c2",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9_85dc11157436_idfa008bce08c2/fast_PBHinj_PBHlowrec_m0.5_0.3_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_fa008bce08c2_result.json",
+       "result_sha256": "2dda06876330da43b42e31be6b6f849e568487d0d0c849673a1a938a86c29ff1",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:178"
+      },
+      "NSlow": {
+       "run_id": "679c7f663054",
+       "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_679c7f663054",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_b697c1b0323b_id679c7f663054/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_679c7f663054_result.json",
+       "result_sha256": "483913a9a8887149720e123128d054399250fe025415b0e96085d4c1838326b4",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:82"
+      }
+     }
+    ],
+    "prior_files": {
+     "PBHlow": {
+      "file": "priors/prior_PBHinj_PBHlow_m0.5_0.3_id64af9368476d_s7.json",
+      "run_id": "64af9368476d",
+      "setup_key": "81b0a1654e175f31",
+      "how": "made from the selected zero-noise run 64af9368476d"
+     },
+     "NSlow": {
+      "file": "priors/prior_PBHinj_NSlow_m0.5_0.3_id009e74cf3997_s7.json",
+      "run_id": "009e74cf3997",
+      "setup_key": "1c59f87a1c045ac4",
+      "how": "made from the selected zero-noise run 009e74cf3997"
+     }
+    },
+    "registered_replacement": {
+     "run_id": "656dcec0d9cb",
+     "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_v14_656dcec0d9cb",
+     "seed": 3,
+     "hypothesis": "NSlow",
+     "replaces": "72ffc16b0f82",
+     "replacement_record": "multibanded_repeat/multibanded_replacement.json",
+     "replacement_record_sha256": "c97ebefbbd2d63fb6d12d60620c2915dde6fb4f1e10ccded55450c3d8011becb",
+     "data_key": "7f050fdfa053",
+     "prior_file": "priors/prior_PBHinj_NSlow_m0.5_0.3_id009e74cf3997_s7.json",
+     "prior_rule": "v2: the row's prior file of this signal, masses and hypothesis, made from a run with the repeat's full physical setup",
+     "line_present": true,
+     "line_setup_key": "d09ae17f996389ba",
+     "setup_key_used": "1c59f87a1c045ac4"
+    },
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.5 + 0.5",
+   "m1": 0.5,
+   "m2": 0.5,
+   "signal": "NS",
+   "num": "NSlow",
+   "den": "PBHlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    1.6116602041596426,
+    6.147886822837332,
+    2.157435495397788,
+    2.290219138100422,
+    2.1358629819948334,
+    2.4668803850095173,
+    1.722781619132462,
+    5.524050532279315
+   ],
+   "delta": {
+    "6": [
+     0.2688013226591375,
+     0.1072376454991737,
+     0.05847918195795465,
+     0.062490289170955116,
+     0.05882193967031668,
+     0.05862099275000432,
+     0.06561472929061196,
+     0.07022304112548916
+    ],
+    "7": [
+     0.49240132186868113,
+     0.27626400818049124,
+     0.06183712306960043,
+     0.090023420715033,
+     0.06444963074921173,
+     0.06273271605564634,
+     0.10502748692656816,
+     0.1427693765715965
+    ],
+    "8": [
+     0.7729192668734028,
+     0.6405480029973418,
+     0.08652158827715617,
+     0.17850843756573642,
+     0.08960296658600697,
+     0.08372775073285688,
+     0.21417399409243387,
+     0.37164537900750005
+    ]
+   },
+   "prior_files": [
+    "priors/prior_NSinj_NSlow_m0.5_0.5_id4653bfc25ce2_s7.json",
+    "priors/prior_NSinj_PBHlow_m0.5_0.5_idb23993dc2970_s7.json"
+   ],
+   "prior_fraction": {
+    "NSlow": {
+     "6": 0.010985467231106844,
+     "7": 0.007083012926859803,
+     "8": 0.004830767490900088
+    },
+    "PBHlow": {
+     "6": 0.011645309457054245,
+     "7": 0.007511759483280294,
+     "8": 0.005124937541206532
+    }
+   },
+   "noise_free_lnB": 4.420517498703049,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.09378614276545538,
+     "err_mean": 0.025650535925352644,
+     "median": 0.06405250923078354,
+     "min": 0.05847918195795465,
+     "max": 0.2688013226591375,
+     "n_strong_restricted": 2,
+     "n_strong_both": 2,
+     "n_strong_full": 2,
+     "noise_free_delta": 0.14158443051663916,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.16193813551710357,
+     "err_mean": 0.05352239995801328,
+     "median": 0.09752545382080058,
+     "min": 0.06183712306960043,
+     "max": 0.49240132186868113,
+     "n_strong_restricted": 2,
+     "n_strong_both": 2,
+     "n_strong_full": 2,
+     "noise_free_delta": 0.3654744429672805,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.3047059232665544,
+     "err_mean": 0.09480444183435366,
+     "median": 0.19634121582908515,
+     "min": 0.08372775073285688,
+     "max": 0.7729192668734028,
+     "n_strong_restricted": 2,
+     "n_strong_both": 2,
+     "n_strong_full": 2,
+     "noise_free_delta": 0.7773830367867021,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "NSlow": {
+      "run_id": "4653bfc25ce2",
+      "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4653bfc25ce2",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_d358bec5294f_id4653bfc25ce2/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4653bfc25ce2_result.json",
+      "result_sha256": "b4a5ddef8e08473b47188e05824768a68b8bba450d734eaa6cda35769c052ec6",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:57"
+     },
+     "PBHlow": {
+      "run_id": "b23993dc2970",
+      "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_b23993dc2970",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_973695044982_idb23993dc2970/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_b23993dc2970_result.json",
+      "result_sha256": "39277955540833f0a35a5593f27fb8d80e33a277070d315b09957399dd912a32",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:129"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "NSlow": {
+       "run_id": "a573e3a31262",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a573e3a31262",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_1e83a75551b3_ida573e3a31262/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a573e3a31262_result.json",
+       "result_sha256": "8cb14b5c4667749241730300b3512ceadab64ff6a0ba874fb92a32d24b020523",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:121"
+      },
+      "PBHlow": {
+       "run_id": "824148e8a0c1",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_824148e8a0c1",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_0c117dc46d7f_id824148e8a0c1/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_824148e8a0c1_result.json",
+       "result_sha256": "88c0b25be43e950731be6743693b2a218c49ee588d35ea6f6600d36fd98a4e33",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:98"
+      }
+     },
+     {
+      "seed": 2,
+      "NSlow": {
+       "run_id": "53f758d07ef0",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_53f758d07ef0",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m05_05_NS_NSlow_n2/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_53f758d07ef0_result.json",
+       "result_sha256": "549bb42816349d24285634c6cde3da33fc24c5134800d7558f69951dc181c4fc",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:68"
+      },
+      "PBHlow": {
+       "run_id": "cf412c409545",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_cf412c409545",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_022bb8d8720c_idcf412c409545/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_cf412c409545_result.json",
+       "result_sha256": "030ecc605ebdf4a4eb8cee1b3f51dd15998eae92ba8efcb49070f1219de862cd",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:148"
+      }
+     },
+     {
+      "seed": 3,
+      "NSlow": {
+       "run_id": "b1265ff97574",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_b1265ff97574",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_f62c85f9afe9_idb1265ff97574/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_b1265ff97574_result.json",
+       "result_sha256": "353068999b939241f9d0a8a0de979787b4b5ef82dff6d9ad97b5e047172eac68",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:128"
+      },
+      "PBHlow": {
+       "run_id": "21b8b4d08777",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_21b8b4d08777",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_6445ccc7275b_id21b8b4d08777/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_21b8b4d08777_result.json",
+       "result_sha256": "f38a20d8707a24fa68f33e860f84fb5b2cb6379c6a7283ac5281e33de58b00fe",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:33"
+      }
+     },
+     {
+      "seed": 4,
+      "NSlow": {
+       "run_id": "7e54a7801c99",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_7e54a7801c99",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_cef37b3a0a11_id7e54a7801c99/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_7e54a7801c99_result.json",
+       "result_sha256": "9add9f6673ef74059f3da5c163ec1211192f29ff610f6a44d72ebfad0ac1ec81",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:97"
+      },
+      "PBHlow": {
+       "run_id": "e0061833aa27",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_e0061833aa27",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_12e2bd260a3e_ide0061833aa27/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_e0061833aa27_result.json",
+       "result_sha256": "5395b2268846cb8a1c7e8843118b4f9ad8f5c32bba227202840756d1fb44e82a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:159"
+      }
+     },
+     {
+      "seed": 17,
+      "NSlow": {
+       "run_id": "9c6c2d57285a",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9c6c2d57285a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_1db603fdde36_id9c6c2d57285a/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9c6c2d57285a_result.json",
+       "result_sha256": "4cbf1c84fb5798bd5b087cbb15670cb1813d9a78d38b46b64cbd521b9be4642d",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:117"
+      },
+      "PBHlow": {
+       "run_id": "c4ca0c7a9e5a",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c4ca0c7a9e5a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_06fab04a021b_idc4ca0c7a9e5a/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c4ca0c7a9e5a_result.json",
+       "result_sha256": "932f8d1a7dc88aa997632eac933f6ffa1118a40213b649083e5625ff45840188",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:139"
+      }
+     },
+     {
+      "seed": 18,
+      "NSlow": {
+       "run_id": "2e6a672ea33a",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_2e6a672ea33a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_5077bd2af15c_id2e6a672ea33a/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_2e6a672ea33a_result.json",
+       "result_sha256": "3a4311883c7ee2c1e10947c4907874a8aad278304042e7ac9a0327aeeaf90125",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:41"
+      },
+      "PBHlow": {
+       "run_id": "fd093430ff05",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_fd093430ff05",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_39865cfc4072_idfd093430ff05/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_fd093430ff05_result.json",
+       "result_sha256": "905b2d3831ec01e0dd3eae9d2f87e378311de9be259fbf69a0ffa521b2d26e16",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:180"
+      }
+     },
+     {
+      "seed": 19,
+      "NSlow": {
+       "run_id": "888544e8681a",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_888544e8681a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_d4de5adb4069_id888544e8681a/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_888544e8681a_result.json",
+       "result_sha256": "d4d96056a55bfaa7fc2e0fa9f51f44b8d5b0a47a15bbd5cfa92f77dd47e224f8",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:101"
+      },
+      "PBHlow": {
+       "run_id": "ece2f503ad98",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ece2f503ad98",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_6fa84e586e00_idece2f503ad98/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ece2f503ad98_result.json",
+       "result_sha256": "39b77032049637e4f599987fad46d6d467f2adf9f65be1c732aea76f6145ac47",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:169"
+      }
+     },
+     {
+      "seed": 20,
+      "NSlow": {
+       "run_id": "0bf8dbb47c66",
+       "label": "fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0bf8dbb47c66",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.5_0.5_chi0.0_snr9_0d6660e3abcf_id0bf8dbb47c66/fast_NSinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0bf8dbb47c66_result.json",
+       "result_sha256": "b1012d8e1669d9cb18bbdee64301bbf8a7ea43d441ecca155ae9e42847677a92",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:16"
+      },
+      "PBHlow": {
+       "run_id": "f7bf294179a6",
+       "label": "fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f7bf294179a6",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_dbad1bd88882_idf7bf294179a6/fast_NSinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f7bf294179a6_result.json",
+       "result_sha256": "c185b09a27b5624dbc022ccedc32fd0ad5563b08fc1ffdc47a6a8a4eacfe3c4f",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:175"
+      }
+     }
+    ],
+    "prior_files": {
+     "NSlow": {
+      "file": "priors/prior_NSinj_NSlow_m0.5_0.5_id4653bfc25ce2_s7.json",
+      "run_id": "4653bfc25ce2",
+      "setup_key": "37401b77fe13bea5",
+      "how": "made from the selected zero-noise run 4653bfc25ce2"
+     },
+     "PBHlow": {
+      "file": "priors/prior_NSinj_PBHlow_m0.5_0.5_idb23993dc2970_s7.json",
+      "run_id": "b23993dc2970",
+      "setup_key": "25a7954fac52ad2c",
+      "how": "made from the selected zero-noise run b23993dc2970"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.5 + 0.5",
+   "m1": 0.5,
+   "m2": 0.5,
+   "signal": "PBH",
+   "num": "PBHlow",
+   "den": "NSlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    7.117885579606233,
+    8.423898411306904,
+    3.454928394756285,
+    1.7033977754632286,
+    7.803036000765598,
+    7.636480880623857,
+    6.7454523308002265,
+    1.6092719221392713
+   ],
+   "delta": {
+    "6": [
+     0.06667478854088316,
+     0.04466518334810754,
+     -0.05360270749162943,
+     0.20840763537024287,
+     0.06045829306071138,
+     0.032324830697433526,
+     -0.057149443218706075,
+     -0.026407917974687223
+    ],
+    "7": [
+     0.3250140951029703,
+     0.250321189619509,
+     -0.03966789817877192,
+     0.502615678369235,
+     0.3043635263260409,
+     0.2735680982738611,
+     -0.04672818454049121,
+     0.02766827378728287
+    ],
+    "8": [
+     0.740394854948927,
+     0.5743258197743017,
+     -0.022046663440461245,
+     0.8758609558219979,
+     0.6980800288553484,
+     0.7268249054832907,
+     0.003006037567277353,
+     0.09969576008623182
+    ]
+   },
+   "prior_files": [
+    "priors/prior_PBHinj_PBHlow_m0.5_0.5_idc79941cc4804_s7.json",
+    "priors/prior_PBHinj_NSlow_m0.5_0.5_idf3a75cf33479_s7.json"
+   ],
+   "prior_fraction": {
+    "PBHlow": {
+     "6": 0.011645309457054245,
+     "7": 0.007511759483280294,
+     "8": 0.005124937541206532
+    },
+    "NSlow": {
+     "6": 0.010985467231106844,
+     "7": 0.007083012926859803,
+     "8": 0.004830767490900088
+    }
+   },
+   "noise_free_lnB": 7.430168246728551,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.03442133279154447,
+     "err_mean": 0.03045265952019665,
+     "median": 0.03849500702277053,
+     "min": -0.057149443218706075,
+     "max": 0.20840763537024287,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.08217057888159562,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.1996443473449545,
+     "err_mean": 0.06995581718100609,
+     "median": 0.26194464394668504,
+     "min": -0.04672818454049121,
+     "max": 0.502615678369235,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.39289235192981486,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.4620177123871142,
+     "err_mean": 0.13116978338341245,
+     "median": 0.6362029243148251,
+     "min": -0.022046663440461245,
+     "max": 0.8758609558219979,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.9195869695253336,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "PBHlow": {
+      "run_id": "c79941cc4804",
+      "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c79941cc4804",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_36dd36ca3add_idc79941cc4804/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c79941cc4804_result.json",
+      "result_sha256": "8b987e05cc1673e07dd757ab301c0726c00aab1589c4472a2562e63383f0bb1b",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:142"
+     },
+     "NSlow": {
+      "run_id": "f3a75cf33479",
+      "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f3a75cf33479",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_2269765f2807_idf3a75cf33479/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f3a75cf33479_result.json",
+      "result_sha256": "fcb5ddce1597bd12aac5801970befae6a269a7745d441479a24346a69c3e22fa",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:172"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "PBHlow": {
+       "run_id": "f3053e58a541",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f3053e58a541",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_34957a73924c_idf3053e58a541/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f3053e58a541_result.json",
+       "result_sha256": "4db7258e3d26a17ab59e2c7c32cf047cb5c03f3db26d8691807155cd0beccc58",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:171"
+      },
+      "NSlow": {
+       "run_id": "7404650fe7df",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_7404650fe7df",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_933aa907b03c_id7404650fe7df/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_7404650fe7df_result.json",
+       "result_sha256": "d56136b9fa4980fb506227c4ccf11714e83bcf370268e6a47506a540c2af752f",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:94"
+      }
+     },
+     {
+      "seed": 2,
+      "PBHlow": {
+       "run_id": "001b4dd14076",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_001b4dd14076",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m05_05_PBH_PBHlow_n2/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_001b4dd14076_result.json",
+       "result_sha256": "b68997a02f070189cfedd626dff66e598f478fe2b4eb1e86ccbc1250173463a6",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:2"
+      },
+      "NSlow": {
+       "run_id": "53bf7e184438",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_53bf7e184438",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m05_05_PBH_NSlow_n2/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_53bf7e184438_result.json",
+       "result_sha256": "b9bca59373de5dbeaf8f6882894b96a7970439aff80ac7e3ffe4f752738e1911",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:67"
+      }
+     },
+     {
+      "seed": 3,
+      "PBHlow": {
+       "run_id": "0606953b8f0b",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0606953b8f0b",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_7364629bb228_id0606953b8f0b/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0606953b8f0b_result.json",
+       "result_sha256": "f80f3238de1a7750be92503253df5d2354e87029501a243194704fd845fa0624",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:8"
+      },
+      "NSlow": {
+       "run_id": "ca28b23d3ead",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_ca28b23d3ead",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_08526df0e3b2_idca28b23d3ead/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_ca28b23d3ead_result.json",
+       "result_sha256": "efafcaa00120de395ca6116b03a014a1ad893b14505eda868f96b5d6424c838a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:144"
+      }
+     },
+     {
+      "seed": 4,
+      "PBHlow": {
+       "run_id": "201579503750",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_201579503750",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_a7a5f65579f2_id201579503750/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_201579503750_result.json",
+       "result_sha256": "1f1a72d80fdcea90776cf8711c2eed49c4faee63b67ef6d36379eff05d6c2495",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:29"
+      },
+      "NSlow": {
+       "run_id": "588fdf2089e2",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_588fdf2089e2",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_75be54d821f2_id588fdf2089e2/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_588fdf2089e2_result.json",
+       "result_sha256": "14ef88347d6c8f9557708aef24b10170b644d184f8fa9d5b751bb476b2832294",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:73"
+      }
+     },
+     {
+      "seed": 17,
+      "PBHlow": {
+       "run_id": "e400ec31bc3d",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e400ec31bc3d",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_d6e28edfd58d_ide400ec31bc3d/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e400ec31bc3d_result.json",
+       "result_sha256": "4329a8fce5a343ec781b110027d22f8146c01d7bb8fc4b3ad09e7638e8c52fbe",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:161"
+      },
+      "NSlow": {
+       "run_id": "94b2c01bc5e6",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_94b2c01bc5e6",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_20a41b004609_id94b2c01bc5e6/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_94b2c01bc5e6_result.json",
+       "result_sha256": "49091e9a615e388267bb37cef910435881faa896be683533e21b78f504908d79",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:109"
+      }
+     },
+     {
+      "seed": 18,
+      "PBHlow": {
+       "run_id": "0047ae45eef5",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0047ae45eef5",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_281e19f34a07_id0047ae45eef5/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0047ae45eef5_result.json",
+       "result_sha256": "97bdee99dde9aa212d1f23dd70ff9458dc7a1c402de30315ce618cb15a9ba095",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:1"
+      },
+      "NSlow": {
+       "run_id": "89d9201fac5c",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_89d9201fac5c",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_4b0e7c27d021_id89d9201fac5c/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_89d9201fac5c_result.json",
+       "result_sha256": "0824eec45f7a56ca0a03cfd67a0f6513969922de2ed00a440036d78d89f6381c",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:103"
+      }
+     },
+     {
+      "seed": 19,
+      "PBHlow": {
+       "run_id": "201b3ccf3dec",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_201b3ccf3dec",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_2a5ab56154df_id201b3ccf3dec/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_201b3ccf3dec_result.json",
+       "result_sha256": "35afed8b44461e3bd9a47a0c1911725c2b3f3cd9e543a54e0a1ac740567f240b",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:30"
+      },
+      "NSlow": {
+       "run_id": "c99d923ba2c1",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c99d923ba2c1",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_ff3e69889c6c_idc99d923ba2c1/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c99d923ba2c1_result.json",
+       "result_sha256": "d91b6908f907121cdb3b889ae27efaabfab7762868146efbc8c9eb469bac015d",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:143"
+      }
+     },
+     {
+      "seed": 20,
+      "PBHlow": {
+       "run_id": "82f443a67748",
+       "label": "fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_82f443a67748",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9_ffff9c3f1cf2_id82f443a67748/fast_PBHinj_PBHlowrec_m0.5_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_82f443a67748_result.json",
+       "result_sha256": "13c411d4cc260f278b2ec89ec12ceb81022e6f4076ea85a035edd6b80f771133",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:99"
+      },
+      "NSlow": {
+       "run_id": "5004450c3170",
+       "label": "fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5004450c3170",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.5_0.5_chi0.0_snr9_1cc6153b5681_id5004450c3170/fast_PBHinj_NSrec_m0.5_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5004450c3170_result.json",
+       "result_sha256": "129087a27680bb2cd5059ecac34a0d2cbe03ef772f73bee710bf5b5feeaf78d0",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:64"
+      }
+     }
+    ],
+    "prior_files": {
+     "PBHlow": {
+      "file": "priors/prior_PBHinj_PBHlow_m0.5_0.5_idc79941cc4804_s7.json",
+      "run_id": "c79941cc4804",
+      "setup_key": "5f6a5c63774b439b",
+      "how": "made from the selected zero-noise run c79941cc4804"
+     },
+     "NSlow": {
+      "file": "priors/prior_PBHinj_NSlow_m0.5_0.5_idf3a75cf33479_s7.json",
+      "run_id": "f3a75cf33479",
+      "setup_key": "4d565b6e1af62f46",
+      "how": "made from the selected zero-noise run f3a75cf33479"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.8 + 0.4",
+   "m1": 0.8,
+   "m2": 0.4,
+   "signal": "NS",
+   "num": "NSlow",
+   "den": "PBHlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    3.06230373834709,
+    3.068112475275095,
+    0.012886595122928668,
+    6.810116084448179,
+    2.5867843531948758,
+    -0.10017878218868148,
+    1.965841804297689,
+    -0.6440186292213923
+   ],
+   "delta": {
+    "6": [
+     0.04708300263033127,
+     0.15017892983746783,
+     0.048026761227788484,
+     0.047131102923800405,
+     0.04733309647655659,
+     0.04701082974491566,
+     0.054105773186839734,
+     -0.10218127568880986
+    ],
+    "7": [
+     0.04805128656583424,
+     0.3581859783329868,
+     0.053255981719581236,
+     0.04937098313165578,
+     0.05234216136943726,
+     0.04768875500744674,
+     0.08593939034604059,
+     -0.27018860885281715
+    ],
+    "8": [
+     0.05581783313200983,
+     0.6834693182566247,
+     0.06646341291237867,
+     0.07189068197114779,
+     0.08683886913862171,
+     0.051283122267126835,
+     0.1639245156900797,
+     -0.48810880392101064
+    ]
+   },
+   "prior_files": [
+    "priors/prior_NSinj_NSlow_m0.8_0.4_id98afc577df14_s7.json",
+    "priors/prior_NSinj_PBHlow_m0.8_0.4_idaf1a3049a537_s7.json"
+   ],
+   "prior_fraction": {
+    "NSlow": {
+     "6": 0.014451343566949519,
+     "7": 0.009337656042514771,
+     "8": 0.006379115661032197
+    },
+    "PBHlow": {
+     "6": 0.015147738445448772,
+     "7": 0.009791384042803697,
+     "8": 0.006691082494508365
+    }
+   },
+   "noise_free_lnB": 3.790166173264609,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.042336027542361265,
+     "err_mean": 0.02419364027451294,
+     "median": 0.0472320997001785,
+     "min": -0.10218127568880986,
+     "max": 0.15017892983746783,
+     "n_strong_restricted": 3,
+     "n_strong_both": 3,
+     "n_strong_full": 3,
+     "noise_free_delta": 0.09579573661593432,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.05308074095252069,
+     "err_mean": 0.059572985949499495,
+     "median": 0.05085657225054652,
+     "min": -0.27018860885281715,
+     "max": 0.3581859783329868,
+     "n_strong_restricted": 3,
+     "n_strong_both": 3,
+     "n_strong_full": 3,
+     "noise_free_delta": 0.24616283558395846,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.08644736868087233,
+     "err_mean": 0.11143053678840845,
+     "median": 0.06917704744176323,
+     "min": -0.48810880392101064,
+     "max": 0.6834693182566247,
+     "n_strong_restricted": 3,
+     "n_strong_both": 3,
+     "n_strong_full": 3,
+     "noise_free_delta": 0.5415792340328309,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "NSlow": {
+      "run_id": "98afc577df14",
+      "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_98afc577df14",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_ce516e985cec_id98afc577df14/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_98afc577df14_result.json",
+      "result_sha256": "d543cf7851b1d3acddec84b4716023ba69159dd4058985b1b950377d7837fa3a",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:114"
+     },
+     "PBHlow": {
+      "run_id": "af1a3049a537",
+      "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_af1a3049a537",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_2bc96a86120a_idaf1a3049a537/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_af1a3049a537_result.json",
+      "result_sha256": "db23f712edd59be8a518b9ef9b2628a722a339bb70aa983c4bdfed5d44c9def3",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:127"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "NSlow": {
+       "run_id": "4ca9d89deb71",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4ca9d89deb71",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_5e7a4438a6ed_id4ca9d89deb71/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4ca9d89deb71_result.json",
+       "result_sha256": "003eac01d48bcb0caeb0fbdfce8c87427bf1be807ca8a2ff8d34ff98384b8edd",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:60"
+      },
+      "PBHlow": {
+       "run_id": "025028fc68e6",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_025028fc68e6",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_c6173173ad70_id025028fc68e6/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_025028fc68e6_result.json",
+       "result_sha256": "633cb90679007b37ff8527f7089ad25358f72ffc1a9e137ec8acc9ef70c7268d",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:4"
+      }
+     },
+     {
+      "seed": 2,
+      "NSlow": {
+       "run_id": "0f18d8d25a8a",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0f18d8d25a8a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m08_04_NS_NSlow_n2/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0f18d8d25a8a_result.json",
+       "result_sha256": "48c53f1e50a7717cc402cc50b5b47b417992189b7c210af3cf2f22df10958eee",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:20"
+      },
+      "PBHlow": {
+       "run_id": "1fa678d26861",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_1fa678d26861",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m08_04_NS_PBHlow_n2/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_1fa678d26861_result.json",
+       "result_sha256": "7b59975c34bbdeca440b702944e26f42b0d5d5337e15c06142b2668165a01090",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:28"
+      }
+     },
+     {
+      "seed": 3,
+      "NSlow": {
+       "run_id": "3da931c71c52",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_3da931c71c52",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_55073cd20b7d_id3da931c71c52/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_3da931c71c52_result.json",
+       "result_sha256": "8a004c8b9307cded6739863b8963b7360d5b727b9840643d72cac178365fb8e3",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:48"
+      },
+      "PBHlow": {
+       "run_id": "f888fafdb12f",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f888fafdb12f",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_a6bedd0dda18_idf888fafdb12f/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f888fafdb12f_result.json",
+       "result_sha256": "dd1748e27485f6cb36da67c7aab6fecdc6e1bd2791af20b0556a2b470c4c6251",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:176"
+      }
+     },
+     {
+      "seed": 4,
+      "NSlow": {
+       "run_id": "03504653cea3",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_03504653cea3",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_672a3b5156c8_id03504653cea3/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_03504653cea3_result.json",
+       "result_sha256": "3ae150a03fd5fc0cc9acfc73b945460e92efc7f7a746c61031ea4908eec1ba34",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:6"
+      },
+      "PBHlow": {
+       "run_id": "4ef5ab723c96",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4ef5ab723c96",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_ea7288404719_id4ef5ab723c96/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4ef5ab723c96_result.json",
+       "result_sha256": "6596dfa58c948892ddb17a460c2656f4cb4c06cb800af57556bda0c5e83cc3c2",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:63"
+      }
+     },
+     {
+      "seed": 17,
+      "NSlow": {
+       "run_id": "6c6956b7324f",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_6c6956b7324f",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_fec5a5916711_id6c6956b7324f/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_6c6956b7324f_result.json",
+       "result_sha256": "5db7007f26d97dba8268a3d255cefc4f5d2f06470a5748f0bdd75d430063017e",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:85"
+      },
+      "PBHlow": {
+       "run_id": "c0dcb3b966b7",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c0dcb3b966b7",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_6f3c38851aac_idc0dcb3b966b7/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c0dcb3b966b7_result.json",
+       "result_sha256": "acf2f97fc3175d811f7fe1e9599ddced9f744b50d23a32999818a325cb3774fa",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:135"
+      }
+     },
+     {
+      "seed": 18,
+      "NSlow": {
+       "run_id": "70d350384f9c",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_70d350384f9c",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_2febb5724e82_id70d350384f9c/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_70d350384f9c_result.json",
+       "result_sha256": "3edae0515473d5866c9dfb6b5f028d4433519a27334f3fb1dfe4103884131175",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:89"
+      },
+      "PBHlow": {
+       "run_id": "5227432dff0c",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5227432dff0c",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_a257aa8e67ba_id5227432dff0c/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5227432dff0c_result.json",
+       "result_sha256": "4db1fa40696adf3e42c2ccbd06bc226ac7578d6c508cc2ef9d9e24502bb1173a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:65"
+      }
+     },
+     {
+      "seed": 19,
+      "NSlow": {
+       "run_id": "6c8a5c4fd491",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_6c8a5c4fd491",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_7c5dd147aea3_id6c8a5c4fd491/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_6c8a5c4fd491_result.json",
+       "result_sha256": "fc68b610e00e05c4d916fa44437b03f4cc602ae6c2e647c5e4f6d1906338b0a0",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:86"
+      },
+      "PBHlow": {
+       "run_id": "e8628ea5bbde",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_e8628ea5bbde",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_1c6e88ee6795_ide8628ea5bbde/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_e8628ea5bbde_result.json",
+       "result_sha256": "cfa3629b4ceba1e10a5246928325275829306742ba5a51a026bfbe31ca125f86",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:165"
+      }
+     },
+     {
+      "seed": 20,
+      "NSlow": {
+       "run_id": "0b223a743665",
+       "label": "fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0b223a743665",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.8_0.4_chi0.0_snr9_c5d664199968_id0b223a743665/fast_NSinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0b223a743665_result.json",
+       "result_sha256": "aa45293bd300c829667495b393c0a55006a1b53dc669b4d00d41115a488a9f7b",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:15"
+      },
+      "PBHlow": {
+       "run_id": "5ebb3352f903",
+       "label": "fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5ebb3352f903",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_269b30d94b3b_id5ebb3352f903/fast_NSinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5ebb3352f903_result.json",
+       "result_sha256": "1c6bbe1b1ea0693256ad3b3cf36e28995c99e744f5c0a02c33000623f9e23b2b",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:75"
+      }
+     }
+    ],
+    "prior_files": {
+     "NSlow": {
+      "file": "priors/prior_NSinj_NSlow_m0.8_0.4_id98afc577df14_s7.json",
+      "run_id": "98afc577df14",
+      "setup_key": "897665116e62595e",
+      "how": "made from the selected zero-noise run 98afc577df14"
+     },
+     "PBHlow": {
+      "file": "priors/prior_NSinj_PBHlow_m0.8_0.4_idaf1a3049a537_s7.json",
+      "run_id": "af1a3049a537",
+      "setup_key": "f0f625925c06ae47",
+      "how": "made from the selected zero-noise run af1a3049a537"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.8 + 0.4",
+   "m1": 0.8,
+   "m2": 0.4,
+   "signal": "PBH",
+   "num": "PBHlow",
+   "den": "NSlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    1.440766620745027,
+    -0.14106510509788706,
+    -2.07685592996512,
+    0.5894900990777145,
+    -0.19276472264384203,
+    5.57523994486408,
+    2.5273295231528046,
+    2.147336697325315
+   ],
+   "delta": {
+    "6": [
+     -0.039489569936246305,
+     -0.04699381118201895,
+     -0.0513441514354005,
+     -0.005023756892213349,
+     -0.053591977740343744,
+     -0.04667851360433861,
+     -0.046743179826189696,
+     -0.04687863205025611
+    ],
+    "7": [
+     0.003112511104680138,
+     -0.04692548579390721,
+     -0.07559082330014455,
+     0.08324312758663233,
+     -0.049484160004968025,
+     -0.04021562648250043,
+     -0.04177566674272537,
+     -0.044627734608081226
+    ],
+    "8": [
+     0.12759010680164362,
+     -0.04546752797782272,
+     -0.14476418490855547,
+     0.22941324620485704,
+     -0.035183683825109835,
+     0.013267344060388986,
+     -0.002961537225981914,
+     -0.028751483237800635
+    ]
+   },
+   "prior_files": [
+    "priors/prior_PBHinj_PBHlow_m0.8_0.4_id74e5fb38e3fd_s7.json",
+    "priors/prior_PBHinj_NSlow_m0.8_0.4_id1e7c39d145b3_s7.json"
+   ],
+   "prior_fraction": {
+    "PBHlow": {
+     "6": 0.015147738445448772,
+     "7": 0.009791384042803697,
+     "8": 0.006691082494508365
+    },
+    "NSlow": {
+     "6": 0.014451343566949519,
+     "7": 0.009337656042514771,
+     "8": 0.006379115661032197
+    }
+   },
+   "noise_free_lnB": 2.4460150606525684,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": -0.04209294908337591,
+     "err_mean": 0.005490719859791438,
+     "median": -0.0468109059382229,
+     "min": -0.053591977740343744,
+     "max": -0.005023756892213349,
+     "n_strong_restricted": 1,
+     "n_strong_both": 1,
+     "n_strong_full": 1,
+     "noise_free_delta": -0.0009371637467729954,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": -0.026532982280126793,
+     "err_mean": 0.017436571963719696,
+     "median": -0.0432017006754033,
+     "min": -0.07559082330014455,
+     "max": 0.08324312758663233,
+     "n_strong_restricted": 1,
+     "n_strong_both": 1,
+     "n_strong_full": 1,
+     "noise_free_delta": 0.14277793404007166,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.014142784986452384,
+     "err_mean": 0.04066035797577334,
+     "median": -0.015856510231891274,
+     "min": -0.14476418490855547,
+     "max": 0.22941324620485704,
+     "n_strong_restricted": 1,
+     "n_strong_both": 1,
+     "n_strong_full": 1,
+     "noise_free_delta": 0.42835690631042134,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "PBHlow": {
+      "run_id": "74e5fb38e3fd",
+      "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_74e5fb38e3fd",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_5e472e6f9d3e_id74e5fb38e3fd/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_74e5fb38e3fd_result.json",
+      "result_sha256": "3b6b4467d0d591a7126910d4c4f3d12f3ada1fe7c80e6adfced799f68076d3bf",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:93"
+     },
+     "NSlow": {
+      "run_id": "1e7c39d145b3",
+      "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_1e7c39d145b3",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_40c8605d4488_id1e7c39d145b3/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_1e7c39d145b3_result.json",
+      "result_sha256": "1e10285d735b36d54bcf7a9a2041e0324aa3d31e88efbb9dc5e2881e00c87b76",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:27"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "PBHlow": {
+       "run_id": "086f6790b144",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_086f6790b144",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_4eb2faeedd10_id086f6790b144/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_086f6790b144_result.json",
+       "result_sha256": "2da8b51232f6fe1fce95d85122bb1b64f438d08ed6c07d11878d155a9a9ddc37",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:14"
+      },
+      "NSlow": {
+       "run_id": "6b0d0d145ba6",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_6b0d0d145ba6",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_e8084dd310fd_id6b0d0d145ba6/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_6b0d0d145ba6_result.json",
+       "result_sha256": "c4f2a3c19bbf1fa2efc424d3a105cf472bc9b1533a846e085399f1ad1eab9669",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:84"
+      }
+     },
+     {
+      "seed": 2,
+      "PBHlow": {
+       "run_id": "487dd8482684",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_487dd8482684",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m08_04_PBH_PBHlow_n2/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_487dd8482684_result.json",
+       "result_sha256": "52ea7830dc2fb24993339445ce015c1ccdc92a3ec992d26e3237eaccdfc92c2b",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:59"
+      },
+      "NSlow": {
+       "run_id": "8f82d8932aa9",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_8f82d8932aa9",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m08_04_PBH_NSlow_n2/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_8f82d8932aa9_result.json",
+       "result_sha256": "af4b071b6f9c2705d3558a9ed5ac08a6c421aa52eb43fae5ba5cc3cff1905f16",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:105"
+      }
+     },
+     {
+      "seed": 3,
+      "PBHlow": {
+       "run_id": "dd667f0ca919",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_dd667f0ca919",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_203f63817030_iddd667f0ca919/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_dd667f0ca919_result.json",
+       "result_sha256": "7f8395c684a547a79156f89beb068c849096e96b95ee11c30d7631f9c41eaae2",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:158"
+      },
+      "NSlow": {
+       "run_id": "e7f347f4c8aa",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e7f347f4c8aa",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_df28764c69c5_ide7f347f4c8aa/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e7f347f4c8aa_result.json",
+       "result_sha256": "34fd8182f0dd4fef38fefb544b83d5779767ac85983e7dbe665f20941652f8a7",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:164"
+      }
+     },
+     {
+      "seed": 4,
+      "PBHlow": {
+       "run_id": "f8b07ed29f41",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f8b07ed29f41",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_af41dbdea8f2_idf8b07ed29f41/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f8b07ed29f41_result.json",
+       "result_sha256": "62729d3d42b45ad50369416a48ca4b1c24e04ff56b846a0320fb050eed3cd835",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:177"
+      },
+      "NSlow": {
+       "run_id": "a41744acd9fb",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_a41744acd9fb",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_d03355c60962_ida41744acd9fb/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_a41744acd9fb_result.json",
+       "result_sha256": "6b94825a2364fda94dd572c769510ad71098bd42a7ecf5b1afceedd1bf6dd0a2",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:120"
+      }
+     },
+     {
+      "seed": 17,
+      "PBHlow": {
+       "run_id": "5ecac84e5619",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5ecac84e5619",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_651cb133f499_id5ecac84e5619/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5ecac84e5619_result.json",
+       "result_sha256": "f8e76328fe2c55647fdb9036ec47a304548b2eaf4571d5e6fe0424c187dc0dc6",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:74"
+      },
+      "NSlow": {
+       "run_id": "d67728ccda73",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_d67728ccda73",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_ce948f3d780c_idd67728ccda73/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_d67728ccda73_result.json",
+       "result_sha256": "80c58d8ebd6273e00e2e378ccf6da40b6c32a1d2fe4f0f91c54b4131495631e5",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:153"
+      }
+     },
+     {
+      "seed": 18,
+      "PBHlow": {
+       "run_id": "738fb921df43",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_738fb921df43",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_69ccff6d4d88_id738fb921df43/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_738fb921df43_result.json",
+       "result_sha256": "64037d8557c4a2532886366ab638d3327cd16d4db6d46bf923f579350640b088",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:92"
+      },
+      "NSlow": {
+       "run_id": "e7615a80cd4a",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e7615a80cd4a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_f620b9802cf0_ide7615a80cd4a/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e7615a80cd4a_result.json",
+       "result_sha256": "f11e595812d50ff475e10b07c01c841be49e2a5cf9ac77b1aa36c71ae19af478",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:162"
+      }
+     },
+     {
+      "seed": 19,
+      "PBHlow": {
+       "run_id": "cd987426f506",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_cd987426f506",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_39a919181ae6_idcd987426f506/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_cd987426f506_result.json",
+       "result_sha256": "370bcf31a7a0a7c6cdefb37f921152787abce4d6ae438366ee62be463bb17f73",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:147"
+      },
+      "NSlow": {
+       "run_id": "26873f7540a8",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_26873f7540a8",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_c0e223c4071d_id26873f7540a8/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_26873f7540a8_result.json",
+       "result_sha256": "37c691894cdf6618c3a0b4d2bfcabb4e467ac581f8d4af7dafd431c8f2a15ca2",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:38"
+      }
+     },
+     {
+      "seed": 20,
+      "PBHlow": {
+       "run_id": "95f7e83eb442",
+       "label": "fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_95f7e83eb442",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9_02dd629ffe58_id95f7e83eb442/fast_PBHinj_PBHlowrec_m0.8_0.4_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_95f7e83eb442_result.json",
+       "result_sha256": "42e5176f90eab488397aa4af605641717b1c1f71c3f962487272f4bc5ce97a1f",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:112"
+      },
+      "NSlow": {
+       "run_id": "d9f048889998",
+       "label": "fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_d9f048889998",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.8_0.4_chi0.0_snr9_5e50c65dcc1b_idd9f048889998/fast_PBHinj_NSrec_m0.8_0.4_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_d9f048889998_result.json",
+       "result_sha256": "b0ab382d584a411bce0a2ee9eb2a33ba96a825b366e4862cd2f925425da042be",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:154"
+      }
+     }
+    ],
+    "prior_files": {
+     "PBHlow": {
+      "file": "priors/prior_PBHinj_PBHlow_m0.8_0.4_id74e5fb38e3fd_s7.json",
+      "run_id": "74e5fb38e3fd",
+      "setup_key": "29c0137fa23b33e7",
+      "how": "made from the selected zero-noise run 74e5fb38e3fd"
+     },
+     "NSlow": {
+      "file": "priors/prior_PBHinj_NSlow_m0.8_0.4_id1e7c39d145b3_s7.json",
+      "run_id": "1e7c39d145b3",
+      "setup_key": "d2012187b19d2a37",
+      "how": "made from the selected zero-noise run 1e7c39d145b3"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.7 + 0.5",
+   "m1": 0.7,
+   "m2": 0.5,
+   "signal": "NS",
+   "num": "NSlow",
+   "den": "PBHlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    4.253487599881677,
+    4.466119140338634,
+    -1.2195515425888992,
+    1.780584953970017,
+    3.850094525399829,
+    0.09517646198088059,
+    1.9011913507388787,
+    3.883198098457367
+   ],
+   "delta": {
+    "6": [
+     0.044709987591207145,
+     0.048988954436081755,
+     -0.06595539215604385,
+     0.11184389684676477,
+     0.04535143571566991,
+     0.04347282105148853,
+     0.15446753329864737,
+     0.06491367352576205
+    ],
+    "7": [
+     0.06518702976315893,
+     0.0938786394551796,
+     -0.25210491817657665,
+     0.22879629285425107,
+     0.06943112156325615,
+     0.04885929025868574,
+     0.3170729879368137,
+     0.1581659822358601
+    ],
+    "8": [
+     0.15469559478988248,
+     0.24735415647570047,
+     -0.525745610695,
+     0.39287605226821354,
+     0.166276659964681,
+     0.0639780351570689,
+     0.5373121476865426,
+     0.3790696038612644
+    ]
+   },
+   "prior_files": [
+    "priors/prior_NSinj_NSlow_m0.7_0.5_ide2be193b3a55_s7.json",
+    "priors/prior_NSinj_PBHlow_m0.7_0.5_idd3b0a8ca8230_s7.json"
+   ],
+   "prior_fraction": {
+    "NSlow": {
+     "6": 0.016467598923609845,
+     "7": 0.010651944470861542,
+     "8": 0.007283107379833278
+    },
+    "PBHlow": {
+     "6": 0.017184306191736564,
+     "7": 0.011119545967063868,
+     "8": 0.007604956894046756
+    }
+   },
+   "noise_free_lnB": 3.6723679454619873,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.05597411378869721,
+     "err_mean": 0.0224459283189858,
+     "median": 0.04717019507587583,
+     "min": -0.06595539215604385,
+     "max": 0.15446753329864737,
+     "n_strong_restricted": 4,
+     "n_strong_both": 4,
+     "n_strong_full": 4,
+     "noise_free_delta": 0.09170754118015578,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.09116080323632858,
+     "err_mean": 0.05904666939263739,
+     "median": 0.08165488050921788,
+     "min": -0.25210491817657665,
+     "max": 0.3170729879368137,
+     "n_strong_restricted": 4,
+     "n_strong_both": 4,
+     "n_strong_full": 4,
+     "noise_free_delta": 0.2409378174098631,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.17697707993854417,
+     "err_mean": 0.11413079714975477,
+     "median": 0.20681540822019073,
+     "min": -0.525745610695,
+     "max": 0.5373121476865426,
+     "n_strong_restricted": 4,
+     "n_strong_both": 4,
+     "n_strong_full": 4,
+     "noise_free_delta": 0.5326861388313504,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "NSlow": {
+      "run_id": "e2be193b3a55",
+      "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_e2be193b3a55",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_1d70982ce81d_ide2be193b3a55/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_e2be193b3a55_result.json",
+      "result_sha256": "7cd0016cf2706175c943c24c016f1a9fd561b0ac17f2d91debe5ab9e83e50bb2",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:160"
+     },
+     "PBHlow": {
+      "run_id": "d3b0a8ca8230",
+      "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d3b0a8ca8230",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_bbe780fecee3_idd3b0a8ca8230/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d3b0a8ca8230_result.json",
+      "result_sha256": "a3210a4b163dad7023f14e474a3635459506e50555d1cb00482c2d76850d94da",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:152"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "NSlow": {
+       "run_id": "64a7d699eae5",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_64a7d699eae5",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_5c9ebf38a105_id64a7d699eae5/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_64a7d699eae5_result.json",
+       "result_sha256": "2b346bca58e02eca6d50808f61504967f8834ef1dbf28e0d4dca99d190e46d4c",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:78"
+      },
+      "PBHlow": {
+       "run_id": "9671fc606557",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9671fc606557",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_688c030cdf18_id9671fc606557/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9671fc606557_result.json",
+       "result_sha256": "418735e88f122355bb73569ff62c4f8eace01995ac5d73f54b0e67d4a4690b92",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:111"
+      }
+     },
+     {
+      "seed": 2,
+      "NSlow": {
+       "run_id": "d0af3b7d7d93",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d0af3b7d7d93",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m07_05_NS_NSlow_n2/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d0af3b7d7d93_result.json",
+       "result_sha256": "22567954f03b48e36acad73fe497a57c96dc47d11a337b5fc381542227f9f8f4",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:149"
+      },
+      "PBHlow": {
+       "run_id": "1e0f17d24c37",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_1e0f17d24c37",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m07_05_NS_PBHlow_n2/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_1e0f17d24c37_result.json",
+       "result_sha256": "55df93e666ed7e339b26434a16cb157ae72456f41d74b0be3c773c428df4e6f7",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:25"
+      }
+     },
+     {
+      "seed": 3,
+      "NSlow": {
+       "run_id": "08991e2865ed",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_08991e2865ed",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_e08212a080fd_id08991e2865ed/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_08991e2865ed_result.json",
+       "result_sha256": "f9b0eb35d41a582fe71c8b913e6a7f44e569b58d3abc3fdb67a6c0b001fd52eb",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:13"
+      },
+      "PBHlow": {
+       "run_id": "7353602ffc38",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_7353602ffc38",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_d440e334fc16_id7353602ffc38/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_7353602ffc38_result.json",
+       "result_sha256": "b29bf536ed0ed3830750b2c591f771652fd510b3b58edc2923935b8fb691fbe8",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:91"
+      }
+     },
+     {
+      "seed": 4,
+      "NSlow": {
+       "run_id": "bc4ce406d0f1",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_bc4ce406d0f1",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_358e97b0e39e_idbc4ce406d0f1/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_bc4ce406d0f1_result.json",
+       "result_sha256": "5ce459b50c24a4ac114e7c8c08434f1512f8df90812c6c61e6a97db574abf601",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:133"
+      },
+      "PBHlow": {
+       "run_id": "ac11c92b7113",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ac11c92b7113",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_97eeeccb0a9d_idac11c92b7113/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ac11c92b7113_result.json",
+       "result_sha256": "2189ed2f1311c5dc6179c6af381a34b6bef13feae40721d56037acffdb183fc9",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:125"
+      }
+     },
+     {
+      "seed": 17,
+      "NSlow": {
+       "run_id": "938ee7a8f452",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_938ee7a8f452",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_e1bb041096f1_id938ee7a8f452/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_938ee7a8f452_result.json",
+       "result_sha256": "42ad892bbee97a887806051a6867ae2c51ea7feb1eaf9f1d0404671b3191a8b5",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:108"
+      },
+      "PBHlow": {
+       "run_id": "03d05c42f871",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_03d05c42f871",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_3eafafad364d_id03d05c42f871/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_03d05c42f871_result.json",
+       "result_sha256": "0bc8a2947d5baaf0efaab75dd8555ddb996966b078efab79b88e85d667aacf96",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:7"
+      }
+     },
+     {
+      "seed": 18,
+      "NSlow": {
+       "run_id": "9ed99695ffc8",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9ed99695ffc8",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_0bfad13960a7_id9ed99695ffc8/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9ed99695ffc8_result.json",
+       "result_sha256": "04ce37bfc4d4b73ae37dd68567224dc4c4baa996f2b012497b9a65a7861832f3",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:116"
+      },
+      "PBHlow": {
+       "run_id": "0ec9237c7a3d",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0ec9237c7a3d",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_a2ee6c934df1_id0ec9237c7a3d/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_0ec9237c7a3d_result.json",
+       "result_sha256": "f1704cddb6b8ea5a9902a394564dc0064b44331f43244d0a667b5df47af8bbe7",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:19"
+      }
+     },
+     {
+      "seed": 19,
+      "NSlow": {
+       "run_id": "912d9f6da75a",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_912d9f6da75a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_2d51accc8d05_id912d9f6da75a/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_912d9f6da75a_result.json",
+       "result_sha256": "33946562a20cd3864cefd53ad8c813bb90ee5484b896c6644672464619ac94b7",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:106"
+      },
+      "PBHlow": {
+       "run_id": "a77fdfa1b406",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a77fdfa1b406",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_187f18d5e8c1_ida77fdfa1b406/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_a77fdfa1b406_result.json",
+       "result_sha256": "e5db72ba5bef6c291dbb0099d656848043e5aa197cf35ed5d15beb71f2d07703",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:122"
+      }
+     },
+     {
+      "seed": 20,
+      "NSlow": {
+       "run_id": "275338266a8f",
+       "label": "fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_275338266a8f",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.7_0.5_chi0.0_snr9_9df7ace1dc35_id275338266a8f/fast_NSinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_275338266a8f_result.json",
+       "result_sha256": "4d57a62625f495cff73a8b695abcd7644e60f94de655a8d1f7e908b7e9cf04d5",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:37"
+      },
+      "PBHlow": {
+       "run_id": "37fffe9bf023",
+       "label": "fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_37fffe9bf023",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_39c66dfc9d98_id37fffe9bf023/fast_NSinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_37fffe9bf023_result.json",
+       "result_sha256": "8e53870eaecd54b8f73f481e67ab70ba0d5eb301a7bfcc87dfa088bd2e9b5fce",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:45"
+      }
+     }
+    ],
+    "prior_files": {
+     "NSlow": {
+      "file": "priors/prior_NSinj_NSlow_m0.7_0.5_ide2be193b3a55_s7.json",
+      "run_id": "e2be193b3a55",
+      "setup_key": "1e1184bf1de25793",
+      "how": "made from the selected zero-noise run e2be193b3a55"
+     },
+     "PBHlow": {
+      "file": "priors/prior_NSinj_PBHlow_m0.7_0.5_idd3b0a8ca8230_s7.json",
+      "run_id": "d3b0a8ca8230",
+      "setup_key": "29dd8b4ffcd3aacc",
+      "how": "made from the selected zero-noise run d3b0a8ca8230"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.7 + 0.5",
+   "m1": 0.7,
+   "m2": 0.5,
+   "signal": "PBH",
+   "num": "PBHlow",
+   "den": "NSlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    0.5124647121857251,
+    4.50014538027531,
+    -1.6390330693162554,
+    0.6384520750401101,
+    1.9606253649247716,
+    5.311540966218505,
+    3.3044011242891003,
+    1.507068910540947
+   ],
+   "delta": {
+    "6": [
+     0.07524921779895877,
+     -0.004252093697284742,
+     -0.04316313242266645,
+     -0.04234178448320325,
+     0.19745357585476775,
+     -0.022322645491079207,
+     0.005520392391143325,
+     0.163741143920765
+    ],
+    "7": [
+     0.150916883392072,
+     0.10806104342793343,
+     -0.05014602681803204,
+     -0.04261587139533596,
+     0.42666015630128973,
+     0.07438469527366731,
+     0.13486563246273953,
+     0.20531745884538344
+    ],
+    "8": [
+     0.22926296596161366,
+     0.3264363819852871,
+     -0.0849510759918779,
+     -0.0453130463727458,
+     0.704751222763965,
+     0.32882114429694465,
+     0.3737910096527415,
+     0.20185392054238127
+    ]
+   },
+   "prior_files": [
+    "priors/prior_PBHinj_PBHlow_m0.7_0.5_id56d21853e2ea_s7.json",
+    "priors/prior_PBHinj_NSlow_m0.7_0.5_ideebbb53c5ad5_s7.json"
+   ],
+   "prior_fraction": {
+    "PBHlow": {
+     "6": 0.017184306191736564,
+     "7": 0.011119545967063868,
+     "8": 0.007604956894046756
+    },
+    "NSlow": {
+     "6": 0.016467598923609845,
+     "7": 0.010651944470861542,
+     "8": 0.007283107379833278
+    }
+   },
+   "noise_free_lnB": 4.4928522272472,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.04123558423392515,
+     "err_mean": 0.033290193912559884,
+     "median": 0.0006341493469292914,
+     "min": -0.04316313242266645,
+     "max": 0.19745357585476775,
+     "n_strong_restricted": 3,
+     "n_strong_both": 3,
+     "n_strong_full": 3,
+     "noise_free_delta": 0.008000280083447997,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.12593049643621468,
+     "err_mean": 0.053424158765830725,
+     "median": 0.12146333794533648,
+     "min": -0.05014602681803204,
+     "max": 0.42666015630128973,
+     "n_strong_restricted": 3,
+     "n_strong_both": 3,
+     "n_strong_full": 3,
+     "noise_free_delta": 0.160007622258159,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.2543315653547887,
+     "err_mean": 0.08825472169703495,
+     "median": 0.2778496739734504,
+     "min": -0.0849510759918779,
+     "max": 0.704751222763965,
+     "n_strong_restricted": 3,
+     "n_strong_both": 3,
+     "n_strong_full": 3,
+     "noise_free_delta": 0.45623828151228896,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "PBHlow": {
+      "run_id": "56d21853e2ea",
+      "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_56d21853e2ea",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_018d1df913cb_id56d21853e2ea/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_56d21853e2ea_result.json",
+      "result_sha256": "34ca21a1144fdaf4dc8bf2fbf880668933e188e7349feecfba66df3d9a3cfd84",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:69"
+     },
+     "NSlow": {
+      "run_id": "eebbb53c5ad5",
+      "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_eebbb53c5ad5",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_2be6570b1849_ideebbb53c5ad5/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_eebbb53c5ad5_result.json",
+      "result_sha256": "dc445f777e4317db00f644c55cb3c855125e7cada913d7ea8373f73605d1e7bf",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:168"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "PBHlow": {
+       "run_id": "9b29edf3c32e",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_9b29edf3c32e",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m07_05_PBH_PBHlow_n1/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_9b29edf3c32e_result.json",
+       "result_sha256": "06f08a3700b2f1afe639a816e016708468df0a33db9c1e3f0de706f93162c88a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:115"
+      },
+      "NSlow": {
+       "run_id": "c9112ddb45e6",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c9112ddb45e6",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_0a6d466228dc_idc9112ddb45e6/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c9112ddb45e6_result.json",
+       "result_sha256": "ca95da63c351ef74f62ffd6b683a69e81cfd0d856ee851736dab574515dd3898",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:141"
+      }
+     },
+     {
+      "seed": 2,
+      "PBHlow": {
+       "run_id": "ea586984d581",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_ea586984d581",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m07_05_PBH_PBHlow_n2/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_ea586984d581_result.json",
+       "result_sha256": "edcbc01af8d1718fa1beb68fa731bf139aca2ee7f4c58352d63a80781e606cbb",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:167"
+      },
+      "NSlow": {
+       "run_id": "06ae61fef8db",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_06ae61fef8db",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m07_05_PBH_NSlow_n2/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_06ae61fef8db_result.json",
+       "result_sha256": "6e9306e0e7619873ab0c85a68d8ce0bca483773010f731ac0e800682c606804e",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:11"
+      }
+     },
+     {
+      "seed": 3,
+      "PBHlow": {
+       "run_id": "e779ecb7d009",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e779ecb7d009",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_8f4d0f421f3e_ide779ecb7d009/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_e779ecb7d009_result.json",
+       "result_sha256": "dde33f7b83ab2b44fec615cd195c0bbf60c402226f1ae688cbb30f1bccbb49f5",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:163"
+      },
+      "NSlow": {
+       "run_id": "61cb40caa26e",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_61cb40caa26e",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_1d1d312f767c_id61cb40caa26e/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_61cb40caa26e_result.json",
+       "result_sha256": "e067852a0802350c84c9907f0cbf1bc4c3b7343e299d7cd70f661dff2d2ed0a7",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:77"
+      }
+     },
+     {
+      "seed": 4,
+      "PBHlow": {
+       "run_id": "ab66a814f7e8",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_ab66a814f7e8",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_78e8993824c5_idab66a814f7e8/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_ab66a814f7e8_result.json",
+       "result_sha256": "8b86eb3cfce68549d947dd8146802da91a901aff53c8dc6f4adc691f329d04cc",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:124"
+      },
+      "NSlow": {
+       "run_id": "dba4e50adb36",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_dba4e50adb36",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_59870a60616a_iddba4e50adb36/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_dba4e50adb36_result.json",
+       "result_sha256": "d8352d6ad85c59904ebfc8e81bd5e25827479c4c108f248940245027e2b32014",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:155"
+      }
+     },
+     {
+      "seed": 17,
+      "PBHlow": {
+       "run_id": "4b8a8497356b",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_4b8a8497356b",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_d98b8b537df9_id4b8a8497356b/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_4b8a8497356b_result.json",
+       "result_sha256": "4441a5e9fe059cf9e6fd0a9e726f4fc46b8383a5c751025b38eca545ea6f4040",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:58"
+      },
+      "NSlow": {
+       "run_id": "44a032c8f1ef",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_44a032c8f1ef",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_48f14dbd8aa6_id44a032c8f1ef/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_44a032c8f1ef_result.json",
+       "result_sha256": "2134efe5869be81a2bf679443973f987e628deb90dc68c2b619da4d610ba400a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:56"
+      }
+     },
+     {
+      "seed": 18,
+      "PBHlow": {
+       "run_id": "07cde0141ba7",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_07cde0141ba7",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_551b46741af7_id07cde0141ba7/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_07cde0141ba7_result.json",
+       "result_sha256": "a6ccbdcd50b6db5f8b0ae65f097c81eeafcd211b343c5f329f9195b4b50f01c4",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:10"
+      },
+      "NSlow": {
+       "run_id": "a3daaacf2f45",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_a3daaacf2f45",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_f64861096f40_ida3daaacf2f45/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_a3daaacf2f45_result.json",
+       "result_sha256": "f60302f33a38af0bd653b9d02612b856a7a7e6e7baf32f1d6a970d8bed947b01",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:118"
+      }
+     },
+     {
+      "seed": 19,
+      "PBHlow": {
+       "run_id": "0c162c5476ea",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0c162c5476ea",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_b242efc4e99b_id0c162c5476ea/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0c162c5476ea_result.json",
+       "result_sha256": "7aee7b53fb06ba15a3a54b3f802d47a4bed1d9db72465f480883254162729db8",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:17"
+      },
+      "NSlow": {
+       "run_id": "40d0b741b4ae",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_40d0b741b4ae",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_9ce94ad64005_id40d0b741b4ae/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_40d0b741b4ae_result.json",
+       "result_sha256": "c89bfe93b6b474e999b1bf6f80fcdd6fa38e6009127c8271d63a7a197d9fcdfb",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:53"
+      }
+     },
+     {
+      "seed": 20,
+      "PBHlow": {
+       "run_id": "b41e75debf1f",
+       "label": "fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_b41e75debf1f",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9_efacc932a26d_idb41e75debf1f/fast_PBHinj_PBHlowrec_m0.7_0.5_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_b41e75debf1f_result.json",
+       "result_sha256": "bde38acfc9507f8ec01a546a1d7883758fc65fcaa4216120f2d00a3915fca443",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:130"
+      },
+      "NSlow": {
+       "run_id": "f6836f6a3df4",
+       "label": "fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f6836f6a3df4",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.7_0.5_chi0.0_snr9_950c13ce3dad_idf6836f6a3df4/fast_PBHinj_NSrec_m0.7_0.5_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_f6836f6a3df4_result.json",
+       "result_sha256": "687de7fb33adbb10fae198998373f2383592a48b48eb4f55d33053a54f33cec4",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:173"
+      }
+     }
+    ],
+    "prior_files": {
+     "PBHlow": {
+      "file": "priors/prior_PBHinj_PBHlow_m0.7_0.5_id56d21853e2ea_s7.json",
+      "run_id": "56d21853e2ea",
+      "setup_key": "a51e0276eaf56e35",
+      "how": "made from the selected zero-noise run 56d21853e2ea"
+     },
+     "NSlow": {
+      "file": "priors/prior_PBHinj_NSlow_m0.7_0.5_ideebbb53c5ad5_s7.json",
+      "run_id": "eebbb53c5ad5",
+      "setup_key": "1a5edefbf42bb02f",
+      "how": "made from the selected zero-noise run eebbb53c5ad5"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.6 + 0.6",
+   "m1": 0.6,
+   "m2": 0.6,
+   "signal": "NS",
+   "num": "NSlow",
+   "den": "PBHlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    1.661402942578988,
+    0.9110760236030195,
+    0.27036970731658627,
+    -0.4272149955346336,
+    2.6518352513793992,
+    2.3908802267320937,
+    4.623765829492669,
+    5.716682521558017
+   ],
+   "delta": {
+    "6": [
+     0.04381925988587909,
+     0.042824120547205524,
+     0.041329503623622976,
+     0.03546400154864049,
+     0.04420303010119575,
+     0.0517615898850492,
+     0.1415750962819109,
+     0.04883391089535394
+    ],
+    "7": [
+     0.06465757633079061,
+     0.0546855227251708,
+     0.04195877788697189,
+     0.01100298647866893,
+     0.06877920338547838,
+     0.10478893908745324,
+     0.38900129229427316,
+     0.1030073459072467
+    ],
+    "8": [
+     0.1430444879906112,
+     0.09649517735691493,
+     0.04430361784186232,
+     -0.04649088845313276,
+     0.16442539570157688,
+     0.24552811229085503,
+     0.8274470234309708,
+     0.29558123750198195
+    ]
+   },
+   "prior_files": [
+    "priors/prior_NSinj_NSlow_m0.6_0.6_idf1bf2c8c32db_s7.json",
+    "priors/prior_NSinj_PBHlow_m0.6_0.6_id03a080ec097c_s7.json"
+   ],
+   "prior_fraction": {
+    "NSlow": {
+     "6": 0.01715473993617478,
+     "7": 0.011100259118760327,
+     "8": 0.007591683087402403
+    },
+    "PBHlow": {
+     "6": 0.017878212887369547,
+     "7": 0.011572483395634207,
+     "8": 0.007916824796237886
+    }
+   },
+   "noise_free_lnB": 3.2843762732900235,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.05622631409610723,
+     "err_mean": 0.012312956109503214,
+     "median": 0.04401114499353742,
+     "min": 0.03546400154864049,
+     "max": 0.1415750962819109,
+     "n_strong_restricted": 2,
+     "n_strong_both": 2,
+     "n_strong_full": 2,
+     "noise_free_delta": 0.08766200970956373,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.10473520551200671,
+     "err_mean": 0.04203332572997918,
+     "median": 0.0667183898581345,
+     "min": 0.01100298647866893,
+     "max": 0.38900129229427316,
+     "n_strong_restricted": 2,
+     "n_strong_both": 2,
+     "n_strong_full": 2,
+     "noise_free_delta": 0.23202762946705224,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.22129177045770504,
+     "err_mean": 0.09463213418161291,
+     "median": 0.15373494184609404,
+     "min": -0.04649088845313276,
+     "max": 0.8274470234309708,
+     "n_strong_restricted": 2,
+     "n_strong_both": 2,
+     "n_strong_full": 2,
+     "noise_free_delta": 0.51701064673217,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "NSlow": {
+      "run_id": "f1bf2c8c32db",
+      "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f1bf2c8c32db",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_NSlowrec_m0.6_0.6_chi0.0_snr9_e3ce7ec328b9_idf1bf2c8c32db/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_f1bf2c8c32db_result.json",
+      "result_sha256": "534adf51c3b87f606fb9c8e8b9a20f5a10c830ccbf14f6a939fd1dfcb15f624a",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:170"
+     },
+     "PBHlow": {
+      "run_id": "03a080ec097c",
+      "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_03a080ec097c",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_d87de1bbd184_id03a080ec097c/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_03a080ec097c_result.json",
+      "result_sha256": "67f7bc211d5acfb3a9edf22742d74a64ad69b1ac23afb4521376fee92c890f04",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:5"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "NSlow": {
+       "run_id": "38121d754f8c",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_38121d754f8c",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_NS_NSlow_n1/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_38121d754f8c_result.json",
+       "result_sha256": "9928f7385f51ca8a0b135fa91e96142381c67f59ca9add95872894a9fbc23ac4",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:47"
+      },
+      "PBHlow": {
+       "run_id": "bcd4c7f34de9",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_bcd4c7f34de9",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_NS_PBHlow_n1/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_bcd4c7f34de9_result.json",
+       "result_sha256": "1fe5b5bee0921a6879633ef29b4d4088c9bb75efff20e521d23175f63854ff30",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:134"
+      }
+     },
+     {
+      "seed": 2,
+      "NSlow": {
+       "run_id": "ac81b05e5afa",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ac81b05e5afa",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_NS_NSlow_n2/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ac81b05e5afa_result.json",
+       "result_sha256": "e5f4747df0965acbd5b6c74d00eb19edaffafe956ff472a298af010093908738",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:126"
+      },
+      "PBHlow": {
+       "run_id": "d23b689710af",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d23b689710af",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_NS_PBHlow_n2/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_d23b689710af_result.json",
+       "result_sha256": "06fb71338095c1b24f20d15cf88b3d139935df2bf747512321627ed3c7b263f8",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:150"
+      }
+     },
+     {
+      "seed": 3,
+      "NSlow": {
+       "run_id": "4ebe4f310114",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4ebe4f310114",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.6_0.6_chi0.0_snr9_06b67388093c_id4ebe4f310114/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4ebe4f310114_result.json",
+       "result_sha256": "7668e65395e18c67d873746f9a630e05cd28cbdf46de1c56f7d60bb6e49523a4",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:62"
+      },
+      "PBHlow": {
+       "run_id": "4d793909d32a",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4d793909d32a",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_487fd0964848_id4d793909d32a/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_4d793909d32a_result.json",
+       "result_sha256": "bfbd872c529e0bddba4460670506dd78b83922096269490309a56bdb31cc54a5",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:61"
+      }
+     },
+     {
+      "seed": 4,
+      "NSlow": {
+       "run_id": "9232df8ee044",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9232df8ee044",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.6_0.6_chi0.0_snr9_7ce26f16acf5_id9232df8ee044/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9232df8ee044_result.json",
+       "result_sha256": "f838c3890d25fbb9f6caf156dd6562fcdd7139671d9649bf6839f2db1c96e8ff",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:107"
+      },
+      "PBHlow": {
+       "run_id": "ccd754e90a24",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ccd754e90a24",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_835f049e2ebd_idccd754e90a24/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_ccd754e90a24_result.json",
+       "result_sha256": "8df3585a4771298ec876e4312c3aec9f8e10123b5e47be0c8e6b393108515509",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:146"
+      }
+     },
+     {
+      "seed": 17,
+      "NSlow": {
+       "run_id": "c42e4c826651",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c42e4c826651",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.6_0.6_chi0.0_snr9_f6da9b2fc22e_idc42e4c826651/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_c42e4c826651_result.json",
+       "result_sha256": "4c0dc85f52f7a2bc386061cb4ac44d4789d986f9b348d6f3751a3f5f5c7bea4a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:138"
+      },
+      "PBHlow": {
+       "run_id": "dd606991baa2",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_dd606991baa2",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_7fa71188da6a_iddd606991baa2/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_dd606991baa2_result.json",
+       "result_sha256": "d30f0098b804a7b00337d767e63a0e0a91eac8104c0123b7967c604e10e7435f",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:157"
+      }
+     },
+     {
+      "seed": 18,
+      "NSlow": {
+       "run_id": "2236f7b05f64",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_2236f7b05f64",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.6_0.6_chi0.0_snr9_985b2fd7613d_id2236f7b05f64/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_2236f7b05f64_result.json",
+       "result_sha256": "5e84461c39bfa2986f89299513a2f62f80635bb244b84af5030babd2b5d29546",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:32"
+      },
+      "PBHlow": {
+       "run_id": "8bed4f5998bc",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_8bed4f5998bc",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_289be0668042_id8bed4f5998bc/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_8bed4f5998bc_result.json",
+       "result_sha256": "8baeae0be934fe0b293e2d1bda984dfc4e7bdbea251938dff88a826c24f1ad19",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:102"
+      }
+     },
+     {
+      "seed": 19,
+      "NSlow": {
+       "run_id": "9859f1679be8",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9859f1679be8",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.6_0.6_chi0.0_snr9_940404fe8275_id9859f1679be8/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_9859f1679be8_result.json",
+       "result_sha256": "54ef636635b2f6af84ef61fa0ac077d3ab5c93227b83e577c3058ee1c54fdf12",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:113"
+      },
+      "PBHlow": {
+       "run_id": "cd6a0496d4f7",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_cd6a0496d4f7",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_311d1b3b1a92_idcd6a0496d4f7/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_cd6a0496d4f7_result.json",
+       "result_sha256": "406dbc96dce5b93c2662434324f4ecd22b90890de2c0016536d8b1633b69702f",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:145"
+      }
+     },
+     {
+      "seed": 20,
+      "NSlow": {
+       "run_id": "5867fc6e2cdd",
+       "label": "fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5867fc6e2cdd",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_NSlowrec_m0.6_0.6_chi0.0_snr9_187123fdaee5_id5867fc6e2cdd/fast_NSinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5867fc6e2cdd_result.json",
+       "result_sha256": "aa3e5033857f5fbb5ebcb0a88c2a5d1ab006378cc36bd2224ba1ed17ae7e5347",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:70"
+      },
+      "PBHlow": {
+       "run_id": "5cd0b9b789d8",
+       "label": "fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5cd0b9b789d8",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_bcbee58af65f_id5cd0b9b789d8/fast_NSinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_idraw1393_rbe0.005_v14_5cd0b9b789d8_result.json",
+       "result_sha256": "496a8ef2e5091d741e39719feebb2ffb6179ea34cc3e3212af0acf141e7ca962",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:71"
+      }
+     }
+    ],
+    "prior_files": {
+     "NSlow": {
+      "file": "priors/prior_NSinj_NSlow_m0.6_0.6_idf1bf2c8c32db_s7.json",
+      "run_id": "f1bf2c8c32db",
+      "setup_key": "99217e01ed3a2e83",
+      "how": "made from the selected zero-noise run f1bf2c8c32db"
+     },
+     "PBHlow": {
+      "file": "priors/prior_NSinj_PBHlow_m0.6_0.6_id03a080ec097c_s7.json",
+      "run_id": "03a080ec097c",
+      "setup_key": "18a08b96fcb30812",
+      "how": "made from the selected zero-noise run 03a080ec097c"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  },
+  {
+   "pair": "0.6 + 0.6",
+   "m1": 0.6,
+   "m2": 0.6,
+   "signal": "PBH",
+   "num": "PBHlow",
+   "den": "NSlow",
+   "seeds_expected": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "seeds_used": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ],
+   "missing_seeds": [],
+   "undefined_seeds": {
+    "6": [],
+    "7": [],
+    "8": []
+   },
+   "lnB": [
+    14.140018427898255,
+    3.0484178634572583,
+    3.0655493385883257,
+    1.2026133142170998,
+    -0.011242173816935264,
+    5.9955022495345744,
+    6.841158973225056,
+    4.059058032391878
+   ],
+   "delta": {
+    "6": [
+     -0.041241300948352766,
+     0.3620120267603899,
+     0.5572399797379473,
+     -0.03708016047564833,
+     -0.0739682739741796,
+     -0.02999728441877636,
+     -0.04110503081096972,
+     -0.020779635567817145
+    ],
+    "7": [
+     -0.03989665815320986,
+     0.7868786581192833,
+     0.9679529081157678,
+     -0.017821259497874387,
+     -0.11538877142567827,
+     0.03213201041709102,
+     -0.03714412169399939,
+     0.06916810949943386
+    ],
+    "8": [
+     -0.01990492662268739,
+     1.3225996362985426,
+     1.4261835252725765,
+     0.032194216144722176,
+     -0.1674929333357591,
+     0.2130736667209563,
+     0.0031708963209569063,
+     0.2919081600679281
+    ]
+   },
+   "prior_files": [
+    "priors/prior_PBHinj_PBHlow_m0.6_0.6_id2c6b1a114943_s7.json",
+    "priors/prior_PBHinj_NSlow_m0.6_0.6_id5ed5bccbda68_s7.json"
+   ],
+   "prior_fraction": {
+    "PBHlow": {
+     "6": 0.017878212887369547,
+     "7": 0.011572483395634207,
+     "8": 0.007916824796237886
+    },
+    "NSlow": {
+     "6": 0.01715473993617478,
+     "7": 0.011100259118760327,
+     "8": 0.007591683087402403
+    }
+   },
+   "noise_free_lnB": 5.400198132339495,
+   "complete": true,
+   "th": {
+    "6": {
+     "n": 8,
+     "mean_delta": 0.08438504003782415,
+     "err_mean": 0.08410991589712136,
+     "median": -0.033538722447212344,
+     "min": -0.0739682739741796,
+     "max": 0.5572399797379473,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.030569298050143967,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "7": {
+     "n": 8,
+     "mean_delta": 0.20573510942260176,
+     "err_mean": 0.14879970126307718,
+     "median": 0.007155375459608315,
+     "min": -0.11538877142567827,
+     "max": 0.9679529081157678,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.22367663311518804,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    },
+    "8": {
+     "n": 8,
+     "mean_delta": 0.3877165301084045,
+     "err_mean": 0.22122967042450717,
+     "median": 0.12263394143283923,
+     "min": -0.1674929333357591,
+     "max": 1.4261835252725765,
+     "n_strong_restricted": 6,
+     "n_strong_both": 6,
+     "n_strong_full": 6,
+     "noise_free_delta": 0.5790168186033267,
+     "missing_seeds": [],
+     "undefined_seeds": [],
+     "complete": true,
+     "partial": null
+    }
+   },
+   "byrun": {
+    "builder": "restricted_prior_table5.py",
+    "counted_seeds": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "n_counted": 8,
+    "order": [
+     1,
+     2,
+     3,
+     4,
+     17,
+     18,
+     19,
+     20
+    ],
+    "collector_row_complete": false,
+    "first_gap": null,
+    "valid_after_gap_not_counted": [],
+    "noise_free": {
+     "PBHlow": {
+      "run_id": "2c6b1a114943",
+      "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_2c6b1a114943",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_61d10f7fa68a_id2c6b1a114943/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_2c6b1a114943_result.json",
+      "result_sha256": "ed1f733d0928a33ccc5e8d88268860bd1df0aa948d0725b5266e91335beabbae",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:39"
+     },
+     "NSlow": {
+      "run_id": "5ed5bccbda68",
+      "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5ed5bccbda68",
+      "likelihood": "RB",
+      "code": "subsolar_injection_relative_binning.py",
+      "used_in": "Table V (relative binning)",
+      "result": "runs/v16rb_PBHinj_NSlowrec_m0.6_0.6_chi0.0_snr9_f772737eb1ce_id5ed5bccbda68/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5ed5bccbda68_result.json",
+      "result_sha256": "e0e13f84f423b51b173164a888bdc3773ebb87450fb542eb825e18adc4bbaea1",
+      "result_sha256_from": "collector output",
+      "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:76"
+     }
+    },
+    "realisations": [
+     {
+      "seed": 1,
+      "PBHlow": {
+       "run_id": "178620bcdf67",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_178620bcdf67",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_PBH_PBHlow_n1/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n1_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_178620bcdf67_result.json",
+       "result_sha256": "9188fcbe36e4f5ab6034a7091a276783d8d9e851b2329f2564c51829b4dc279d",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:22"
+      },
+      "NSlow": {
+       "run_id": "081f6cad5347",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_081f6cad5347",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_PBH_NSlow_n1/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n1_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_081f6cad5347_result.json",
+       "result_sha256": "dd4159f9bbd7491e718877e766bfc675061cf6a49b4789f57699973da1483a40",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:12"
+      }
+     },
+     {
+      "seed": 2,
+      "PBHlow": {
+       "run_id": "36431cefc65f",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_36431cefc65f",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_PBH_PBHlow_n2/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n2_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_36431cefc65f_result.json",
+       "result_sha256": "c9405bca0fea095af07a77083094225051de76f0669607f6b7bb6a01bd2d3ebf",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:46"
+      },
+      "NSlow": {
+       "run_id": "8e1a13ca159c",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_8e1a13ca159c",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/rb_m06_06_PBH_NSlow_n2/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n2_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_8e1a13ca159c_result.json",
+       "result_sha256": "94bebd18268eb3cd14e3372dd8d4c5dbf64210fb922e8d8543817569735c6a16",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:104"
+      }
+     },
+     {
+      "seed": 3,
+      "PBHlow": {
+       "run_id": "5e2fefc50ec7",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5e2fefc50ec7",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_1e7b0e527a27_id5e2fefc50ec7/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n3_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_5e2fefc50ec7_result.json",
+       "result_sha256": "cd216feee10ebd3337312f5d4173998fb1f183f4204e45e23e6638b9cc4f03e7",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:72"
+      },
+      "NSlow": {
+       "run_id": "c4d007d7288f",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c4d007d7288f",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.6_0.6_chi0.0_snr9_8ef40ac1b816_idc4d007d7288f/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c4d007d7288f_result.json",
+       "result_sha256": "dc57f8feb69c6eb1e7227f56bd4246bd52ba2f80377a4b719daa82bf1d03bfd6",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:140"
+      }
+     },
+     {
+      "seed": 4,
+      "PBHlow": {
+       "run_id": "864c0741fee6",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_864c0741fee6",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_37840bbf2a17_id864c0741fee6/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n4_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_864c0741fee6_result.json",
+       "result_sha256": "a950b11f2a38a247603c163cc0f304c700ee6f7106a4cc4d879a2ec9f06ff9bc",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:100"
+      },
+      "NSlow": {
+       "run_id": "060c600ceb61",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_060c600ceb61",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.6_0.6_chi0.0_snr9_69e8d13391ef_id060c600ceb61/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n4_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_060c600ceb61_result.json",
+       "result_sha256": "2459574d2a66c3b97496c2b47c8a6c5a735517c8cc55302bff711decf7c77148",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:9"
+      }
+     },
+     {
+      "seed": 17,
+      "PBHlow": {
+       "run_id": "c282c306f6a5",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c282c306f6a5",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_6d8c47d4cd8f_idc282c306f6a5/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n17_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_c282c306f6a5_result.json",
+       "result_sha256": "63ef5f1edd9c51a6c132217759e006109775959824f83f5dfac70416acba9c22",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:136"
+      },
+      "NSlow": {
+       "run_id": "2028f1b1d655",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_2028f1b1d655",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.6_0.6_chi0.0_snr9_48d99bdcd0b3_id2028f1b1d655/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n17_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_2028f1b1d655_result.json",
+       "result_sha256": "4a48b0b1cece6053ff9cb6824d89bd2815c3a9625dca65c2ac9c28515ea7bd6a",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:31"
+      }
+     },
+     {
+      "seed": 18,
+      "PBHlow": {
+       "run_id": "80435d507937",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_80435d507937",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_4839302b61f1_id80435d507937/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n18_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_80435d507937_result.json",
+       "result_sha256": "efcb2c127f7503282cff172febbfc281361b49b1ff1dd1cb5a9b379b15f95b54",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:96"
+      },
+      "NSlow": {
+       "run_id": "0c4fab9aa964",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0c4fab9aa964",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.6_0.6_chi0.0_snr9_c1db89e02acb_id0c4fab9aa964/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n18_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_0c4fab9aa964_result.json",
+       "result_sha256": "7e6e61113b92e40bb9b429704f7fb4fe3b9080472422e7bbb0136a32d13e4ad9",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:18"
+      }
+     },
+     {
+      "seed": 19,
+      "PBHlow": {
+       "run_id": "230680c65085",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_230680c65085",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_aad0d004b569_id230680c65085/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n19_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_230680c65085_result.json",
+       "result_sha256": "68f21120e3d1ca349a6f1edf33cb2d93cd3c32c18890fb822ef8d6b2a89259ac",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:34"
+      },
+      "NSlow": {
+       "run_id": "3f8b8bfd6a1c",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_3f8b8bfd6a1c",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.6_0.6_chi0.0_snr9_56f55d8daa91_id3f8b8bfd6a1c/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n19_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_3f8b8bfd6a1c_result.json",
+       "result_sha256": "d8052a5feee944fa5fb08eb18ce48af7591c8fcf81f4c0210161e3221d70ed1c",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:51"
+      }
+     },
+     {
+      "seed": 20,
+      "PBHlow": {
+       "run_id": "78712a9b4029",
+       "label": "fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_78712a9b4029",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9_c2fb813da644_id78712a9b4029/fast_PBHinj_PBHlowrec_m0.6_0.6_chi0.0_snr9.0_n20_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_78712a9b4029_result.json",
+       "result_sha256": "a0d02d3c59f5b7f2d9f34996bba3f90a9fcde3d0cef66805d1d93f076a11ba32",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:95"
+      },
+      "NSlow": {
+       "run_id": "1d4b4d6be9ad",
+       "label": "fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_1d4b4d6be9ad",
+       "likelihood": "RB",
+       "code": "subsolar_injection_relative_binning.py",
+       "used_in": "Table V (relative binning)",
+       "result": "runs/v16rb_PBHinj_NSlowrec_m0.6_0.6_chi0.0_snr9_acee2fc2c0b6_id1d4b4d6be9ad/fast_PBHinj_NSrec_m0.6_0.6_chi0.0_snr9.0_n20_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_1d4b4d6be9ad_result.json",
+       "result_sha256": "b365bf74595f0094c6218f8c4d11906cd10e3386aa84bc719b69277824a5c592",
+       "result_sha256_from": "collector output",
+       "line": "restricted_prior_lines_noise_maps/posterior_lines.jsonl:23"
+      }
+     }
+    ],
+    "prior_files": {
+     "PBHlow": {
+      "file": "priors/prior_PBHinj_PBHlow_m0.6_0.6_id2c6b1a114943_s7.json",
+      "run_id": "2c6b1a114943",
+      "setup_key": "489d7e01396f6034",
+      "how": "made from the selected zero-noise run 2c6b1a114943"
+     },
+     "NSlow": {
+      "file": "priors/prior_PBHinj_NSlow_m0.6_0.6_id5ed5bccbda68_s7.json",
+      "run_id": "5ed5bccbda68",
+      "setup_key": "7ee62b9c4231be54",
+      "how": "made from the selected zero-noise run 5ed5bccbda68"
+     }
+    },
+    "registered_replacement": null,
+    "selected_runs_check": "agrees (18 runs: the zero-noise pair and 8 counted realisation(s))",
+    "complete_rule": "complete = every counted realisation of the collector row has both posterior lines and both prior files exist (v3 with expected seeds = counted)",
+    "collector_v16rb_verdict": "ties back"
+   }
+  }
+ ],
+ "definitions": {
+  "lnB": "ln BF(injected model recovery) - ln BF(other recovery)",
+  "delta": "[ln f_post - ln f_prior](injected) - [ln f_post - ln f_prior](other), noise-free f_prior",
+  "restricted_lnB": "lnB + delta",
+  "strong": "> 3",
+  "err_mean": "sd(ddof=1)/sqrt(n)",
+  "rho_th": [
+   "6",
+   "7",
+   "8"
+  ],
+  "selection": "by run: per Table V row exactly the realisations the collector counts and, for each, the one run of each hypothesis the collector marks as used in Table V, matched to its posterior line by run ID and result sha256; statistics by restricted_noisemap_collect_v3.collect() with expected seeds = counted",
+  "complete": "every counted realisation has both posterior lines and both prior files exist",
+  "snr_of_the_cut": "multibanded likelihood (snr_likelihood MBGravitationalWaveTransient) on every selected line and every prior file (v2)",
+  "weights_of_the_posterior_fraction": "the selected run's own likelihood (weight_likelihood) on every selected line (v3)"
+ },
+ "inputs": {
+  "collector_out": {
+   "path": "run1/tidy_run1.json",
+   "sha256": "6fea58418903bb1eaf86ba967b80d9d50f05e8e1507c685452cb60e4ecd72bc3",
+   "collector_tool_sha256": "8f42c4e98536ca0f0cbab0c1b2ab285a9a17d250cbe18c85f327de98292f800f",
+   "generated": "2026-12-15 16:38:21 KST",
+   "table_v_order": [
+    1,
+    2,
+    3,
+    4,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  "lines": {
+   "restricted_prior_lines_noise_maps/posterior_lines.jsonl": "e1577cc69d42682a30772a8537115c33ba51f45960b92e0f79cf8300261218aa",
+   "mbrep/posterior_lines.jsonl": "721c4a5b35c54cacf410335f108f3bc339229575f8e4273de52d7b3c690d7dea"
+  },
+  "lines_read": 181,
+  "lines_unfinished_skipped": [],
+  "runs_with_lines": 181,
+  "runs_used": 180,
+  "runs_ignored": 1,
+  "priors_dir": "restricted_prior_lines_noise_maps/priors",
+  "prior_seed": 7,
+  "prior_files_used": {
+   "priors/prior_NSinj_NSlow_m0.5_0.3_id1d611da87a91_s7.json": "c0186e8652055745ed701b3766dba202eecc1ee41fa373fd4fb4f1e9697a3d55",
+   "priors/prior_NSinj_PBHlow_m0.5_0.3_id42e8f3009a56_s7.json": "5e218c7dbc9a7f69b6ffd930212de65b3a68418ef9c87669cd44b57107b6a799",
+   "priors/prior_PBHinj_PBHlow_m0.5_0.3_id64af9368476d_s7.json": "006695472f0167aa2027f00017a158396921dee5612c0d6dcd1698b6439b3009",
+   "priors/prior_PBHinj_NSlow_m0.5_0.3_id009e74cf3997_s7.json": "284924dad4d8af311fcdc3b865281b57d1bfb647d852ae5821e722e6989549a5",
+   "priors/prior_NSinj_NSlow_m0.5_0.5_id4653bfc25ce2_s7.json": "08d1e25ec31666a19ac1440a8976bce4869ece11221f22dc1722ea3d59039148",
+   "priors/prior_NSinj_PBHlow_m0.5_0.5_idb23993dc2970_s7.json": "cc45508f006d7c244ba4aaa1d9cff16a0e8d60f083d3181f911c9246e1a168f3",
+   "priors/prior_PBHinj_PBHlow_m0.5_0.5_idc79941cc4804_s7.json": "1b2e56a3b2b14791f6ae465eabea0b8a8384f8c90ee514306d506a0eac53bfe8",
+   "priors/prior_PBHinj_NSlow_m0.5_0.5_idf3a75cf33479_s7.json": "64bf9c50f3f4e1179c968f4f4ffbee75c9f6c890b0a8e007cbccdff5f38a4e1f",
+   "priors/prior_NSinj_NSlow_m0.8_0.4_id98afc577df14_s7.json": "7e2b157de48325190eef81fad95c6e9bbf022db829531924876c73470dc20ffc",
+   "priors/prior_NSinj_PBHlow_m0.8_0.4_idaf1a3049a537_s7.json": "29c953460e2554fe53e53321dbb6b8e7b45453633bc35772c2b15b4c9ec04c34",
+   "priors/prior_PBHinj_PBHlow_m0.8_0.4_id74e5fb38e3fd_s7.json": "2549686c023aa284d4446144a8ae76c965f72df0f039763d5153845d2a5ee319",
+   "priors/prior_PBHinj_NSlow_m0.8_0.4_id1e7c39d145b3_s7.json": "1316bfc80ace2a3edfccb1e5ee4319855680c4a00860b1ae8b93c3bcb37d5a0d",
+   "priors/prior_NSinj_NSlow_m0.7_0.5_ide2be193b3a55_s7.json": "7036ee24cccefe70b2ab48cd8274b68987126ad7d9f70d2677f2bf43ef5c4597",
+   "priors/prior_NSinj_PBHlow_m0.7_0.5_idd3b0a8ca8230_s7.json": "4171a78b9612a0999b26a6c5e7a2619775a90c4ddd08a1a8cb10522a326d6f10",
+   "priors/prior_PBHinj_PBHlow_m0.7_0.5_id56d21853e2ea_s7.json": "10973759aaf0210df658b375419da100b229a03f87da0a7e2dcc8038ce470529",
+   "priors/prior_PBHinj_NSlow_m0.7_0.5_ideebbb53c5ad5_s7.json": "7f5323cb47c3557c2e95b6dc46588a3693c917d28de65e5d27d0e49fa5f0fead",
+   "priors/prior_NSinj_NSlow_m0.6_0.6_idf1bf2c8c32db_s7.json": "33c09390705c2ee9e687ab79505cd40ada02554b2899c30fed77501ba7d322c1",
+   "priors/prior_NSinj_PBHlow_m0.6_0.6_id03a080ec097c_s7.json": "8ef9e0eadc3a251cd4ec00ef1a1ebcf88c2fb466cbb84bd9f653378a00653e7e",
+   "priors/prior_PBHinj_PBHlow_m0.6_0.6_id2c6b1a114943_s7.json": "ddf85e838548cda0ffb6bc6beb9f1fbb36a60aa9ae1007b8b38100258b1de6b5",
+   "priors/prior_PBHinj_NSlow_m0.6_0.6_id5ed5bccbda68_s7.json": "6bf7d71a1cd1c53935021c67b13eb05ff35afecd9aa50f4dd5894075efb6a4c3"
+  },
+  "replacement_record": {
+   "path": "multibanded_repeat/multibanded_replacement.json",
+   "sha256": "c97ebefbbd2d63fb6d12d60620c2915dde6fb4f1e10ccded55450c3d8011becb"
+  }
+ },
+ "ignored_lines": {
+  "72ffc16b0f82": {
+   "lines": [
+    "restricted_prior_lines_noise_maps/posterior_lines.jsonl:90"
+   ],
+   "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_72ffc16b0f82",
+   "faults": []
+  }
+ },
+ "registered_replacements": [
+  {
+   "run_id": "656dcec0d9cb",
+   "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_v14_656dcec0d9cb",
+   "seed": 3,
+   "hypothesis": "NSlow",
+   "replaces": "72ffc16b0f82",
+   "replacement_record": "multibanded_repeat/multibanded_replacement.json",
+   "replacement_record_sha256": "c97ebefbbd2d63fb6d12d60620c2915dde6fb4f1e10ccded55450c3d8011becb",
+   "data_key": "7f050fdfa053",
+   "prior_file": "priors/prior_PBHinj_NSlow_m0.5_0.3_id009e74cf3997_s7.json",
+   "prior_rule": "v2: the row's prior file of this signal, masses and hypothesis, made from a run with the repeat's full physical setup",
+   "line_present": true,
+   "line_setup_key": "d09ae17f996389ba",
+   "setup_key_used": "1c59f87a1c045ac4"
+  }
+ ],
+ "code_sha256": {
+  "restricted_prior_table5.py": "80c924622e22f8c95e685bb670aa80d4f6e624720beb683d87c608b2fc94af10",
+  "restricted_noisemap_collect_v3.py": "0bb110d32d4aee4cf47b802114e7b87779b1e86336e8e27c6125a7f4d9cd33ed",
+  "restricted_prior_lines_noise_maps.py": "ad5c2f351793bfdebb71426ceb5e3f11b5a6c32d85260ab1c6a3a5b7f2652c91",
+  "restricted_prior_reweight_noise_maps.py": "db6e1939d30080aa9cee4c876efed955ce96aa01a8482032ac9a640d1e2ed7b3",
+  "collect_results_for_restricted_prior.py (sim_keys_of, load_ce, restricted_issue_rb)": "3071a89501f09fb41b41fcf269d108cc2d4455dd44dd27099ae82a86cefdd27d"
+ }
+}

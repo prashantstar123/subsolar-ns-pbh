@@ -1,0 +1,97 @@
+{
+ "identity": {
+  "inputs": {
+   "calibration_envelope_sha256": {
+    "H1": "f48b82cd5d8eb3e3adb6fa861e5e2b905f915a7f6b209f2b025795996ba39954",
+    "L1": "c789f08ce52e3136c8c352c26bdbe653b6ffd841a688baa0ed192ff637eeaec5",
+    "V1": "dfe5d74f6ffa153f71780a071f96ce51edd65f057dba125142c1ae55ae071db9"
+   },
+   "code_sha256": "6b8c7f8b7499584493317f9f567454328c9034ff5a521aa95d6823a4d39e3e37",
+   "eos_indexed_sha256": null,
+   "psd_sha256": {
+    "H1": "7d9d2e9aa1b9f71af54370bfa1cdbc102dd91db35a692aebf8c63a33428a5e4a",
+    "L1": "0f9dd9110d020ffe4cab71966bf5f7774095b74dcdae9bf9f708d1aeacfead4c",
+    "V1": "4a0e61c1370e6b9bae88c46382e3d58e806e8d6ff086331f1875cb7fa250020e"
+   },
+   "strain_sha256": {
+    "H1": "2485d3bc888708168fdeb2553829d35266d71a3df7fa6632859c55dad726fb2c",
+    "L1": "7ee50ac98488467cf36167515b398bb6819057d842177ac47a69c03c04111e12",
+    "V1": "b6238afdd7d305a5385e65a71a627cee8d3ef02ce3d997023c4751e55c6fbcbb"
+   },
+   "table_sha256": null
+  },
+  "schema": "ssm_pe_h5_gated_seed_v6 run identity 1",
+  "settings": {
+   "bilby_incorrect_psd_normalization": "",
+   "calibration": {
+    "boundary": "none",
+    "correction_type": {
+     "H1": "data",
+     "L1": "data",
+     "V1": "template"
+    },
+    "fmax": 1600.0,
+    "fmin": 25.0,
+    "model": "bilby CubicSpline, sampled; factor by the exact precomputed linear map of FastCubicSpline (v5)",
+    "nodes": 10,
+    "prior": "CalibrationPriorDict.from_envelope_file"
+   },
+   "check_point_delta_t": 900,
+   "check_point_plot": false,
+   "dmax": 300.0,
+   "dmin": 5.0,
+   "dquadmon_kappa1": null,
+   "dur": 1024,
+   "flo": 25.0,
+   "fmax": 1600.0,
+   "fs": 4096.0,
+   "gate_half_width": null,
+   "gate_shape": null,
+   "gate_taper": null,
+   "gates": null,
+   "highpass": "Butterworth order 8, 15 Hz, sosfiltfilt",
+   "isco_taper": true,
+   "kappa1": null,
+   "likelihood": "MBGravitationalWaveTransient, phase marginalised, reference_chirp_mass = mc_lo, distance sampled (UniformSourceFrame, Planck15)",
+   "mass_prior": "UniformInComponentsChirpMass, UniformInComponentsMassRatio",
+   "maxmcmc": 500000,
+   "mc_hi": 0.357,
+   "mc_lo": 0.349,
+   "model": "PBH",
+   "naccept": 60,
+   "nlive": 1000,
+   "npool": 15,
+   "q_max": 1.0,
+   "q_min": 0.125,
+   "rolloff": 0.4,
+   "sample": "acceptance-walk",
+   "sampler": "dynesty",
+   "seed": 20261210,
+   "spin_bound": 0.9,
+   "spin_prior": "AlignedSpin, a uniform on [0, spin_bound]",
+   "start": 1267724949,
+   "t0": 1267724288,
+   "time_prior": "trig +- 0.1 s",
+   "trig": 1267725971.0234,
+   "z_table": {
+    "cosmology": "Planck15",
+    "method": "bilby luminosity_distance_to_redshift at the nodes, linear interpolation, error outside",
+    "nodes": 2951
+   }
+  },
+  "versions": {
+   "astropy": "8.0.1",
+   "bilby": "2.8.1",
+   "dynesty": "3.1.0",
+   "h5py": "3.16.0",
+   "lal": "7.7.1",
+   "lalsimulation": "6.2.1",
+   "numpy": "2.2.6",
+   "python": "3.11.15",
+   "scipy": "1.13.1"
+  }
+ },
+ "label": "ssm_v10_PBH_chi0.9_isco_fmax1600_mUIC_dl5-300_calS10_seed20261210_nl1000_id4c476fdcc1e1",
+ "repeat_key": "7079bfa21b5a",
+ "run_id": "4c476fdcc1e1"
+}

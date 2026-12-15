@@ -1,0 +1,59 @@
+{
+ "identity": {
+  "argv": {
+   "chi": 0.0,
+   "injection": "NS",
+   "m1": 0.6,
+   "m2": 0.4,
+   "nlive": 1000,
+   "npool": 4,
+   "recovery": "NS",
+   "snr_target": 9.0
+  },
+  "bilby_incorrect_psd_normalization": "",
+  "gwss": {
+   "GWSS_DPRIOR": "10,1000",
+   "GWSS_FMAX": "2048",
+   "GWSS_FS": "4096",
+   "GWSS_INJ_DRAW": "503",
+   "GWSS_INJ_EXT": "4.0143,1.0136,0.6,0.4,1.0,1446995943.362",
+   "GWSS_NSAMAX": "0.05",
+   "GWSS_TABLE": "lambda_table_nuc2000_sub_stdcrust_nofallback_v4b_clean_sortL05.npz"
+  },
+  "inputs": {
+   "code_sha256": "8511c8b70ec83000d630c329fc98bc5a82f867100a8197e49722bb1d3f53519e",
+   "eos_indexed_sha256": "bde50665bf01c67a3a935e71a6dcf4750ab36bbd9ac6b1cb996174e2b503f825",
+   "noise_curves": {
+    "H1": {
+     "file": "aLIGO_O4_high_asd.txt",
+     "sha256": "eb5ec9b081c3d86d2f4257b9aff6a57566d168b8a95e5e57b7909eebad021780"
+    },
+    "L1": {
+     "file": "aLIGO_O4_high_asd.txt",
+     "sha256": "eb5ec9b081c3d86d2f4257b9aff6a57566d168b8a95e5e57b7909eebad021780"
+    },
+    "V1": {
+     "file": "avirgo_O4high_NEW.txt",
+     "sha256": "07eae64166a762db30cda3f757b6546723ce6209be633f7915efc7f270ae0a00"
+    }
+   },
+   "rectable_sha256": "7d6fb0d6b385a0ea3a2373e40e9e239448b038ef5789ca43674017c066b8a342",
+   "table_sha256": "7d6fb0d6b385a0ea3a2373e40e9e239448b038ef5789ca43674017c066b8a342"
+  },
+  "schema": "subsolar_injection_fast_cl_v14 run identity 1",
+  "versions": {
+   "astropy": "8.0.1",
+   "bilby": "2.8.1",
+   "dynesty": "3.1.0",
+   "lal": "7.7.1",
+   "lalsimulation": "6.2.1",
+   "numpy": "2.2.6",
+   "python": "3.11.15",
+   "scipy": "1.13.1"
+  }
+ },
+ "label": "fast_NSinj_NSrec_m0.6_0.4_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw503_v14_1f45ba547187",
+ "repeat_key": "07e5c3cdcd35",
+ "run_id": "1f45ba547187",
+ "sampler_seed": 2791907611
+}

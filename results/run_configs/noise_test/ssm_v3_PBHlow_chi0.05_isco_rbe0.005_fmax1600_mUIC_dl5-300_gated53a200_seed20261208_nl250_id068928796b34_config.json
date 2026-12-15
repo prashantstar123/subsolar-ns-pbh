@@ -1,0 +1,141 @@
+{
+ "identity": {
+  "inputs": {
+   "code_sha256": "51d3c1174520a7c3bbf5d554bf200f774b50ea11089630e8964923d74f36248a",
+   "eos_indexed_sha256": null,
+   "fastlike_sha256": {
+    "fastlike_check_v1.py": "b46f2a1e3f1fc05f97d35290f1b0a0ce393dbd0ba252f25ea703340e98d79a5d",
+    "fastlike_v3.py": "f2fd153aa413af86b9e4c785a5b64f774153cd314219d1ed369f8d1afb03ccd9"
+   },
+   "psd_sha256": {
+    "H1": "7d9d2e9aa1b9f71af54370bfa1cdbc102dd91db35a692aebf8c63a33428a5e4a",
+    "L1": "0f9dd9110d020ffe4cab71966bf5f7774095b74dcdae9bf9f708d1aeacfead4c",
+    "V1": "4a0e61c1370e6b9bae88c46382e3d58e806e8d6ff086331f1875cb7fa250020e"
+   },
+   "strain_sha256": {
+    "H1": "2485d3bc888708168fdeb2553829d35266d71a3df7fa6632859c55dad726fb2c",
+    "L1": "7ee50ac98488467cf36167515b398bb6819057d842177ac47a69c03c04111e12",
+    "V1": "b6238afdd7d305a5385e65a71a627cee8d3ef02ce3d997023c4751e55c6fbcbb"
+   },
+   "table_sha256": null
+  },
+  "schema": "ssm_pe_h5_gated_seed_v3 run identity 1",
+  "settings": {
+   "bilby_incorrect_psd_normalization": "",
+   "check_point_delta_t": 900,
+   "dmax": 300.0,
+   "dmin": 5.0,
+   "dquadmon_kappa1": null,
+   "dur": 1024,
+   "fast_likelihood_v12": {
+    "check": "fastlike_check_v1",
+    "module": "fastlike_v3",
+    "note": "exact: every likelihood value equal to bilby RelativeBinningGravitationalWaveTransient; added after the default seed, so the seed is that of the same v11 configuration",
+    "startup_points": {
+     "around_fiducial": 50,
+     "prior_transform": 150
+    },
+    "tolerance": 1e-09,
+    "waveform": "bit-identical to the code source at every check point"
+   },
+   "flo": 25.0,
+   "fmax": 1600.0,
+   "fs": 4096.0,
+   "gate_half_width": 1.0,
+   "gate_shape": "inverse Tukey: zero within the half-width, cosine taper over the taper width",
+   "gate_taper": 0.5,
+   "gates": {
+    "H1": [
+     514.0
+    ],
+    "L1": [
+     174.0,
+     632.7
+    ]
+   },
+   "highpass": "Butterworth order 8, 15 Hz, sosfiltfilt",
+   "isco_taper": true,
+   "kappa1": null,
+   "likelihood": "RelativeBinningGravitationalWaveTransient (bilby 2.8.1), phase marginalised, epsilon 0.005, chi 1, fiducial = the SSM_RB_FIDUCIAL point (moved like the injection in noise-test real mode), source src_pbh at the bin edges (analysis band [FLO, FMAX] for the fiducial waveform), distance sampled (UniformSourceFrame, Planck15)",
+   "likelihood_rb": {
+    "chi": 1,
+    "epsilon": 0.005,
+    "fiducial_file_sha256": "5cef3f55a8a660aba09fb8b4ca19dbf3ab799ee1ed12b5d74fd31cc30d7369f9",
+    "fiducial_model": "PBHlow",
+    "fiducial_parameters": {
+     "chi_1": 0.021329801262305655,
+     "chi_2": 0.04964957111663116,
+     "chirp_mass": 0.35195937199976607,
+     "dec": -0.6617974104939846,
+     "geocent_time": 1267725970.972101,
+     "luminosity_distance": 79.72739627412793,
+     "mass_ratio": 0.677556079278094,
+     "phase": 0.0,
+     "psi": 1.562503183336042,
+     "ra": 3.773809097730183,
+     "theta_jn": 0.9256288861695214
+    },
+    "fiducial_parameters_file": {
+     "chi_1": 0.021329801262305655,
+     "chi_2": 0.04964957111663116,
+     "chirp_mass": 0.35195937199976607,
+     "dec": -0.6617974104939846,
+     "geocent_time": 1267725970.972101,
+     "luminosity_distance": 79.72739627412793,
+     "mass_ratio": 0.677556079278094,
+     "phase": 0.0,
+     "psi": 1.562503183336042,
+     "ra": 3.773809097730183,
+     "theta_jn": 0.9256288861695214
+    },
+    "fiducial_time_shift_s": 0,
+    "likelihood": "RB"
+   },
+   "mass_prior": "UniformInComponentsChirpMass, UniformInComponentsMassRatio",
+   "maxmcmc": 500000,
+   "mc_hi": 0.357,
+   "mc_lo": 0.349,
+   "model": "PBHlow",
+   "naccept": 60,
+   "nlive": 250,
+   "npool": 15,
+   "q_max": 1.0,
+   "q_min": 0.125,
+   "rolloff": 0.4,
+   "sample": "acceptance-walk",
+   "sampler": "dynesty",
+   "seed": 20261208,
+   "speedups_v9": {
+    "distance_marginalization": true,
+    "note": "exact for black holes: distance marginalised with bilby's lookup table over the same UniformSourceFrame prior; sky sampled as zenith/azimuth in the H1-L1 frame (isotropic) and time at H1 (uniform, same width)",
+    "sky_frame": "H1L1",
+    "time_reference": "H1"
+   },
+   "spin_bound": 0.05,
+   "spin_prior": "AlignedSpin, a uniform on [0, spin_bound]",
+   "start": 1267724949,
+   "t0": 1267724288,
+   "time_prior": "trig +- 0.1 s",
+   "trig": 1267725971.0234,
+   "z_table": {
+    "cosmology": "Planck15",
+    "method": "bilby luminosity_distance_to_redshift at the nodes, linear interpolation, error outside",
+    "nodes": 2951
+   }
+  },
+  "versions": {
+   "astropy": "8.0.1",
+   "bilby": "2.8.1",
+   "dynesty": "3.1.0",
+   "h5py": "3.16.0",
+   "lal": "7.7.1",
+   "lalsimulation": "6.2.1",
+   "numpy": "2.2.6",
+   "python": "3.11.15",
+   "scipy": "1.13.1"
+  }
+ },
+ "label": "ssm_v3_PBHlow_chi0.05_isco_rbe0.005_fmax1600_mUIC_dl5-300_gated53a200_seed20261208_nl250_id068928796b34",
+ "repeat_key": "fe0ea9aad247",
+ "run_id": "068928796b34"
+}

@@ -1,0 +1,16 @@
+NOISE TEST COUNT (final): 50 Gaussian realisations, 18 without a valid value (counted both ways), denominator 51
+EVENT wide a with narrow a   T_obs +6.8664  c 0  m 18  p 0.0196 to 0.3725  Clopper-Pearson 95 % upper limit (c+m of 50) 0.4858 [same-letter pair, never quoted alone]  real-noise stretches with T >= T_obs: 0 of 9 (7 without a value)
+EVENT wide a with narrow b   T_obs +6.7945  c 0  m 18  p 0.0196 to 0.3725  Clopper-Pearson 95 % upper limit (c+m of 50) 0.4858  real-noise stretches with T >= T_obs: 0 of 9 (7 without a value)
+EVENT wide b with narrow a   T_obs +6.3707  c 0  m 18  p 0.0196 to 0.3725  Clopper-Pearson 95 % upper limit (c+m of 50) 0.4858  real-noise stretches with T >= T_obs: 0 of 9 (7 without a value)
+EVENT wide b with narrow b   T_obs +6.2989  c 0  m 18  p 0.0196 to 0.3725  Clopper-Pearson 95 % upper limit (c+m of 50) 0.4858 [same-letter pair, never quoted alone]  real-noise stretches with T >= T_obs: 0 of 9 (7 without a value)
+QUOTED p = 0.3725 (largest upper end, wide a with narrow a); spread of the four upper ends 0.3725 to 0.3725; Clopper-Pearson 95 % upper limit 0.4858
+NOISE-FREE REALISATION: T = -0.0640 (valid)
+REAL-NOISE STRETCH nt_r720256: T = - (no valid value (wide missing, narrow valid))
+REAL-NOISE STRETCH nt_r721280: T = - (no valid value (wide missing, narrow missing))
+REAL-NOISE STRETCH nt_r722304: T = - (no valid value (wide missing, narrow missing))
+REAL-NOISE STRETCH nt_r723328: T = - (no valid value (wide missing, narrow valid))
+REAL-NOISE STRETCH nt_r726037: T = -0.0296 (valid)
+REAL-NOISE STRETCH nt_r728085: T = - (no valid value (wide missing, narrow missing))
+REAL-NOISE STRETCH nt_r729109: T = - (no valid value (wide missing, narrow missing))
+REAL-NOISE STRETCH nt_r730133: T = +0.3878 (valid)
+REAL-NOISE STRETCH nt_r731157: T = - (no valid value (wide missing, narrow missing))

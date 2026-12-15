@@ -1,0 +1,29 @@
+{
+ "script": "kappa_check_one_run_reused_outputs.py",
+ "script_sha256": "f7e6a9770bc9905ea249718b8e5b14303931c2e985a862bcc9fd8d5299ab0d28",
+ "result": "v14b_NSinj_NSlowrec_m1_0.7_chi0.0_snr9_27d2b3124f04_id24fe9515c45c/fast_NSinj_NSrec_m1.0_0.7_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw503_v14_24fe9515c45c_result.json",
+ "result_sha256": "2bd3ac4f3bc7b230b22b76c9f5d4e20df5cfbca492015c379ec94345ffa00c9e",
+ "label": "fast_NSinj_NSrec_m1.0_0.7_chi0.0_snr9.0_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_idraw503_v14_24fe9515c45c",
+ "run_id": "24fe9515c45c",
+ "log_evidence": -21.398595436143793,
+ "output": {
+  "nkappa": 200,
+  "ratio": "mean_over_five_eos",
+  "ratio_file": "codes/kappa_ht_ratio_v4b_v3.json",
+  "ratio_file_sha256": "601300bfac95b3f8a993592fb2a3305ca5652b102353f3de6a168503d5f9efbe",
+  "fit_minus_stored_max_abs": 0.0,
+  "dlnl_mean": 1.3289841677224246e-05,
+  "dlnl_sd": 0.00032191864618279724,
+  "dlnl_min": -0.0018017905583675997,
+  "dlnl_max": 0.0013558794127881413,
+  "delta_ln_z": 1.3341653038742704e-05,
+  "delta_ln_z_err": 2.2760159740677326e-05,
+  "ess": 199.99997927900728,
+  "share_lambda_above_1e8": 0.0,
+  "scale2_check": {
+   "lnl": 33.55207915537614,
+   "lnl_scale2": 33.57196807064142
+  }
+ },
+ "seconds": 13.118246078491211
+}

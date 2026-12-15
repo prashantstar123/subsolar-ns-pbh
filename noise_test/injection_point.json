@@ -1,0 +1,60 @@
+{
+ "model": "PBHlow",
+ "log_likelihood_ratio": 22.898640045979704,
+ "params": {
+  "mass_ratio": 0.677556079278094,
+  "chirp_mass": 0.35195937199976607,
+  "luminosity_distance": 79.72739627412793,
+  "dec": -0.6617974104939846,
+  "ra": 3.773809097730183,
+  "theta_jn": 0.9256288861695214,
+  "psi": 1.562503183336042,
+  "phase": 0.0,
+  "chi_1": 0.021329801262305655,
+  "chi_2": 0.04964957111663116,
+  "geocent_time": 1267725970.972101
+ },
+ "fixed_at": "2026-12-11 11:49:02 KST",
+ "supersedes": {
+  "file": "an earlier input file",
+  "sha256": "cc59c395444d2e04893ac96e147ce37d8546cadae0332d82e01aee1b3c3f28b6",
+  "what": "point maximised with the old 1024-s spectra; the fixed spectra are now the 128-s held-out spectra psd_128s"
+ },
+ "reason": "direct maximisation of the phase-marginalised log-likelihood ratio on the gated on-source data with the fixed 128-s spectra (an earlier program; starts = the point plus the top samples of three runs); the best starts agree to 1.2e-03 in ln L",
+ "top5_starts": [
+  {
+   "sample": 209339,
+   "lnL_start": 21.378927239348933,
+   "lnL_opt": 22.89863999452884
+  },
+  {
+   "sample": 100321,
+   "lnL_start": 22.04679011052215,
+   "lnL_opt": 22.898416521192992
+  },
+  {
+   "sample": 209343,
+   "lnL_start": 21.679745122873257,
+   "lnL_opt": 22.897995941116584
+  },
+  {
+   "sample": 100330,
+   "lnL_start": 20.452475365532443,
+   "lnL_opt": 22.897865467474062
+  },
+  {
+   "sample": 209350,
+   "lnL_start": 19.801751269159332,
+   "lnL_opt": 22.897437962779595
+  }
+ ],
+ "optimiser": {
+  "file": "an earlier program",
+  "sha256": "645975624938fc7de3eb3ea50d1f55e8529d55e8cca0742e58060a7bdc5fa7b6",
+  "result_json_sha256": "efd2f975fa6acbbb39f19f675a0ba869adb06af24021b4de6597d28101bf0df9",
+  "log_sha256": "062466a0e384d5f65384ca36e5da943455d542ac30d9c41c15458ea24c98098e"
+ },
+ "code_sha256": "3629d3512e896581c36aeccd8fdcfa579c3f0e4097bec74cc39d88fac81be70b",
+ "boundary_note": "chi_2 = 0.0496 lies 0.0004 below the low-spin bound 0.05; mass_ratio 0.6776",
+ "final_check_rule": "this point is fixed before any production noise run. Its log-likelihood is compared with the largest-likelihood sample of the deciding PBHlow gated runs with the 128-s spectra (pbhlow_gat_a, pbhlow_gat_b, version r7v16cal) and the difference is reported; the injection point does not change afterwards."
+}

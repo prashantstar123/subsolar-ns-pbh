@@ -1,0 +1,16 @@
+0.5+0.3  NSlow  DONE True walk True pass  lnZ-lnN 15.580 +- 0.146
+0.5+0.5  NSlow  DONE True walk True pass  lnZ-lnN 16.266 +- 0.144
+0.6+0.6  NSlow  DONE True walk True pass  lnZ-lnN 17.252 +- 0.144
+0.7+0.5  NSlow  DONE True walk True pass  lnZ-lnN 17.442 +- 0.143
+0.8+0.4  NSlow  DONE True walk True pass  lnZ-lnN 16.901 +- 0.146
+0.5+0.3  PBHlow DONE True walk True pass  lnZ-lnN 9.011 +- 0.140
+0.5+0.5  PBHlow DONE True walk True pass  lnZ-lnN 11.902 +- 0.138
+0.6+0.6  PBHlow DONE True walk True pass  lnZ-lnN 13.816 +- 0.135
+0.7+0.5  PBHlow DONE True walk True pass  lnZ-lnN 13.819 +- 0.138
+0.8+0.4  PBHlow DONE True walk True pass  lnZ-lnN 13.001 +- 0.141
+
+0.5+0.3  dynamical tide ln B 6.569 +- 0.202 | Table IV 6.404 +- 0.203 | change +0.164 +- 0.286 | both valid True
+0.5+0.5  dynamical tide ln B 4.364 +- 0.200 | Table IV 4.614 +- 0.200 | change -0.249 +- 0.283 | both valid True
+0.6+0.6  dynamical tide ln B 3.436 +- 0.197 | Table IV 3.437 +- 0.199 | change -0.001 +- 0.280 | both valid True
+0.7+0.5  dynamical tide ln B 3.623 +- 0.199 | Table IV 3.943 +- 0.199 | change -0.321 +- 0.282 | both valid True
+0.8+0.4  dynamical tide ln B 3.899 +- 0.203 | Table IV 3.521 +- 0.202 | change +0.378 +- 0.287 | both valid True

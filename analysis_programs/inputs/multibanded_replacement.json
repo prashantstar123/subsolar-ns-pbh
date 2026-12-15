@@ -1,0 +1,43 @@
+{
+ "kind": "multibanded_repeat_registration_v2",
+ "written": "2026-12-15 09:20:43 KST, before any start (v1 superseded: an independent check asked for the failed run's result and check-file checksums; v1 was never used)",
+ "rule": "decisions log line 894: a run that fails the reweighting check is repeated with the multibanded likelihood if time allows, otherwise reported as missing in the fixed seed order",
+ "replaces_failed_run": {
+  "run_id": "72ffc16b0f82",
+  "folder": "supercomputer_runs_1/out/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_80c61530526b_id72ffc16b0f82",
+  "reweighting": "ESS 999.4, rebuild ok, dlnZ -0.11756 > 0.1",
+  "result": "supercomputer_runs_1/out/v16rb_PBHinj_NSlowrec_m0.5_0.3_chi0.0_snr9_80c61530526b_id72ffc16b0f82/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_72ffc16b0f82_result.json",
+  "result_sha256": "331d0c2c3524194bdc76435a7984d2d03ea3e1b81788e060deb1a7aa80861d53",
+  "config_sha256": "26a7af3259f2e1b98b97017f14d07fd7320bae5dd9edf15cab56eac26fa0fe00",
+  "check_file": "work/rb_reference_check/out/fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_rbe0.005_v14_72ffc16b0f82_rbreweight.json",
+  "check_file_sha256": "beda28f98b8504fed4ba1277413f06a749a3969be47f90e236afb2200f891733",
+  "dlnz": -0.11755581585246949,
+  "ess": 999.4074546003764,
+  "passed": false,
+  "rebuild_check": {
+   "max_abs_difference_from_stored": 2.1242740899651835e-09,
+   "constant": "0",
+   "passed": true
+  }
+ },
+ "partner_run": {
+  "run_id": "2332d041a691",
+  "hypothesis": "PBHlow",
+  "likelihood": "RB",
+  "result_sha256": "af2b15860085994ddd193bef4ad959a18e4b3b2f9aa12762a328a668ed437786"
+ },
+ "repeat": {
+  "run_id": "656dcec0d9cb",
+  "repeat_key": "23b531489be3",
+  "label": "fast_PBHinj_NSrec_m0.5_0.3_chi0.0_snr9.0_n3_nsamax0.05_ext_fs4096_fmax2048_dp10_1000_v14_656dcec0d9cb",
+  "sampler_seed": 2045745844,
+  "npool": 16,
+  "code": "subsolar_injection.py",
+  "code_sha256": "318d35dff277bbaa7eec1da9a6fc1c63e0ff17c2f6d1f44bcbbaf67065c59a4e",
+  "job_file_sha256": "52dfcbddbc34cc1641861b96ad7c413c170506c1cbdc2ac68c1af63005d43f1f",
+  "probe_output_sha256": "b48a6643962670ff38b735e51bd60be3aed382af03333b82f578937fca4aa87d",
+  "data_key": "7f050fdfa053",
+  "prior_key": "1c7b588a7f5d"
+ },
+ "fixed_time": "2026-12-15 20:00:00 KST, workstation 2 clock, never extended: result and DONE must exist by then, otherwise the run is stopped and realisation 3 is reported missing in the fixed order"
+}
