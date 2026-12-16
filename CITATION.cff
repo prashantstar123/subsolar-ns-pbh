@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below, together with the paper."
+type: software
+title: "Code and results for: Neutron stars or primordial black holes? What the strain data of a sub-solar candidate can decide"
+version: "1.0"
+date-released: "2026-12-15"
+doi: 10.5281/zenodo.25244638
+url: "https://doi.org/10.5281/zenodo.25244638"
+repository-code: "https://github.com/prashantstar123/subsolar-ns-pbh"
+license: MIT
+authors:
+  - family-names: Thakur
+    given-names: Prashant
+    affiliation: "Department of Physics, Yonsei University, Seoul 03722, South Korea"
+keywords:
+  - sub-solar-mass binaries
+  - neutron stars
+  - primordial black holes
+  - gravitational waves
+  - Bayesian model selection

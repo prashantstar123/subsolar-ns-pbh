@@ -1,7 +1,33 @@
-# Sub-solar-mass binaries: neutron stars or primordial black holes
+# Neutron stars or primordial black holes? What the strain data of a sub-solar candidate can decide
 
-Code, configuration files, equation-of-state table and result files of the paper on sub-solar-mass compact binaries,
-which asks whether the strain data of such a binary can tell neutron stars (NS) from primordial black holes (PBH).
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25244638.svg)](https://doi.org/10.5281/zenodo.25244638)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Prashant Thakur**, Department of Physics, Yonsei University, Seoul 03722, South Korea
+
+Code, configuration files, equation-of-state table and result files of the paper
+
+> P. Thakur, *Neutron stars or primordial black holes? What the strain data of a sub-solar candidate can decide* (2026), submitted to arXiv.
+
+[Zenodo archive](https://doi.org/10.5281/zenodo.25244638) | [How to cite](#how-to-cite)
+
+## Abstract
+
+A compact binary lighter than the Sun would point to a new formation channel: its components could be primordial black holes (PBHs) or sub-solar neutron stars (NSs). Tides separate the two, but candidates are found near the detection threshold, in a single realisation of detector noise. We compare NS and PBH binaries by their Bayes factor $\mathcal{B}$, with the NS hypothesis drawn from a nuclear equation-of-state posterior, at an optimal network signal-to-noise ratio of 9 and for components between 0.3 and 1.0 $M_\odot$. In data without noise every signal up to a chirp mass of 0.425 $M_\odot$ receives a strong verdict for the true hypothesis. In Gaussian noise $\ln\mathcal{B}$ falls on average and the verdict depends on the realisation, but none of 80 realisations gives a strong verdict for the wrong hypothesis. On the candidate SSM200308 all four verdicts are inconclusive. $\ln\mathcal{B}$ favours PBHs with spins up to 0.9 by about 7, but a consistency test of the evidences leaves the hypotheses unresolved. In a noise test no realisation with a valid result reaches such a preference, but 18 of 50 have no valid result, which leaves its $p$ value between 0.02 and 0.37. We publish the complete analysis of the candidate S251112cm before its strain data are released.
+
+<p align="center"><img src="results/figure1_decision_map.png" width="760" alt="Figure 1 of the paper: Bayes factors of the decision map against the source-frame chirp mass"></p>
+
+**Figure 1 of the paper.** Bayes factors of Table IV against the source-frame chirp mass. Each point is $\ln\mathcal{B}$ of the true hypothesis over the other one in zero-noise data at an optimal network SNR of 9. Both hypotheses allow $|\chi_i|\le0.05$. The shaded bars show the 16th to 84th percentile range of $\ln\mathcal{B}$ over the Gaussian-noise realisations of Table V for the median-EOS NS signal and the PBH signal. The dashed line marks $\ln\mathcal{B}=3$.
+
+## S251112cm: the analysis fixed before its data release
+
+The analysis of the sub-solar-mass candidate S251112cm was fixed, and made public in this repository and on Zenodo on
+15 December 2026, before the release of its strain data, planned for 16 December 2026. The archived version is tagged
+`v1.0`. `s251112cm/run_s251112cm.sh` runs it step by step, as described in
+[The S251112cm analysis](#the-s251112cm-analysis-appendix-of-the-paper).
+
+## Contents
+
 The package contains the four analyses of the paper, the final result files, and the programs that turn the runs into
 the paper's tables and figures:
 
@@ -15,8 +41,6 @@ the paper's tables and figures:
 | `results/` | the final result files: the values of Tables IV and V, Figures 1, 2 and 3, the coverage test, the restricted prior, the SSM200308 verdicts, the noise test, the dynamical-tide comparison, the quadrupole check of the decision map, and the configuration file of every run |
 | `paper_tables_figures/` | the programs that write Tables IV and V and draw Figures 1 and 2 from the final result file, and Figure 3 from the final count of the noise test |
 | `analysis_programs/` | the programs that made the final result file from the runs: the result collector, the reweighting check, the coverage test, the restricted prior, the dynamical-tide comparison and the quadrupole check of the simulations |
-
-Reference: the paper will be listed here with its arXiv number.
 
 Every program starts with a description of what it does. `SHA256SUMS` lists the sha256 of every file of the package
 (check with `sha256sum -c SHA256SUMS`). `PROVENANCE.tsv` gives, for every program and data file, the sha256 of the
@@ -292,6 +316,23 @@ deformability `Lambda` and the radius `R_km` of each of the 1852 nucleonic equat
 on that grid (NaN outside its mass range), the draw number `draw`, the maximum mass `mmax`, the lowest supported mass
 `mlow` and the row of the unsorted table `source_row`; the rows are sorted by Lambda(0.5 Msun). `eos_indexed.py`
 reads it. The programs check its sha256 (`7d6fb0d6b385a0ea3a2373e40e9e239448b038ef5789ca43674017c066b8a342`).
+
+## How to cite
+
+If you use this code or these results, please cite the paper and, for the code, its Zenodo record
+(also in `CITATION.bib` and `CITATION.cff`). The entry of the paper is added here when arXiv announces it.
+
+```bibtex
+@software{Thakur2026subsolarCode,
+  author    = "Thakur, Prashant",
+  title     = "{Code and results for: Neutron stars or primordial black holes? What the strain data of a sub-solar candidate can decide}",
+  version   = "1.0",
+  publisher = "Zenodo",
+  doi       = "10.5281/zenodo.25244638",
+  url       = "https://doi.org/10.5281/zenodo.25244638",
+  year      = "2026"
+}
+```
 
 ## License
 
