@@ -176,7 +176,7 @@ case "${1:-}" in
     FLW=$([ -f $W/$T2/segment.json ] && $PY -c "import json,sys; print(json.load(open(sys.argv[1]))['flo'])" $W/$T2/segment.json || echo '<FLO>')
     DETS=$([ -f $W/$T2/segment.json ] && $PY -c "import json,sys; print(','.join(json.load(open(sys.argv[1]))['used']))" $W/$T2/segment.json || echo '<detectors>')
     SEGX=$([ -f $W/$T2/segment.json ] && $PY -c "import json,sys; s = json.load(open(sys.argv[1])); print('%d,%d' % (s['start'], s['start'] + s['dur']))" $W/$T2/segment.json || echo '<start,end>')
-    run "$CALENV EP_GATES=1 EP_MC_LO=$LO EP_MC_HI=$HI EP_DMAX=$DM $EP mlpoint $RAWDIRS $W $T2 $NTP \$(ls $O/${T2}_epf*_BH_chi0.05*_dmax${DM}_mc*_result.json | $NTSELECT)"
+    run "$CALENV EP_GATES=1 EP_MC_LO=$LO EP_MC_HI=$HI EP_DMAX=$DM $EP mlpoint $RAWDIRS $W $T2 $NTP \$(ls $O/${T2}_epf*_BH_chi0.05*_dmax${DM}_mc*_result.json | grep -v _chg- | $NTSELECT)"
     for c in 0.9 0.05; do run "$CALENV EP_NT_MODE=zero EP_NT_PARAMS=$NTP EP_GATES=1 EP_MC_LO=$LO EP_MC_HI=$HI EP_DMAX=$DM $EP pe $RAWDIRS $W $T2 $O BH $c $NL $NPOOL $S1"; done
     for s in $(seq 1 99); do for c in 0.9 0.05; do
       run "$CALENV EP_NT_MODE=gauss EP_NT_SEED=$s EP_NT_PARAMS=$NTP EP_GATES=1 EP_MC_LO=$LO EP_MC_HI=$HI EP_DMAX=$DM $EP pe $RAWDIRS $W $T2 $O BH $c $NL $NPOOL $S1"
