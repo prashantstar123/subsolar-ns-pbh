@@ -120,27 +120,27 @@ def do_rotation(a, B, post, keys, n):
     if not ROT:
         print('RESULT mbfull %s: n %d, largest |dlnL| %s, mean |dlnL| %s, mean dlnL %s -> %s%s' % (label, len(o), _g(smb), _g(amb), _sg(float(np.mean(dmb))),
               'PASS' if mbpass else 'FAIL (the full-grid reweighting correction of the next line replaces the run; if it is not valid, the verdict is inconclusive)', _bind(B)), flush=True)
-        print('RESULT fullgrid %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s -> %s%s' % (label, FG['n'], _sg(FG['delta_ln_z']), _g(FG['delta_ln_z_err']), _g(FG['ess']), _g(FG['max_weight']),
+        print('RESULT fullgrid %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s -> %s%s' % (label, FG['n'], _sg(FG['delta_ln_z']), _g(FG['delta_ln_z_err']), _ess_txt(FG['ess'], FG['ess_ok']), _g(FG['max_weight']),
               _g(FG['halves_diff']), 'VALID' if FG['valid'] else 'NOT VALID (%s): if the full-grid check fails, the verdict is inconclusive' % '; '.join(FG['invalid_reasons']), _bind(B)), flush=True)
     else: print('ROTATION %s: the direct static likelihood minus the multibanded one at the %d rotation samples: largest |dlnL| %.3e, mean |dlnL| %.3e (information; the decision reads the mbfull check over all samples)' % (label, len(o), smb, amb), flush=True)
     if not ROT: return dict(nrot=int(len(o)), mb_full_max_abs=smb, mb_full_mean_abs=amb, mb_full_pass=mbpass, full_grid_correction=FG), dict(lnl_mb=o[:, 0], lnl_static=o[:, 1])
     dl = o[:, 2] - o[:, 1]; ww = np.exp(dl - dl.max()); lz = float(np.log(np.mean(ww)) + dl.max()); se = float(np.std(ww)/np.sqrt(len(ww))/np.mean(ww))
-    dq = o[:, 3] - o[:, 1]; wq = np.exp(dq - dq.max()); lzq = float(np.log(np.mean(wq)) + dq.max()); gchg = abs(lzq - lz)
+    dq = o[:, 3] - o[:, 1]; dq_mx = float(dq.max()); wq = np.exp(dq - dq_mx); lzq = float(np.log(np.mean(wq)) + dq_mx); gchg = abs(lzq - lz)
     seq = float(np.std(wq)/np.sqrt(len(wq))/np.mean(wq))
-    qn = wq/wq.sum(); ess = float(1/np.sum(qn**2)); wmax = float(qn.max()); i1 = (np.arange(len(wq)) % 2) == 0
-    halves = abs(math.log(float(np.mean(wq[i1]))) - math.log(float(np.mean(wq[~i1]))))
-    why = [x for x, c in (('effective size %.0f < 100' % ess, ess < 100), ('largest normalised weight %.3f >= 0.05' % wmax, wmax >= 0.05), ('halves differ by %.3f >= 0.05' % halves, halves >= 0.05),
-                           ('grid doubling changes the correction by %.3f >= 0.02' % gchg, gchg >= 0.02)) if c]
+    qn = wq/wq.sum(); ess, ess_ok = _ess_check(wq); wmax = float(qn.max())
+    halves = _halves_diff(dq, wq, dq_mx)
+    why = [x for x, c in (('effective size %.0f < 100' % ess if ess < ESS_MIN else 'effective size < 100 (below 100 before rounding)', not ess_ok), ('largest normalised weight %.3f >= 0.05' % wmax, not wmax < 0.05), ('halves differ by %.3f >= 0.05' % halves, not halves < 0.05),
+                           ('grid doubling changes the correction by %.3f >= 0.02' % gchg, not gchg < 0.02)) if c]
     valid = not why
     dj, dj2 = o[:, 3] - o[:, 0], o[:, 2] - o[:, 0]; RJ = rw_stats(dj, seed=7); RJ2 = rw_stats(dj2, seed=7); jchg = abs(RJ['delta_ln_z'] - RJ2['delta_ln_z']) if (RJ['n'] and RJ2['n']) else float('nan')
     jwhy = list(RJ['invalid_reasons']) + (['grid doubling changes the correction by %.3f >= 0.02' % jchg] if not jchg < 0.02 else [])
-    print('RESULT rotation_mb %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s, grid doubling change %s -> %s%s' % (label, RJ['n'], _sg(RJ['delta_ln_z']), _g(RJ['delta_ln_z_err']), _g(RJ['ess']), _g(RJ['max_weight']),
+    print('RESULT rotation_mb %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s, grid doubling change %s -> %s%s' % (label, RJ['n'], _sg(RJ['delta_ln_z']), _g(RJ['delta_ln_z_err']), _ess_txt(RJ['ess'], RJ['ess_ok']), _g(RJ['max_weight']),
           _g(RJ['halves_diff']), _g(jchg), 'VALID' if not jwhy else 'NOT VALID (%s)' % '; '.join(jwhy), _bind(B)), flush=True)
     print('RESULT rotation %s: %d random samples: direct static minus multibanded max |%.3e| | rotating minus static: mean %+.4f, sd %.4f, range %+.3f..%+.3f | Delta ln Z = ln E[exp(dlnL)] = %s +- %s'
-          ' | grid doubled %s (change %s) | ess %s, largest weight %s, halves %s -> %s%s' % (label, len(o), smb, dl.mean(), dl.std(), dl.min(), dl.max(), _sg(lzq), _g(seq), _sg(lzq), _g(gchg), _g(ess), _g(wmax), _g(halves),
+          ' | grid doubled %s (change %s) | ess %s, largest weight %s, halves %s -> %s%s' % (label, len(o), smb, dl.mean(), dl.std(), dl.min(), dl.max(), _sg(lzq), _g(seq), _sg(lzq), _g(gchg), _ess_txt(ess, ess_ok), _g(wmax), _g(halves),
           'VALID' if valid else 'NOT VALID (%s): include the rotation in a rerun, or the verdict is inconclusive' % '; '.join(why), _bind(B)), flush=True)
     return dict(nrot=int(len(o)), static_minus_mb_max_abs=smb, mb_full_mean_abs=amb, mb_full_pass=mbpass, full_grid_correction=FG, dlnl_mean=float(dl.mean()), dlnl_sd=float(dl.std()), dlnl_min=float(dl.min()), dlnl_max=float(dl.max()),
-                delta_ln_z_200=lz, delta_ln_z_err_200=se, delta_ln_z=lzq, delta_ln_z_err=seq, grid_doubling_change=gchg, ess=ess, max_weight=wmax, halves_diff=halves, valid=valid, invalid_reasons=why,
+                delta_ln_z_200=lz, delta_ln_z_err_200=se, delta_ln_z=lzq, delta_ln_z_err=seq, grid_doubling_change=gchg, ess=ess, ess_ok=bool(ess_ok), max_weight=wmax, halves_diff=halves, valid=valid, invalid_reasons=why,
                 method='an earlier program: t(f) = t_c - tau(f), 200-point time grid; Delta ln Z = ln E_post[exp(lnL_rot - lnL_static)]; both with the sample\'s calibration factor'), dict(lnl_mb=o[:, 0], lnl_static=o[:, 1], lnl_rot400=o[:, 3], lnl_rot=o[:, 2], idx=idx)
 def rotation_bs(a_json, b_json):
     A, Bo = json.load(open(a_json)), json.load(open(b_json))
@@ -163,16 +163,51 @@ def snrs(B, p):
     return complex(tot.d_inner_h), float(np.real(tot.optimal_snr_squared))
 def lse(x): m = np.max(x); return float(m + np.log(np.sum(np.exp(x - m))))
 def kish(lw): w = np.exp(lw - np.max(lw)); return float(w.sum()**2/np.sum(w**2))
+ESS_MIN, _LME_MIN = 100.0, sys.float_info.min
+def _ess_check(w):
+    w = np.asarray(w, float); s = float(np.sum(w))
+    if not (math.isfinite(s) and s > 0): return float('nan'), False
+    q = w/s; ess = float(1.0/np.sum(q**2))
+    if abs(ess - ESS_MIN) <= 1e-9*ESS_MIN:
+        # Only within the roundoff band around the cut: evaluate (sum w)^2/sum w^2 exactly on represented nonnegative weights.
+        from fractions import Fraction
+        ex = [Fraction(float(a_)) for a_ in w if a_ > 0]
+        if not ex: return 0.0, False
+        s1 = sum(ex); s2 = sum(x*x for x in ex)
+        return float(s1*s1/s2), bool(s1*s1 >= Fraction(ESS_MIN)*s2)
+    return ess, bool(math.isfinite(ess) and ess >= ESS_MIN)
+def _ess_txt(ess, ess_ok):
+    return _g(ess) + (' (<100)' if (not ess_ok and math.isfinite(ess) and ess >= ESS_MIN) else '')
+def _lme(dl_sub, w_sub, mx):
+    m_ = float(w_sub.mean())
+    if m_ >= _LME_MIN: return mx + math.log(m_)
+    ms = float(np.max(dl_sub))
+    return ms + math.log(float(np.exp(dl_sub - ms).mean()))
+def _halves_diff(dl, w, mx):
+    i1 = (np.arange(len(w)) % 2) == 0
+    if not (i1.any() and (~i1).any()): return float('nan')
+    m1, m2 = float(w[i1].mean()), float(w[~i1].mean())
+    if m1 >= _LME_MIN and m2 >= _LME_MIN: return abs(math.log(m1) - math.log(m2))
+    return abs(_lme(dl[i1], w[i1], mx) - _lme(dl[~i1], w[~i1], mx))
+def _gate_loss(snr2, gated):
+    if not snr2 > 0: return 0.0, False
+    from fractions import Fraction
+    sq, gq = Fraction(float(snr2)), Fraction(float(gated))
+    return float((sq - gq)/sq), bool((sq - gq)*100 > sq)
 def rw_stats(dl, seed=5, nboot=400):
     dl = np.asarray(dl, float); n = int(len(dl)); fin = bool(n and np.all(np.isfinite(dl)))
     if fin:
-        mx = float(np.max(dl)); w = np.exp(dl - mx); lz = mx + math.log(float(w.mean())); q = w/w.sum(); ess = float(1/np.sum(q**2)); wmax = float(q.max()); i1 = (np.arange(n) % 2) == 0
-        halves = abs(math.log(float(w[i1].mean())) - math.log(float(w[~i1].mean()))) if (i1.any() and (~i1).any()) else float('nan')
-        rng = np.random.default_rng(seed); eb = float(np.std([mx + math.log(float(w[rng.integers(0, n, n)].mean())) for _ in range(nboot)], ddof=1)) if n > 1 else float('nan')
-    else: lz = eb = ess = wmax = halves = float('nan')
-    why = [x for x, c in (('log-likelihood differences that are not numbers', not fin), ('effective size %.0f < 100' % ess, not ess >= 100), ('largest normalised weight %.3f >= 0.05' % wmax, not wmax < 0.05),
+        mx = float(np.max(dl)); w = np.exp(dl - mx); lz = mx + math.log(float(w.mean())); q = w/w.sum(); ess, ess_ok = _ess_check(w); wmax = float(q.max())
+        halves = _halves_diff(dl, w, mx)
+        rng = np.random.default_rng(seed)
+        if n > 1:
+            bs = [_lme(dl[ix], w[ix], mx) for ix in (rng.integers(0, n, n) for _ in range(nboot))]
+            eb = float(np.std(bs, ddof=1))
+        else: eb = float('nan')
+    else: lz = eb = ess = wmax = halves = float('nan'); ess_ok = False
+    why = [x for x, c in (('log-likelihood differences that are not numbers', not fin), ('effective size %.0f < 100' % ess if (not math.isfinite(ess) or ess < ESS_MIN) else 'effective size < 100 (below 100 before rounding)', not ess_ok), ('largest normalised weight %.3f >= 0.05' % wmax, not wmax < 0.05),
                           ('halves differ by %.3f >= 0.05' % halves, not halves < 0.05), ('error %r is not a number' % eb, not math.isfinite(eb))) if c]
-    return dict(n=n, delta_ln_z=lz, delta_ln_z_err=eb, ess=ess, max_weight=wmax, halves_diff=halves, valid=not why, invalid_reasons=why,
+    return dict(n=n, delta_ln_z=lz, delta_ln_z_err=eb, ess=ess, ess_ok=bool(ess_ok), max_weight=wmax, halves_diff=halves, valid=not why, invalid_reasons=why,
                 method='ln mean exp(ln L_full - ln L_MB) over random posterior samples of the run; bootstrap error (%d resamples, seed %d)' % (nboot, seed))
 FLAT_SENSITIVITY = (0.133, 0.174533)
 def do_calibration(a, B, post, keys, n):
@@ -306,14 +341,31 @@ def do_gatecheck(a, B, post, keys, rawdirs, work, table):
             Hg = np.fft.rfft(hg)[ki]; rho2g = float(4*df*np.sum(np.abs(Hg)**2/S))
             out[ifo.name][s] = dict(centres=cen, frac_zeroed=fz, frac_taper_weighted=ft, gated_template_snr2=rho2g, loss_gated_template=1 - rho2g/rho2 if rho2 > 0 else 0.0)
             tot[s]['snr2'] += rho2; tot[s]['zero'] += fz*rho2; tot[s]['taper'] += ft*rho2; tot[s]['gated'] += rho2g
+        # every gate on its own (same gate shape, same zeroed-fraction convention; reuses e, E, rho2 - no extra FFT; the totals above are unchanged and
+        # use the union of the gates, so the individual shares of overlapping gates add up to more than the total)
+        gsh = []
+        for cat, cs in (('glitch', GATES.get(ifo.name, [])), ('cat2', CAT2.get(ifo.name, []))):
+            for tc in cs:
+                i0 = max(int(np.searchsorted(t, tc - GH - GT)) - 1, 0); i1 = min(int(np.searchsorted(t, tc + GH + GT, side='right')) + 1, len(t)); tl, el = t[i0:i1], e[i0:i1]   # local slice (views) around this gate and its taper; outside it weight 1, not zeroed
+                wg1, zg1 = gate_weights(tl, [tc], GH, GT); fz1 = float(el[zg1].sum()/E) if E > 0 else 0.0; ft1 = float(np.sum((1 - wg1**2)*el)/E) if E > 0 else 0.0
+                gsh.append(dict(category=cat, centre=tc, frac_zeroed=fz1, frac_taper_weighted=ft1, snr2_zeroed=fz1*rho2, snr2_taper_weighted=ft1*rho2))
+        out[ifo.name]['gate_shares'] = gsh
         d = out[ifo.name]
         print('RESULT gate check %s: optimal SNR^2 %.3f | fraction inside the zeroed gates: glitch %.5f, CBC_CAT2 %.5f, all %.5f | all gates: taper-weighted %.5f, gated-template loss %.5f'
               % (ifo.name, rho2, d['glitch']['frac_zeroed'], d['cat2']['frac_zeroed'], d['all']['frac_zeroed'], d['all']['frac_taper_weighted'], d['all']['loss_gated_template']), flush=True)
+        for g1 in gsh:
+            print('RESULT gate share %s %s gate at %s: fraction of the detector SNR^2 inside the zeroed gate %.5f (SNR^2 %.3f), taper-weighted %.5f (this gate alone; totals above use the union)'
+                  % (ifo.name, g1['category'], _g(g1['centre']), g1['frac_zeroed'], g1['snr2_zeroed'], g1['frac_taper_weighted']), flush=True)
     if not tot['all']['snr2'] > 0: refuse('gate check: the signal has no SNR^2 at the point (cannot form shares)')
-    net = {s: dict(frac_zeroed=tot[s]['zero']/tot[s]['snr2'], frac_taper_weighted=tot[s]['taper']/tot[s]['snr2'], loss_gated_template=1 - tot[s]['gated']/tot[s]['snr2']) for s in SETS}; net['snr2'] = tot['all']['snr2']
+    net = {}
+    for s in SETS:
+        loss_s, exc_s = _gate_loss(tot[s]['snr2'], tot[s]['gated'])
+        net[s] = dict(frac_zeroed=tot[s]['zero']/tot[s]['snr2'], frac_taper_weighted=tot[s]['taper']/tot[s]['snr2'],
+                      snr2=tot[s]['snr2'], gated_template_snr2=tot[s]['gated'], loss_gated_template=loss_s, exceeds_1pct=exc_s)
+    net['snr2'] = tot['all']['snr2']
     print('RESULT gate check network %s: optimal SNR^2 %.3f (multibanded %.3f) | fraction inside the zeroed gates: glitch %.5f, CBC_CAT2 %.5f, all %.5f | all gates: taper-weighted %.5f, gated-template loss %.5f'
-          ' | glitch-gate loss of the signal %s%s' % (B['result']['label'], net['snr2'], snrs(B, p)[1], net['glitch']['frac_zeroed'], net['cat2']['frac_zeroed'], net['all']['frac_zeroed'], net['all']['frac_taper_weighted'],
-          net['all']['loss_gated_template'], _g(net['glitch']['loss_gated_template']), _bind(B)), flush=True)
+          ' | glitch-gate loss of the signal %s | glitch-gate power %s -> %s, > 1%%: %s%s' % (B['result']['label'], net['snr2'], snrs(B, p)[1], net['glitch']['frac_zeroed'], net['cat2']['frac_zeroed'], net['all']['frac_zeroed'], net['all']['frac_taper_weighted'],
+          net['all']['loss_gated_template'], _g(net['glitch']['loss_gated_template']), _g(net['glitch']['snr2']), _g(net['glitch']['gated_template_snr2']), net['glitch']['exceeds_1pct'], _bind(B)), flush=True)
     return dict(point_source=src, point=p, lnl_result=Lg, lnl_without_glitch_gates=Lu, detectors=out, network=net, gates=GATES, cat2_gates=CAT2, gate_half_width=GH, gate_taper=GT), None
 KAPPA_FILE = os.path.join(HERE, 'kappa_ht_ratio.json')
 def do_kappa(a, B, post, keys, n):
@@ -340,16 +392,15 @@ def do_kappa(a, B, post, keys, n):
         EP.KAPPA_SCALE = None; wg._cache['parameters'] = None
     o = np.array(out); chk = float(np.max(np.abs(o[:, 1] - o[:, 0])))
     if not chk < 1e-6: refuse('kappa: the likelihood without the scaling differs from the stored values by %.3e' % chk)
-    dl = o[:, 2] - o[:, 1]; ww = np.exp(dl - dl.max()); lz = float(np.log(np.mean(ww)) + dl.max()); se = float(np.std(ww)/np.sqrt(len(ww))/np.mean(ww)); ess = kish(dl)
-    wmax = float(ww.max()/ww.sum()); i1 = (np.arange(len(ww)) % 2) == 0
-    halves = abs(math.log(float(ww[i1].mean())) - math.log(float(ww[~i1].mean()))) if (i1.any() and (~i1).any()) else float('nan')
-    why = [x for x, c in (('effective size %.0f < 100' % ess, not ess >= 100), ('largest normalised weight %.3f >= 0.05' % wmax, not wmax < 0.05), ('halves differ by %.3f >= 0.05' % halves, not halves < 0.05)) if c]
+    dl = o[:, 2] - o[:, 1]; mx = float(dl.max()); ww = np.exp(dl - mx); lz = float(np.log(np.mean(ww)) + mx); se = float(np.std(ww)/np.sqrt(len(ww))/np.mean(ww)); ess, ess_ok = _ess_check(ww)
+    wmax = float(ww.max()/ww.sum()); halves = _halves_diff(dl, ww, mx)
+    why = [x for x, c in (('effective size %.0f < 100' % ess if (not math.isfinite(ess) or ess < ESS_MIN) else 'effective size < 100 (below 100 before rounding)', not ess_ok), ('largest normalised weight %.3f >= 0.05' % wmax, not wmax < 0.05), ('halves differ by %.3f >= 0.05' % halves, not halves < 0.05)) if c]
     print('RESULT kappa %s: %d random samples, ratio of %s (%s) | fit minus stored max |%.3e| | lnL change: mean %+.5f, sd %.5f, range %+.4f..%+.4f | Delta ln Z = %+.5f +- %.5f | ESS %.0f | share with Lambda > 1e8: %.3f'
           % (B['result']['label'], len(o), K['used'], os.path.basename(a.kappa_file or KAPPA_FILE), chk, dl.mean(), dl.std(), dl.min(), dl.max(), lz, se, ess, big/len(o)), flush=True)
-    print('RESULT quadrupole %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s -> %s%s' % (B['result']['label'], len(o), _sg(lz), _g(se), _g(ess), _g(wmax), _g(halves),
+    print('RESULT quadrupole %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s -> %s%s' % (B['result']['label'], len(o), _sg(lz), _g(se), _ess_txt(ess, ess_ok), _g(wmax), _g(halves),
           'VALID' if not why else 'NOT VALID', _bind(B)), flush=True)
     return dict(nkappa=int(len(o)), ratio_eos=K['used'], ratio_file=os.path.abspath(a.kappa_file or KAPPA_FILE), ratio_file_sha256=sha256_file(a.kappa_file or KAPPA_FILE), fit_minus_stored_max_abs=chk,
-                dlnl_mean=float(dl.mean()), dlnl_sd=float(dl.std()), dlnl_min=float(dl.min()), dlnl_max=float(dl.max()), delta_ln_z=lz, delta_ln_z_err=se, ess=ess, share_lambda_above_1e8=big/len(o), scale2_check=dict(lnl=q0, lnl_scale2=q2),
+                dlnl_mean=float(dl.mean()), dlnl_sd=float(dl.std()), dlnl_min=float(dl.min()), dlnl_max=float(dl.max()), delta_ln_z=lz, delta_ln_z_err=se, ess=ess, ess_ok=bool(ess_ok), share_lambda_above_1e8=big/len(o), scale2_check=dict(lnl=q0, lnl_scale2=q2),
                 wmax=wmax, halves_diff=halves, valid=not why, invalid_reasons=why,
                 method='kappa of each NS times the Hartle-Thorne/fit ratio at its Lambda (mean of the five injected EOSs); Delta ln Z = ln E_post[exp(lnL_HT - lnL_fit)]'), dict(idx=idx, lnl_stored=o[:, 0], lnl_fit=o[:, 1], lnl_ht=o[:, 2])
 ENDSIG = ('endsig_cut0.8', 'endsig_cut1.2', 'endsig_taper0.10', 'endsig_tidal6pn', 'endsig_fmax1024')
@@ -372,7 +423,7 @@ def do_endsig(a, B, post, keys, n, cname):
     for i in range(n):
         p = point(post, keys, i); like0.parameters.update(p); a0 = float(like0.log_likelihood_ratio()); like1.parameters.update(p); dl[i] = float(like1.log_likelihood_ratio()) - a0
     W = rw_stats(dl, seed=6)
-    print('RESULT %s %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s -> %s%s' % (cname, label, W['n'], _sg(W['delta_ln_z']), _g(W['delta_ln_z_err']), _g(W['ess']), _g(W['max_weight']), _g(W['halves_diff']),
+    print('RESULT %s %s: n %d | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s -> %s%s' % (cname, label, W['n'], _sg(W['delta_ln_z']), _g(W['delta_ln_z_err']), _ess_txt(W['ess'], W['ess_ok']), _g(W['max_weight']), _g(W['halves_diff']),
           'VALID' if W['valid'] else 'NOT VALID (%s): repeat the runs with the change (EP_CHANGE=%s)' % ('; '.join(W['invalid_reasons']), cname), _bind(B)), flush=True)
     return dict(W, check=cname, change_test=ctest, change_settings=R1.get('settings', {}).get('change'), method=W['method'].replace('ln L_full - ln L_MB', 'ln L_changed - ln L_run')), dict(dlnl=dl)
 def do_specscale(a, B, post, keys, n):
@@ -398,14 +449,12 @@ def do_specscale(a, B, post, keys, n):
     idx = np.random.default_rng(3).choice(n, size=a.npost, replace=False) if 0 < a.npost < n else np.arange(n); dl = []
     for i in idx:
         p = point(post, keys, i); B['like'].parameters.update(p); l1 = float(B['like'].log_likelihood_ratio()); like2.parameters.update(p); dl.append(float(like2.log_likelihood_ratio()) - l1)
-    dl = np.array(dl); mx = float(dl.max()); w = np.exp(dl - mx); lz = mx + math.log(float(w.mean())); q = w/w.sum(); ess = float(1/np.sum(q**2)); wmax = float(q.max())
-    i1 = (np.arange(len(w)) % 2) == 0; halves = abs(math.log(float(w[i1].mean())) - math.log(float(w[~i1].mean())))
-    rng = np.random.default_rng(4); bs = [mx + math.log(float(w[rng.integers(0, len(w), len(w))].mean())) for _ in range(400)]; eb = float(np.std(bs, ddof=1))
-    why = [x for x, c in (('effective size %.0f < 100' % ess, ess < 100), ('largest normalised weight %.3f >= 0.05' % wmax, wmax >= 0.05), ('halves differ by %.3f >= 0.05' % halves, halves >= 0.05)) if c]
+    dl = np.asarray(dl, float); S = rw_stats(dl, seed=4, nboot=400)
+    lz, eb, ess, ess_ok, wmax, halves, why = S['delta_ln_z'], S['delta_ln_z_err'], S['ess'], S['ess_ok'], S['max_weight'], S['halves_diff'], S['invalid_reasons']
     print('RESULT specscale %s: bands %s | delta ln Z = %s +- %s, ess %s, largest weight %s, halves %s -> %s%s' % (label, json.dumps({k: [[lo, hi, round(v, 4)] for lo, hi, v in x] for k, x in fac.items()}),
-          _sg(lz), _g(eb), _g(ess), _g(wmax), _g(halves), 'VALID' if not why else 'NOT VALID (%s): repeat the run with the rescaled spectra' % '; '.join(why), _bind(B)), flush=True)
+          _sg(lz), _g(eb), _ess_txt(ess, ess_ok), _g(wmax), _g(halves), 'VALID' if not why else 'NOT VALID (%s): repeat the run with the rescaled spectra' % '; '.join(why), _bind(B)), flush=True)
     shutil.rmtree(tmp, ignore_errors=True)
-    return dict(bands={k: [[lo, hi, v] for lo, hi, v in x] for k, x in fac.items()}, n=int(len(dl)), delta_ln_z=lz, delta_ln_z_err=eb, ess=ess, max_weight=wmax, halves_diff=halves, valid=not why, invalid_reasons=why), dict(dlnl=dl)
+    return dict(bands={k: [[lo, hi, v] for lo, hi, v in x] for k, x in fac.items()}, n=int(len(dl)), delta_ln_z=lz, delta_ln_z_err=eb, ess=ess, ess_ok=bool(ess_ok), max_weight=wmax, halves_diff=halves, valid=not why, invalid_reasons=why), dict(dlnl=dl)
 def main():
     ap = argparse.ArgumentParser(description='post checks of the event analysis (calibration sampled)'); ap.add_argument('check', choices=('calibration', 'restricted', 'gatecheck', 'rotation', 'rotation_bs', 'kappa', 'mbfull', 'specscale') + ENDSIG); ap.add_argument('result')
     ap.add_argument('--rawdirs', default=''); ap.add_argument('--work', default=''); ap.add_argument('--out', required=True); ap.add_argument('--table')

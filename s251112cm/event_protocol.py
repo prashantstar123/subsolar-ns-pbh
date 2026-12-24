@@ -35,7 +35,7 @@ EP_ENVELOPES, EP_GATES (0: without the glitch gates), EP_DMAX (distance bound, d
 reads kappa_ht_ratio.json beside this file), EP_INJ_PARAMS (validation injection), EP_NT_MODE, EP_NT_SEED and
 EP_NT_PARAMS (noise test). 'prepare' also reads EP_PSD_EXCLUDE and the injection settings; 'scan' and 'window' read
 EP_WINDOWS and EP_SELECTED (the outputs of 'windows' and 'scan'); 'mlpoint' reads EP_MLPOINT_MODEL (BH or NS).
-Walk test: at most 1 % of walks without an accepted step, at most 1 % cut short (at the limit of 500000 proposals with
+Walk test: at most 1 % of walks without an accepted step, at most 1 % cut short (at the limit of 5000000 proposals with
 fewer than 60 accepted steps), a 10th percentile of accepted steps over the second half of the run in time of at least
 30, and an attempt record that covers the run. A run that fails it is left out of every step.
 Every number of 'decide' and 'ntstat' comes from the shared module evidence_combine.py (checksum pinned). Every run
@@ -123,7 +123,9 @@ def _psd_load(rawdirs, det, event_t, start, dur, tmpdir):
             for nm in FLAGS: good &= ((dq >> bit[nm]) & 1).astype(bool) if nm in bit else False
             fin = np.isfinite(x.reshape(-1, FS)).all(axis=1); y = np.zeros_like(x); keep = np.zeros(r1 - r0, bool); I = slice(p0 - r0, p1 - r0)
             nnan += int((~fin)[I].sum()); nflag += int((fin & ~good)[I].sum())
-            for u0, u1 in _runs(fin):
+            sec = np.arange(r0, r1); off = (sec < start - PSD_MARGIN) | (sec >= start + dur + PSD_MARGIN)
+            if os.environ.get('EP_PSD_EXCLUDE', ''): xa, xb = (int(float(v)) for v in os.environ['EP_PSD_EXCLUDE'].split(',')); off &= ~((sec >= xa - PSD_MARGIN) & (sec < xb + PSD_MARGIN))
+            for u0, u1 in _runs(fin & good & off):
                 if u1 - u0 < PSD_MIN_RUN: nshort += int(min(u1, p1 - r0) - max(u0, p0 - r0)) if min(u1, p1 - r0) > max(u0, p0 - r0) else 0; continue
                 z = sosfiltfilt(sos, x[u0*FS:u1*FS]); ts = TimeSeries(z, t0=r0 + u0, sample_rate=FS)
                 G = [[float(g0), float(g1)] for g0, g1 in ts.find_gates(tzero=AUTOGATE['tzero'], threshold=AUTOGATE['threshold'], cluster_window=AUTOGATE['cluster_window'], whiten=AUTOGATE['whiten'])]
@@ -305,7 +307,8 @@ def psd_heldout(rawdirs, dets, event_t, start, dur, fmax, tmpdir, gate_finder=No
 PSD_RULE_HELDOUT = dict(method=': chosen on held-out off-source D-segments among A = FFT length D, B = 256 s, C = 256 s within 3600 s, '
                     'D = 128 s within 3600 s, E = 128 s (median Welch, stride half the FFT length, Tukey roll-off 0.4 s): the smallest largest |held-out mean '
                     'whitened power - 1| over detectors and bands from 60 Hz up, at least 128 averages; whitening alarm = held-out mean +- max(0.05, 3 sd), '
-                    'no detector dropped; alarmed bands and bands with width > 0.10 get the rescaled-spectrum analysis (post checks)')
+                    'no detector dropped; alarmed bands and bands with width > 0.10 get the rescaled-spectrum analysis (post checks); the loud glitches of these data are searched only in '
+                    'the seconds that are finite, pass the DATA, CBC_CAT1 and CBC_CAT2 checks and lie outside the analysed segment and the extra exclusion, each with its margin')
 PSD_RULE = dict(method='bilby_pipe: median Welch, FFT length = segment duration D (if fewer than %d segments: the largest power of two <= D with >= %d, '
                 'interpolated linearly to the 1/D grid), overlap %.1f, Tukey roll-off %.1f s, constant detrend, median bias correction' % (PSD_MIN_SEG, PSD_MIN_SEG, PSD_OVERLAP, PSD_ROLLOFF),
                 data='all clean data within +-%d s of the event: DATA, CBC_CAT1 and CBC_CAT2 pass, finite, outside [start - %d, start + D + %d), %d s from data edges, '
@@ -356,8 +359,12 @@ def nt_noise(det, od, START, DUR, NT):
 def nt_fp(a): return hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()[:16]
 INJ_SCHEMA = 'event_protocol validation injection 1'
 INJ_TABLE_MAX_NODES = 20001
-def inj_table(inj):
-    dm = max(300.0, 1.01*float(inj['luminosity_distance'])); return dm, min(int(np.ceil(round((dm - DMIN)/0.1, 6))) + 1, INJ_TABLE_MAX_NODES)
+def inj_table(inj, dmax=300.0):
+    dl = float(inj['luminosity_distance']); dmax = float(dmax)
+    if not (math.isfinite(dl) and dl >= DMIN): refuse('invalid injection luminosity_distance=%r (must be finite and >= %g Mpc)' % (inj.get('luminosity_distance'), DMIN))
+    if not (math.isfinite(dmax) and dmax > DMIN): refuse('invalid recovery distance bound dmax=%r (must be finite and > %g Mpc)' % (dmax, DMIN))
+    if dl <= dmax: return dmax, int(np.ceil(round((dmax - DMIN)/0.1, 6))) + 1
+    dm = 1.01*dl; return dm, min(int(np.ceil(round((dm - DMIN)/0.1, 6))) + 1, INJ_TABLE_MAX_NODES)
 def inj_settings(seg):
     pf = os.environ.get('EP_INJ_PARAMS', '')
     if not pf: return None
@@ -391,7 +398,7 @@ def cmd_prepare(rawdirs, work, event_t, dur, flo, tag):
     if files_for(rawdirs, 'K1'): print('K1: KAGRA files are present; KAGRA data are not used (Table II of the paper)', flush=True)
     PI = prep_injection(start, event_t); SIGP = None
     if PI:
-        SIGP = injection_signal(PI['inj'], PI['inj_model'], [d for d in ('H1', 'L1', 'V1') if files_for(rawdirs, d)], start, dur, flo, float(os.environ.get('EP_FMAX', 1600.0)), *inj_table(PI['inj']))
+        SIGP = injection_signal(PI['inj'], PI['inj_model'], [d for d in ('H1', 'L1', 'V1') if files_for(rawdirs, d)], start, dur, flo, float(os.environ.get('EP_FMAX', 1600.0)), *inj_table(PI['inj'], float(os.environ.get('EP_DMAX', 300.0))))
         info['injection'] = dict(kind=PI['kind'], model=PI['inj_model'], params_sha256=PI['params_sha256'], injection=PI['inj'], order='added to the strain before the high-pass, the gates and the window')
         print('INJECTION (%s, %s) added to the analysed segment before the gates are looked for' % (PI['kind'], PI['inj_model']), flush=True)
     seg_data = {}
@@ -814,7 +821,7 @@ def resolve(rawdirs, work, tag, model, chi, table=None):
                 settings=settings, inputs=inputs, label=label, model=model, table=table, CAL=CAL)
 def identity(R, nlive, npool, seed):
     import scipy, h5py, astropy, bilby, dynesty, lal, lalsimulation as ls
-    st = dict(R['settings'], sampler='dynesty', sample='acceptance-walk', naccept=60, maxmcmc=MAXMCMC, nlive=int(nlive), npool=int(npool), notch_list=notch_record(),
+    st = dict(R['settings'], sampler='dynesty', sample='acceptance-walk', naccept=60, maxmcmc=MAXMCMC, walks=WALKS_START, nlive=int(nlive), npool=int(npool), notch_list=notch_record(),
               check_point_delta_t=900, check_point_plot=False, seed=int(seed))
     ver = dict(python=sys.version.split()[0], numpy=np.__version__, scipy=scipy.__version__, h5py=h5py.__version__, astropy=astropy.__version__, bilby=bilby.__version__,
                dynesty=dynesty.__version__, lal=lal.__version__, lalsimulation=ls.__version__)
@@ -897,6 +904,25 @@ def specscale_factors(seg):
         rb = x.get('rescaled_spectrum_bands') or []
         if rb: bands = [tuple(b) for b in x['psd']['bands']]; fac[det] = [(lo, hi, float(x['rescale_factors'][bands.index(tuple(b))])) for b in rb for lo, hi in [b]]
     return fac
+def _check_inj_physical(inj, inj_model, TAB, WS):
+    req = ('chirp_mass', 'mass_ratio', 'chi_1', 'chi_2', 'luminosity_distance', 'theta_jn', 'psi', 'ra', 'dec', 'geocent_time', 'phase') + (('eos_index',) if inj_model == 'NS' else ())
+    for k in req:
+        if k not in inj: refuse('invalid injection: missing parameter %s' % k)
+        try: val = float(inj[k])
+        except (TypeError, ValueError): refuse('invalid injection parameter %s=%r' % (k, inj.get(k)))
+        if not math.isfinite(val): refuse('invalid injection parameter %s=%r' % (k, inj.get(k)))
+    mc, q, dl = float(inj['chirp_mass']), float(inj['mass_ratio']), float(inj['luminosity_distance'])
+    if not (mc > 0.0 and 0.125 <= q <= 1.0 and dl >= DMIN and abs(float(inj['chi_1'])) < 1.0 and abs(float(inj['chi_2'])) < 1.0):
+        refuse('invalid injection physical parameters (chirp_mass=%r, mass_ratio=%r, luminosity_distance=%r, chi_1=%r, chi_2=%r)' % (mc, q, dl, inj['chi_1'], inj['chi_2']))
+    if not (-math.pi/2 <= float(inj['dec']) <= math.pi/2 and 0.0 <= float(inj['theta_jn']) <= math.pi):
+        refuse('invalid injection angles (dec=%r, theta_jn=%r)' % (inj['dec'], inj['theta_jn']))
+    if inj_model == 'NS':
+        e = float(inj['eos_index'])
+        if not (0.0 <= e <= TAB.n()): refuse('invalid NS injection eos_index=%r outside [0, %d]' % (e, TAB.n()))
+        m1 = mc*(1.0 + q)**0.2/q**0.6; m2 = q*m1
+        z, s1, s2, l1, l2 = WS['ns_lambdas'](e, m1, m2, dl)
+        if not (math.isfinite(l1) and math.isfinite(l2)):
+            refuse('invalid NS injection outside the EOS mass domain (eos_index=%r, source masses %.4f, %.4f Msun, d_L=%g Mpc)' % (e, s1, s2, dl))
 def injection_signal(inj, inj_model, dets, START, DUR, FLO, FMAX, DMAX, NDL):
     import bilby
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import eos_indexed as EI
@@ -906,6 +932,7 @@ def injection_signal(inj, inj_model, dets, START, DUR, FLO, FMAX, DMAX, NDL):
         if not os.path.exists(tp) or _sha256(tp) != TABLE_NUC_SHA256: raise SystemExit('ERROR: the NS injection needs the nucleonic table beside the code: %s' % tp)
         TAB = EI.EOSTable(tp)
     WS = _wave_sources(inj_model, TAB, DMAX, NDL)
+    _check_inj_physical(inj, inj_model, TAB, WS)
     def band(h, frequency_array, m):
         out = {}
         for k in h: out[k] = np.zeros(len(frequency_array), complex); out[k][m] = h[k]
@@ -919,10 +946,15 @@ def injection_signal(inj, inj_model, dets, START, DUR, FLO, FMAX, DMAX, NDL):
     wg = bilby.gw.waveform_generator.WaveformGenerator(duration=DUR, sampling_frequency=FS_I, start_time=START, frequency_domain_source_model=(band_src_ns if inj_model == 'NS' else band_src_bh),
             parameter_conversion=lambda p: bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters(dict(p)), waveform_arguments=dict(waveform_approximant='TaylorF2', reference_frequency=FLO))
     pols = wg.frequency_domain_strain(dict(inj)); td, fd = {}, {}
+    if WS['GUARD'][0] > 0: refuse('invalid NS injection triggered the EOS mass-domain guard')
+    if not all(np.all(np.isfinite(pols[k])) for k in ('plus', 'cross')): refuse('invalid injection: non-finite waveform polarisations')
+    if max(float(np.max(np.abs(pols[k]))) for k in ('plus', 'cross')) <= 0.0: refuse('invalid injection: zero waveform polarisations')
     for det in dets:
         e = bilby.gw.detector.get_empty_interferometer(det); e.set_strain_data_from_zero_noise(sampling_frequency=FS_I, duration=DUR, start_time=START)
         e.minimum_frequency = FLO; e.maximum_frequency = FMAX
         fd[det] = e.get_detector_response(pols, dict(inj)); td[det] = bilby.core.utils.infft(fd[det], FS_I)
+    if not all(np.all(np.isfinite(fd[d])) and np.all(np.isfinite(td[d])) for d in dets): refuse('invalid injection: non-finite detector response')
+    if dets and max(float(np.max(np.abs(fd[d]))) for d in dets) <= 0.0: refuse('invalid injection: zero detector response across %s' % dets)
     return dict(td=td, fd=fd, pols=pols, wg=wg, model=inj_model, sources=WS)
 def build(rawdirs, work, tag, model, chi, table=None, R=None):
     import bilby, lal, lalsimulation as ls
@@ -935,7 +967,7 @@ def build(rawdirs, work, tag, model, chi, table=None, R=None):
     WS = _wave_sources(model, TAB, DMAX, R['NDL'], CHG)
     z_of_dl, ns_lambdas, f_isco, kappa, src, src_pbh, GUARD, _DL = (WS[k] for k in ('z_of_dl', 'ns_lambdas', 'f_isco', 'kappa', 'src', 'src_pbh', 'GUARD', 'DL'))
     INJ = R.get('NT') or R.get('INJ')
-    SIG = injection_signal(INJ['inj'], INJ['inj_model'], seg['used'], START, DUR, FLO, FMAX, *inj_table(INJ['inj'])) if INJ else None
+    SIG = injection_signal(INJ['inj'], INJ['inj_model'], seg['used'], START, DUR, FLO, FMAX, *inj_table(INJ['inj'], DMAX)) if INJ else None
     FAC = specscale_factors(seg) if CHG == 'specscale' else None
     ifos = bilby.gw.detector.InterferometerList([]); PARTS = {}
     for det in seg['used']:
@@ -995,9 +1027,28 @@ def build(rawdirs, work, tag, model, chi, table=None, R=None):
         inj = dict(INJ['inj']); conv = bilby.gw.conversion.convert_to_lal_binary_black_hole_parameters(dict(inj))[0]; fa = SIG['wg'].frequency_array; band = (fa >= FLO) & (fa <= FMAX); fb = fa[band]
         a = {k: conv[k] for k in ('mass_1', 'mass_2', 'luminosity_distance', 'a_1', 'tilt_1', 'phi_12', 'a_2', 'tilt_2', 'phi_jl', 'theta_jn', 'phase')}; wa = dict(frequencies=fb, waveform_approximant='TaylorF2', reference_frequency=FLO)
         same = 'not applicable (another recovery model)'; srd = None
-        def _rel(h1, h2): return max(float(np.max(np.abs(h1[k] - h2[k])))/max(float(np.max(np.abs(h2[k]))), 1e-300) for k in ('plus', 'cross'))
+        def _wf_norm(h):
+            if not all(np.all(np.isfinite(h[k])) for k in ('plus', 'cross')): return float('nan')
+            return max(float(np.max(np.abs(h[k]))) for k in ('plus', 'cross'))
+        def _rel(h1, h2):
+            n1, n2 = _wf_norm(h1), _wf_norm(h2)
+            if not (math.isfinite(n1) and math.isfinite(n2) and n1 > 0.0 and n2 > 0.0):
+                refuse('source comparison cannot be established on non-finite or zero waveforms (norms %r, %r)' % (n1, n2))
+            return max(float(np.max(np.abs(h1[k] - h2[k])))/max(float(np.max(np.abs(h2[k]))), 1e-300) for k in ('plus', 'cross'))
         if INJ['inj_model'] == model == 'BH': hb = SIG['sources']['src_pbh'](fb, **a, **wa); hr = src_pbh(fb, **a, **wa); srd = _rel(hb, hr)
-        elif INJ['inj_model'] == model == 'NS': hb = SIG['sources']['src'](fb, **a, eos_index=inj['eos_index'], **wa); hr = (WS['src'] if CHG is None else _wave_sources(model, TAB, DMAX, R['NDL'])['src'])(fb, **a, eos_index=inj['eos_index'], **wa); srd = _rel(hb, hr)
+        elif INJ['inj_model'] == model == 'NS':
+            g_inj0 = SIG['sources']['GUARD'][0]
+            hb = SIG['sources']['src'](fb, **a, eos_index=inj['eos_index'], **wa)
+            if SIG['sources']['GUARD'][0] != g_inj0: refuse('invalid NS injection triggered the EOS mass-domain guard in source comparison')
+            need_ext = float(inj['luminosity_distance']) > DMAX
+            if CHG is None and not need_ext: ws_rec = WS
+            else:
+                dm_r, ndl_r = inj_table(inj, DMAX) if need_ext else (DMAX, R['NDL'])
+                ws_rec = _wave_sources(model, TAB, dm_r, ndl_r)
+            g_rec0 = ws_rec['GUARD'][0]
+            hr = ws_rec['src'](fb, **a, eos_index=inj['eos_index'], **wa)
+            if ws_rec['GUARD'][0] != g_rec0: refuse('invalid NS injection triggered the recovery EOS mass-domain guard in source comparison')
+            srd = _rel(hb, hr)
         if srd is not None: same = bool(srd <= 1e-9)
         if same is False: raise SystemExit('ERROR: the injection source differs from the recovery source at the injection point (largest relative difference %.2e)' % srd)
         NTR = dict(inj=inj, band=band, noise=noise, signal=SIG['fd'], signal_gated=sigg, same=same, source_relative_difference=srd, sum_relative_difference=sumerr, model=INJ['inj_model'])
@@ -1017,9 +1068,13 @@ def build(rawdirs, work, tag, model, chi, table=None, R=None):
     R['z_of_dl'], R['DL'], R['guard'] = z_of_dl, _DL, GUARD
     if NTR and R.get('NT'): R['NT_CHECK'] = nt_checks(R, like, NTR, model)
     if NTR and R.get('INJ'):
-        sn = {i.name: float(np.sqrt(i.optimal_snr_squared(NTR['signal'][i.name]).real)) for i in ifos}; R['INJ_CHECK'] = dict(snr=sn, same=NTR['same'], sum_relative_difference=NTR['sum_relative_difference'])
+        sn2 = {i.name: float(i.optimal_snr_squared(NTR['signal'][i.name]).real) for i in ifos}
+        if not all(math.isfinite(v) and v >= 0.0 for v in sn2.values()): refuse('invalid validation injection: non-finite or negative optimal SNR^2 (%s)' % sn2)
+        net_sn2 = sum(sn2.values())
+        if not (math.isfinite(net_sn2) and net_sn2 > 0.0): refuse('invalid validation injection: zero network optimal SNR (%s)' % sn2)
+        sn = {k: math.sqrt(v) for k, v in sn2.items()}; R['INJ_CHECK'] = dict(snr=sn, same=NTR['same'], sum_relative_difference=NTR['sum_relative_difference'])
         print('VALIDATION INJECTION (%s, added before the gates): optimal SNR %s, network %.4f | source equal to the recovery source: %s | data = noise + signal through the same chain: %.1e'
-              % (NTR['model'], ' '.join('%s %.4f' % kv for kv in sn.items()), math.sqrt(sum(v*v for v in sn.values())), NTR['same'], NTR['sum_relative_difference']), flush=True)
+              % (NTR['model'], ' '.join('%s %.4f' % kv for kv in sn.items()), math.sqrt(net_sn2), NTR['same'], NTR['sum_relative_difference']), flush=True)
     return like, priors, R['label'], R
 
 import glob as _wa_glob, time as _wa_time
@@ -1032,7 +1087,9 @@ def _sample_logged(args):
     rec = np.array([(_wa_time.time(), w, a)], dtype=REC).tobytes()
     with open(os.path.join(_OUTDIR, 'walk_attempts_%d.bin' % os.getpid()), 'ab') as fh:
         if fh.write(rec) != len(rec): raise RuntimeError('walk recorder: incomplete attempt record written')
-    return ret
+    # evaluation_history (every likelihood call of the walk, about 1.9 KB per call) is not used here: dynesty 3.1.0 drops it in sampler._new_point (save_evaluation_history is false), but a walk that waits in the queue
+    # is written with it at every checkpoint. The walk returns without it; the walk record above and every other field are as they were.
+    return ret._replace(evaluation_history=[])
 def install(outdir):
     global _ORIG, _OUTDIR
     import bilby.core.sampler.dynesty3_utils as d3u
@@ -1042,7 +1099,8 @@ def install(outdir):
 def attempt_files(outdir):
     return sorted(_wa_glob.glob(os.path.join(outdir, 'walk_attempts_*.bin')))
 NACCEPT = 60
-WALK_GAP_MAX_S, WALK_SPAN_SLACK_S = 1800.0, 3600.0
+WALK_GAP_MAX_S, WALK_SPAN_SLACK_S = 14400.0, 14400.0      # a walk is recorded when it ends, and one walk of up to 5,000,000 steps can take hours
+SECOND_HALF_GAP_S = 1800.0      # in summary(): a distance above this between two neighbouring recorded walks counts as this long when the middle of the run is taken (a pause of hours would move the middle)
 def result_sampling_time(result_file):
     try:
         v = json.load(open(result_file)).get('sampling_time')
@@ -1061,12 +1119,14 @@ def summary(outdir, limit, sampling_time=None):
     except (OSError, ValueError) as e: return dict(available=False, error='unreadable attempt record: %s' % e)
     if len(r) == 0: return dict(available=False, error='empty attempt record')
     if not np.all(np.isfinite(r['t'])) or np.any(r['accept'] < 0) or np.any(r['walks'] < r['accept']): return dict(available=False, error='invalid attempt record')
-    r = r[np.argsort(r['t'])]; tmid = 0.5*(float(r['t'][0]) + float(r['t'][-1])); h = r[r['t'] >= tmid]
+    r = r[np.argsort(r['t'])]
+    tc = r['t'] - np.concatenate(([0.0], np.cumsum(np.maximum(np.diff(r['t']) - SECOND_HALF_GAP_S, 0.0))))      # t' = t minus the parts above SECOND_HALF_GAP_S of the distances before it (without such a distance t' = t)
+    tmid = 0.5*(float(tc[0]) + float(tc[-1])); h = r[tc >= tmid]
     return dict(available=True, attempts=int(len(r)), files=len(fs), share_zero_accepted=float(np.mean(r['accept'] == 0)),
                 share_at_walk_limit=float(np.mean(r['walks'] >= limit)), share_cut_short=float(np.mean((r['walks'] >= limit) & (r['accept'] < NACCEPT))),
                 n_cut_short=int(np.sum((r['walks'] >= limit) & (r['accept'] < NACCEPT))), walk_length_max=int(r['walks'].max()), walk_length_median_second_half=float(np.median(h['walks'])),
                 accepted_median_second_half=float(np.median(h['accept'])), accepted_p10_second_half=float(np.percentile(h['accept'], 10)), walk_limit=int(limit),
-                second_half='in time: attempts at or after the midpoint of the first and last recorded attempt', second_half_start_time=tmid, attempts_second_half=int(len(h)),
+                second_half='in time: attempts at or after the midpoint of the first and last recorded attempt, where every distance of more than %d s between two neighbouring recorded attempts counts as %d s' % (SECOND_HALF_GAP_S, SECOND_HALF_GAP_S), second_half_start_time=float(h['t'][0]), attempts_second_half=int(len(h)),
                 max_gap_s=(float(np.max(np.diff(r['t']))) if len(r) > 1 else 0.0), span_s=float(r['t'][-1] - r['t'][0]),
                 sampling_time_s=(float(sampling_time) if sampling_time is not None else None))
 WALK_LIMIT_MIN = 100000
@@ -1238,7 +1298,7 @@ def cmd_pe(rawdirs, work, tag, outdir, model, chi, nlive, npool, seed, table=Non
     config_check(outdir, label, cfg_path, cfg_text, True)
     install(os.path.join(outdir, label + '_walk_attempts'))
     from bilby.core.utils import random as brandom; brandom.seed(int(seed))
-    res = bilby.run_sampler(likelihood=like, priors=priors, sampler='dynesty', nlive=int(nlive), npool=int(npool), outdir=outdir, label=label, sample='acceptance-walk', naccept=60, maxmcmc=MAXMCMC,
+    res = bilby.run_sampler(likelihood=like, priors=priors, sampler='dynesty', nlive=int(nlive), npool=int(npool), outdir=outdir, label=label, sample='acceptance-walk', naccept=60, maxmcmc=MAXMCMC, walks=WALKS_START,
                             check_point_delta_t=900, check_point_plot=False, resume=True, seed=int(seed))
     print('RESULT %s: ln Z = %.3f +- %.3f, ln BF(signal/noise) = %.3f' % (label, res.log_evidence, res.log_evidence_err, res.log_bayes_factor), flush=True)
     try: _WALK = _walk_record_inline(outdir, label, maxmcmc=MAXMCMC)
@@ -1322,6 +1382,19 @@ def nt_checks(R, like, NTR, model):
     if bad: raise SystemExit('NT CHECK FAILED: ' + '; '.join(bad))
     print('NT CHECKS PASSED', flush=True)
     return dict(snr_bilby=snr_b, snr_lal=snr_l, rel=rel, lnl_mb=lmb, lnl_full=lphase, re_nh=nh.real, hh=hh, dF=dF, dT=dT, noise_fp=fpn)
+def _network_signal_ok(like, params):
+    like.parameters.update(params)
+    pols = like.waveform_generator.frequency_domain_strain(dict(params))
+    if not isinstance(pols, dict) or not all(k in pols for k in ('plus', 'cross')): return False, 0.0, 'waveform generator returned no plus/cross polarisations'
+    if not all(np.all(np.isfinite(pols[k])) for k in ('plus', 'cross')): return False, 0.0, 'non-finite waveform polarisations'
+    if max(float(np.max(np.abs(pols[k]))) for k in ('plus', 'cross')) <= 0.0: return False, 0.0, 'zero waveform polarisations'
+    tot = 0.0
+    for ifo in like.interferometers:
+        s2 = float(np.real(like.calculate_snrs(pols, ifo).optimal_snr_squared))
+        if not (math.isfinite(s2) and s2 >= 0.0): return False, 0.0, 'non-finite or negative optimal SNR^2 in %s (%r)' % (ifo.name, s2)
+        tot += s2
+    if not (math.isfinite(tot) and tot > 0.0): return False, 0.0, 'zero optimal network SNR^2 (%.6g)' % tot
+    return True, math.sqrt(tot), ''
 def cmd_mlpoint(rawdirs, work, tag, out, paths, nstart=40):
     from scipy.optimize import minimize
     if os.path.exists(out): raise SystemExit('ERROR: %s exists; the injection point is fixed' % out)
@@ -1343,23 +1416,68 @@ def cmd_mlpoint(rawdirs, work, tag, out, paths, nstart=40):
     S = []
     for p in paths:
         c = json.load(open(p))['posterior']['content']; S += [({k: float(c[k][i]) for k in keys}, float(c['log_likelihood'][i])) for i in range(len(c['log_likelihood']))]
-    S.sort(key=lambda x: -x[1]); starts = S[:int(nstart)]; lo = np.array([priors[k].minimum for k in keys]); hi = np.array([priors[k].maximum for k in keys])
+    S.sort(key=lambda x: -x[1]); starts = S[:int(nstart)]; lo = np.array([priors[k].minimum for k in keys], float); hi = np.array([priors[k].maximum for k in keys], float)
+    if not starts: refuse('mlpoint: posterior contains no samples')
+    PENALTY = 1e30
+    def admissible(x):
+        x = np.asarray(x, float)
+        if x.shape != lo.shape or not np.all(np.isfinite(x)) or np.any(x < lo) or np.any(x > hi): return False
+        cand = dict(zip(keys, [float(v) for v in x]), phase=0.0)
+        try: cv = float(priors.evaluate_constraints(cand))
+        except (ValueError, TypeError): return False
+        return math.isfinite(cv) and cv > 0.0
+    def eval_ll(x):
+        if not admissible(x): return None
+        g0 = R['guard'][0]
+        like.parameters.update(dict(zip(keys, [float(v) for v in x]), phase=0.0, **CAL0))
+        v = float(like.log_likelihood_ratio())
+        if R['guard'][0] != g0 or not math.isfinite(v): return None
+        return v
     def f(x):
-        if np.any(x < lo) or np.any(x > hi): return 1e30
-        like.parameters.update(dict(zip(keys, x), phase=0.0, **CAL0)); return -float(like.log_likelihood_ratio())
-    best = None; l0z = []
+        v = eval_ll(x)
+        return (-v) if v is not None else PENALTY
+    best = None; l0z = []; n_admissible_starts = 0; fail_msgs = []
     for p0, l0 in starts:
-        x0 = np.array([p0[k] for k in keys]); l0z.append(-f(x0)); r1 = minimize(f, x0, method='Nelder-Mead', options=dict(maxiter=1500, xatol=1e-7, fatol=1e-6)); r2 = minimize(f, r1.x, method='Nelder-Mead', options=dict(maxiter=1500, xatol=1e-8, fatol=1e-7))
-        if best is None or r2.fun < best[0]: best = (r2.fun, r2.x, l0)
+        x0 = np.array([p0[k] for k in keys], float)
+        v0 = eval_ll(x0)
+        if v0 is None: fail_msgs.append('inadmissible or non-finite start'); continue
+        n_admissible_starts += 1; l0z.append(v0)
+        r1 = minimize(f, x0, method='Nelder-Mead', options=dict(maxiter=1500, xatol=1e-7, fatol=1e-6))
+        x1 = r1.x if eval_ll(r1.x) is not None else x0
+        r2 = minimize(f, x1, method='Nelder-Mead', options=dict(maxiter=1500, xatol=1e-8, fatol=1e-7))
+        if not (bool(r2.success) and getattr(r2, 'status', 0) == 0):
+            fail_msgs.append('pass 2 did not converge: %s (nit=%s)' % (getattr(r2, 'message', 'unknown'), getattr(r2, 'nit', '?')))
+            continue
+        v2 = eval_ll(r2.x)
+        if v2 is None or not math.isfinite(float(r2.fun)) or abs((-v2) - float(r2.fun)) > 1e-6 * max(1.0, abs(v2)):
+            fail_msgs.append('final point failed admissibility or finite likelihood check')
+            continue
+        g0 = R['guard'][0]
+        sig_ok, _, sig_why = _network_signal_ok(like, dict(zip(keys, [float(v) for v in r2.x]), phase=0.0, **CAL0))
+        if not sig_ok or R['guard'][0] != g0:
+            fail_msgs.append('invalid or zero network signal (%s)' % (sig_why or 'EOS guard triggered'))
+            continue
+        if best is None or (-v2) < best[0]: best = (-v2, np.array(r2.x, float), l0, v2)
+    if n_admissible_starts == 0:
+        refuse('mlpoint: none of the %d starting posterior sample(s) satisfies the physical prior bounds and constraints with a finite likelihood' % len(starts))
+    if best is None:
+        refuse('mlpoint: optimisation did not converge to a finite admissible nonzero-signal optimum from any of %d admissible start(s) (%d total starts; last status: %s)' % (n_admissible_starts, len(starts), fail_msgs[-1] if fail_msgs else 'none'))
     pt = dict(zip(keys, [float(v) for v in best[1]]), phase=0.0)
+    v_chk = eval_ll(best[1])
+    if v_chk is None or abs(v_chk - best[3]) > 1e-6 * max(1.0, abs(best[3])):
+        refuse('mlpoint: final optimum failed pre-save physical prior admissibility or finite likelihood verification')
+    g0 = R['guard'][0]
+    sig_ok, _, sig_why = _network_signal_ok(like, dict(pt, **CAL0))
+    if not sig_ok or R['guard'][0] != g0:
+        refuse('mlpoint: final optimum produces an invalid or zero network signal (%s)' % (sig_why or 'EOS guard triggered'))
     J = dict(model=MM, spin_bound=0.05, table=(TABLE_NUC if MM == 'NS' else None), table_sha256=(TABLE_NUC_SHA256 if MM == 'NS' else None),
-             params=pt, log_likelihood_ratio=-best[0], best_start_log_likelihood=best[2], max_sample_log_likelihood=starts[0][1], nstart=len(starts), results=[os.path.basename(p) for p in paths],
-             label=label, onsource_start=int(R['START']), onsource_event_t=float(R['TRIG']), method='Nelder-Mead twice from the %d highest-likelihood posterior samples, inside the prior bounds' % len(starts),
+             params=pt, log_likelihood_ratio=float(v_chk), best_start_log_likelihood=best[2], max_sample_log_likelihood=starts[0][1], nstart=len(starts), results=[os.path.basename(p) for p in paths],
+             label=label, onsource_start=int(R['START']), onsource_event_t=float(R['TRIG']), method='Nelder-Mead twice from the %d highest-likelihood posterior samples, inside the prior bounds and constraints' % len(starts),
              calibration='every calibration parameter held at 0 (factor 1) in the optimisation; the injection carries no calibration error (r10)',
              max_start_log_likelihood_calibration0=float(max(l0z)))
-    with open(out, 'x') as fh: json.dump(J, fh, indent=1)
+    with open(out, 'x') as fh: json.dump(J, fh, indent=1, allow_nan=False)
     print('MLPOINT ln L %.4f at calibration 0 (largest start at calibration 0 %.4f; largest posterior sample %.4f and best start %.4f with their sampled calibration); written %s'
-          % (-best[0], max(l0z), starts[0][1], best[2], out), flush=True)
+          % (float(v_chk), max(l0z), starts[0][1], best[2], out), flush=True)
 def cmd_ntwindows(rawdirs, event_t, dur, dets):
     event_t, dur = float(event_t), int(dur); start = int(round(event_t + 2 - dur)); dets = dets.split(','); T_lo, T_hi = int(np.floor(event_t)) - PSD_SPAN, int(np.ceil(event_t)) + PSD_SPAN
     ok = {}
@@ -1391,11 +1509,14 @@ def cp_upper95(k, n):
     if k <= 0: return 1 - 0.05**(1.0/n)
     return float(beta.ppf(0.95, k + 1, n - k))
 def nt_runs(paths):
-    runs = {}
+    runs = {}; seen = set()
     for p in paths:
+        rp = os.path.realpath(p)
+        if rp in seen: continue
+        seen.add(rp)
         d = parse_label(json.load(open(p))['label']); m = re.search(r'_nt(gauss_s(\d+)|real_t(\d+)|zero)$', d['tag'].rsplit('_epf', 1)[0])
         if not m: refuse('%s is not a noise-test result (no _nt<kind> in its tag)' % p)
-        if m.group(1) != 'zero': runs.setdefault(m.group(1), {}).setdefault(d['chi'], []).append((d['seed'], p))
+        runs.setdefault(m.group(1), {}).setdefault(d['chi'], []).append((d['seed'], p))
     return runs
 def nt_pick(lst, walk_test):
     lst = sorted(lst); s0, p0 = lst[0]; rep = [p for s, p in lst[1:] if s == s0 + NT_REPEAT_OFFSET]
@@ -1409,30 +1530,44 @@ def cmd_ntrepeats(paths):
         for chi, lst in sorted(bychi.items()):
             lst = sorted(lst); s0, p0 = lst[0]
             if len(lst) == 1 and not walk_check_result(p0)[0]:
-                kind, r = key.split('_', 1)
-                print('NTREPEAT %s %s %s %g %d' % (key, kind, r[1:], chi, s0 + NT_REPEAT_OFFSET), flush=True)
+                if key == 'zero': kind, r = 'zero', '-'
+                else: kind, r = key.split('_', 1); r = r[1:]
+                print('NTREPEAT %s %s %s %g %d' % (key, kind, r, chi, s0 + NT_REPEAT_OFFSET), flush=True)
+def _nt_eval(key, bychi, walk_test, fixture_mode):
+    pick, used_rep, errs = {}, [], []
+    for chi in (0.9, 0.05):
+        if chi not in bychi: errs.append('no run of PBH |chi| <= %g' % chi)
+        else:
+            p, what = nt_pick(bychi[chi], walk_test)
+            if p is None: errs.append('PBH |chi| <= %g: %s' % (chi, what))
+            else:
+                pick[chi] = p
+                if what == 'repeat': used_rep.append('%s PBH |chi| <= %g' % (key, chi))
+    if errs: return None, '; '.join(errs), []
+    try:
+        H, info = load_results([pick[0.9], pick[0.05]], fixture_mode); ks = {info[k]['chi']: k for k in info}
+        v = float(pair_bf(H, ks[0.9], ks[0.05], fixture_mode)[0])
+        if not math.isfinite(v): raise ValueError('non-finite ln B_s')
+        return v, None, used_rep
+    except (SystemExit, Exception) as e:
+        return None, 'no valid value (%s)' % (str(e) or type(e).__name__)[:160], []
 def cmd_ntstat(obs, paths, fixture_mode=False, n_plan=None, walk_test=None):
-    obs = float(obs); N = int(n_plan if n_plan is not None else os.environ.get('EP_NT_N', NT_N_GAUSS))
+    try: obs = float(obs)
+    except (TypeError, ValueError): refuse('invalid observed ln B_s=%r (must be a finite number)' % (obs,))
+    if not math.isfinite(obs): refuse('invalid observed ln B_s=%r (must be finite)' % (obs,))
+    N = int(n_plan if n_plan is not None else os.environ.get('EP_NT_N', NT_N_GAUSS))
     walk_test = (not fixture_mode) if walk_test is None else bool(walk_test)
-    runs = nt_runs(paths); planned = ['gauss_s%d' % i for i in range(1, N + 1)]
+    runs = nt_runs(paths); zero_bychi = runs.pop('zero', None)
+    planned = ['gauss_s%d' % i for i in range(1, N + 1)]
     extra = sorted(k for k in runs if k.startswith('gauss') and k not in planned)
     if extra: refuse('Gaussian realisations outside the planned noise seeds 1..%d: %s' % (N, ', '.join(extra)))
     value, why, repeats = {}, {}, []
     for key, bychi in sorted(runs.items()):
-        pick = {}
-        for chi in (0.9, 0.05):
-            if chi not in bychi: why[key] = 'no run of PBH |chi| <= %g' % chi; break
-            p, what = nt_pick(bychi[chi], walk_test)
-            if p is None: why[key] = 'PBH |chi| <= %g: %s' % (chi, what); break
-            pick[chi] = p
-            if what == 'repeat': repeats.append('%s PBH |chi| <= %g' % (key, chi))
-        if key in why: continue
-        try:
-            H, info = load_results([pick[0.9], pick[0.05]], fixture_mode); ks = {info[k]['chi']: k for k in info}
-            v = float(pair_bf(H, ks[0.9], ks[0.05], fixture_mode)[0])
-            if not math.isfinite(v): raise ValueError('non-finite ln B_s')
-            value[key] = v
-        except (SystemExit, Exception) as e: why[key] = 'no valid value (%s)' % (str(e) or type(e).__name__)[:160]
+        v, w, rep = _nt_eval(key, bychi, walk_test, fixture_mode)
+        if w is not None: why[key] = w
+        else: value[key] = v; repeats.extend(rep)
+    if zero_bychi is None: zero_val, zero_why, zero_reps = None, 'no run', []
+    else: zero_val, zero_why, zero_reps = _nt_eval('zero', zero_bychi, walk_test, fixture_mode)
     for k in planned:
         if k not in value and k not in why: why[k] = 'no run'
     c = sum(1 for k in planned if k in value and value[k] >= obs); m = sum(1 for k in planned if k not in value)
@@ -1440,9 +1575,14 @@ def cmd_ntstat(obs, paths, fixture_mode=False, n_plan=None, walk_test=None):
     p_lo, p_hi = (c + 1)/(N + 1), (c + m + 1)/(N + 1); ul = cp_upper95(c + m, N)
     out = dict(observed_ln_bs=obs, n_gauss=N, denominator=N + 1, b=c, unresolved=m, p_mc_low=p_lo, p_mc=p_hi, upper_95=ul, upper_95_exceedances=c + m,
                unresolved_realisations={k: why[k] for k in planned if k not in value}, repeats_used=repeats, gauss={k: value[k] for k in planned if k in value},
-               n_real=len(real), b_real=cr, unresolved_real=mr, real={k: value.get(k) for k in real}, real_unresolved={k: why[k] for k in real if k not in value})
+               n_real=len(real), b_real=cr, unresolved_real=mr, real={k: value.get(k) for k in real}, real_unresolved={k: why[k] for k in real if k not in value},
+               zero_ln_bs=zero_val, zero_unresolved=zero_why, zero_repeats_used=zero_reps)
     for k in planned:
         if k not in value: print('NTSTAT unresolved %s: %s (counted both ways)' % (k, why[k]), flush=True)
+    if zero_val is not None:
+        print('NTSTAT zero reference: ln B_s = %.6f (not counted in Gaussian or real-window totals)%s' % (zero_val, ('; repeats used: ' + ', '.join(zero_reps)) if zero_reps else ''), flush=True)
+    else:
+        print('NTSTAT zero reference unresolved: %s (not counted in Gaussian or real-window totals)' % zero_why, flush=True)
     print('NTSTAT %d of %d Gaussian realisations reach ln B_s = %.3f and %d are unresolved (counted both ways): p_MC from (c+1)/(N+1) = %.4f to (c+m+1)/(N+1) = %.4f, '
           'quoted %.4f (the largest end); one-sided 95 %% upper limit with %d exceedances of %d: %.4f; real windows: %d of %d reach it, %d unresolved%s'
           % (c, N, obs, m, p_lo, p_hi, p_hi, c + m, N, ul, cr, len(real), mr, ('; repeats used: ' + ', '.join(repeats)) if repeats else ''), flush=True)
@@ -1622,8 +1762,9 @@ def combine(v):
 def refuse(msg):
     print('REFUSED: ' + msg, flush=True); raise SystemExit(2)
 DATA_KEYS = ('start', 'dur', 'trig', 'flo', 'fmax', 'fs', 'detectors', 'input_rate', 'decimation', 'transient_gates', 'cat2_gates', 'rolloff', 'highpass', 'psd_rule')
-MAXMCMC = 500000
-PRIOR_KEYS = ('notch_list', 'mc_lo', 'mc_hi', 'q_min', 'q_max', 'dmin', 'dmax', 'z_table', 'trig', 'time_prior', 'mass_prior', 'flo', 'fmax', 'fs', 'likelihood', 'sampler', 'sample', 'naccept', 'maxmcmc', 'nlive',
+MAXMCMC = 5000000      # longest walk in proposed steps; the article has 500000 (HOW_THE_RULES_ARE_CARRIED_OUT.md, Section 1)
+WALKS_START = 20000      # length of the first walks; the default of bilby is 100, and most walks of 100 steps accept no step
+PRIOR_KEYS = ('notch_list', 'mc_lo', 'mc_hi', 'q_min', 'q_max', 'dmin', 'dmax', 'z_table', 'trig', 'time_prior', 'mass_prior', 'flo', 'fmax', 'fs', 'likelihood', 'sampler', 'sample', 'naccept', 'maxmcmc', 'walks', 'nlive',
               'check_point_delta_t')
 def allow_cfg(recs, fixture_mode):
     return bool(fixture_mode)
@@ -1659,7 +1800,7 @@ def load_results(paths, fixture_mode=False):
             cal = st.get('calibration')
             if not (isinstance(cal, dict) and cal.get('sampled') is True): refuse('%s: the run did not fit the calibration uncertainty (no calibration settings in %s)' % (p, rec['config']))
             if cal.get('boundary') != 'none' or not (isinstance(st.get('maxmcmc'), int) and st['maxmcmc'] >= 100000):
-                refuse('%s: a run of r14 or older (calibration boundary %r, longest walk %r): the paper needs r15 runs (no boundary, walk limit 500000)' % (p, cal.get('boundary'), st.get('maxmcmc')))
+                refuse('%s: a run of r14 or older (calibration boundary %r, longest walk %r): the paper needs r15 runs (the runs of this analysis have no boundary and a walk limit of %d)' % (p, cal.get('boundary'), st.get('maxmcmc'), MAXMCMC))
             rec['prior'] = _canon(dict({k: st.get(k) for k in PRIOR_KEYS}, calibration=cal, calibration_envelope_sha256=inp.get('calibration_envelope_sha256')))
         info[d['key']] = d; H.setdefault(d['key'], []).append(rec); grp.setdefault((d['tag'], d['gated'], d['change']), []).append(rec)
     for k, v in H.items():
@@ -1711,14 +1852,20 @@ def cmd_decide(paths, ref=None, fixture_mode=False, refgiven=False):
     if chg: print('NOT USED HERE (%d run(s) repeated with the change of a check; they enter only the final decision): %s' % (len(chg), ', '.join(os.path.basename(p) for p in chg[:4])), flush=True); paths = [p for p in paths if p not in chg]
     if not paths: refuse('no result left for this decision')
     H, info = load_results(paths, fixture_mode); EC = _ec(); S = {}; NV = set(); FX = ' [FIXTURE MODE]' if fixture_mode else ''
-    for k, v in sorted(H.items()):
-        best = max(x['maxL'] for x in v); note = ''
+    H_KEYS0 = set(H)
+    for k in sorted(list(H)):
+        v = H[k]; note = ''
         if refgiven and ref is None and info[k]['model'] == 'BH' and info[k]['chi'] == 0.9: NV.add(k); note += '  NOT VALID: stage-1 reference missing (the outcome is inconclusive)'
         if ref is not None and info[k]['model'] == 'BH' and info[k]['chi'] == 0.9:
             bad = [x for x in v if x['maxL'] < ref - 1]; good = [x for x in v if x['maxL'] >= ref - 1]
             if bad: note += '  runs below the stage-1 reference %.2f minus 1 (replace each by a run with a new seed, at most twice): %s' % (ref, ', '.join(str(x['label']) for x in bad))
+            if not good:
+                H.pop(k); NV.add(k)
+                note += '  (0 valid runs)  NOT VALID: fewer than two runs reach the stage-1 reference minus 1 (if the replacements fail too, the outcome is inconclusive)'
+                print('%-100s repeats 0  ln Z_j none  combined n/a  max lnL none  FLAGS: none%s%s' % (k, note, FX))
+                continue
             if len(good) < 2: NV.add(k); note += '  NOT VALID: fewer than two runs reach the stage-1 reference minus 1 (if the replacements fail too, the outcome is inconclusive)'
-            if good and bad: v = good; H[k] = good; note += '  (combined from the %d valid runs only)' % len(v)
+            if bad: v = good; H[k] = good; note += '  (combined from the %d valid runs only)' % len(v)
         c = EC.combine_records(v, allow_missing_config=allow_cfg(v, fixture_mode), allow_missing_seed=False); st = hypothesis_status_full(v, c); unres, why = st['unresolved'], st['reasons']
         if len(v) > MAX_RUNS: refuse('hypothesis %s has %d runs: the extra seeds are added once, to four runs per hypothesis' % (k, len(v)))
         if unres: note += '  UNRESOLVED (%s): %s' % ('; '.join(why), UNRES_ACTION_DONE if extras_added(v) else UNRES_ACTION)
@@ -1728,7 +1875,7 @@ def cmd_decide(paths, ref=None, fixture_mode=False, refgiven=False):
         print('%-100s repeats %d  ln Z_j %s  combined %.3f +- %.3f (propagated %.3f, ln Z scatter %s, s_Z %s; quoted %s)  max lnL %s  FLAGS: %s%s%s' % (k, len(v), ' '.join('%.3f' % x['lnZ'] for x in v),
               c['log_evidence'], c['error'], c['propagated_error'], '%.3f' % c['scatter_lnZ_error'] if len(v) > 1 else 'n/a', '%.3f' % c['scatter_Z_error'] if len(v) > 1 else 'n/a',
               c['quoted'], ' '.join('%.2f' % x['maxL'] for x in v), ('; '.join(c['flags']) if c['flags'] else 'none'), note, FX))
-    NOB9 = bool(refgiven) and not any(info[k]['model'] == 'BH' and info[k]['chi'] == 0.9 for k in S)
+    NOB9 = bool(refgiven) and not any(info[k]['model'] == 'BH' and info[k]['chi'] == 0.9 for k in H_KEYS0)
     if NOB9: print('NOT VALID: no PBH |chi| <= 0.9 second-stage result among these results (the outcome is inconclusive)%s' % FX)
     light_report(H, info, FX)
     def same(a, b): return all(info[a][x] == info[b][x] for x in ('tag', 'gated', 'mc', 'dmax'))

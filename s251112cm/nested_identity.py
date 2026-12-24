@@ -68,6 +68,14 @@ def pair(wide, narrow, a_w, a_n, seed=1):
     base = dict(wide=wide, narrow=narrow, same_data_key=(W['key'] == N['key']))
     if not m > 0: return dict(base, evaluable=False, reason='no wide-run weight inside the narrow box', ess_reweighted=0.0)
     q = wr/m; ess = float(1.0/np.sum(q**2))
+    if abs(ess - ESS_MIN) <= 1e-9*ESS_MIN:
+        # Only within the roundoff band around the cut: evaluate (sum w r)^2/sum (w r)^2 exactly (rational arithmetic on the float
+        # inputs; the normalisation of w cancels). Outside the band ess is exactly the value computed above; nothing is relaxed.
+        from fractions import Fraction
+        ex = [Fraction(float(a_))*Fraction(float(b_)) for a_, b_ in zip(W['w'], r) if a_*b_ > 0]
+        ess = float(sum(ex)**2/sum(x*x for x in ex))
+        ess_ok = sum(ex)**2 >= Fraction(ESS_MIN)*sum(x*x for x in ex)
+    else: ess_ok = ess >= ESS_MIN
     rng = np.random.default_rng(seed); nn = len(w); bs = []
     for _ in range(B_BOOT):
         i = rng.integers(0, nn, nn); ww = W['w'][i]; bs.append(math.log(max(float(np.sum(ww*r[i]))/float(ww.sum()), 1e-300)))
@@ -76,22 +84,32 @@ def pair(wide, narrow, a_w, a_n, seed=1):
     zw, zn = jitter(W['logl'], W['nlive'], r)
     sj, sjw, sje = float(np.std(zn, ddof=1)), float(np.std(zw, ddof=1)), float(np.std(zn - zw, ddof=1))
     D = (N['lnz'] - W['lnz']) - math.log(m); e = math.sqrt(N['err']**2 + sj**2)
-    out = dict(base, evaluable=bool(ess >= ESS_MIN), D=D, err=e, pull=D/e, ln_identity=math.log(m), err_boot=eb, err_jitter_narrow_from_wide=sj, err_jitter_wide=sjw,
+    out = dict(base, evaluable=bool(ess_ok), D=D, err=e, pull=D/e, ln_identity=math.log(m), err_boot=eb, err_jitter_narrow_from_wide=sj, err_jitter_wide=sjw,
                err_jitter_lnE=sje, err_wide_dynesty=W['err'], err_narrow=N['err'], ess_reweighted=ess, max_weight_reweighted=float(q.max()), wide_weight_in_box=float(np.sum(w[r > 0])))
     if not out['evaluable']: out['reason'] = 'effective size %.0f of the reweighted wide samples < %g: this pair cannot test the identity' % (ess, ESS_MIN)
     return out
 
 def restricted(wide, a_w, a_n, seed=3):
     W = _load(wide); w = W['w']/W['w'].sum(); r = ratio(W, a_w, a_n); wr = w*r; m = float(np.sum(wr))
-    if not m > 0: return dict(ok=False, reason='no wide-run weight inside |chi_i| < %g' % a_n)
+    if not m > 0: return dict(ok=False, ess_ok=False, reason='no wide-run weight inside |chi_i| < %g' % a_n)
     q = wr/m; ess = float(1.0/np.sum(q**2)); qmax = float(q.max()); i1 = (np.arange(len(w)) % 2) == 0
+    if abs(ess - ESS_MIN) <= 1e-9*ESS_MIN:
+        # Only within the roundoff band around the cut: evaluate (sum w r)^2/sum (w r)^2 exactly (rational arithmetic on the float
+        # inputs; the normalisation of w cancels). Outside the band ess is exactly the value computed above; nothing is relaxed.
+        from fractions import Fraction
+        ex = [Fraction(float(a_))*Fraction(float(b_)) for a_, b_ in zip(W['w'], r) if a_ > 0 and b_ > 0]
+        s1 = sum(ex); s2 = sum(x*x for x in ex)
+        ess = float(s1*s1/s2)
+        ess_ok = s1*s1 >= Fraction(ESS_MIN)*s2
+    else: ess_ok = ess >= ESS_MIN
     m1 = float(np.sum(W['w'][i1]*r[i1])/np.sum(W['w'][i1])); m2 = float(np.sum(W['w'][~i1]*r[~i1])/np.sum(W['w'][~i1]))
     halves = abs(math.log(m1) - math.log(m2)) if (m1 > 0 and m2 > 0) else float('inf')
-    if W['logl'] is None or not W['nlive']: return dict(ok=False, reason='wide run without log-likelihoods or nlive', ess=ess)
+    if W['logl'] is None or not W['nlive']: return dict(ok=False, ess_ok=bool(ess_ok), reason='wide run without log-likelihoods or nlive', ess=ess)
     zw, zn = jitter(W['logl'], W['nlive'], r, seed=seed); sj = float(np.std(zn, ddof=1))
-    why = [x for x, c in (('effective size %.0f < 100' % ess, ess < ESS_MIN), ('largest normalised weight %.3f >= 0.05' % qmax, qmax >= 0.05), ('halves differ by %.3f >= 0.05' % halves, halves >= 0.05)) if c]
+    why = [x for x, c in (('effective size %.0f < 100' % ess if ess < ESS_MIN else 'effective size < 100 (below 100 before rounding)', not ess_ok),
+                          ('largest normalised weight %.3f >= 0.05' % qmax, qmax >= 0.05), ('halves differ by %.3f >= 0.05' % halves, halves >= 0.05)) if c]
     sje = float(np.std(zn - zw, ddof=1))
-    return dict(ok=not why, reason='; '.join(why) if why else 'valid', ln_Z=W['lnz'] + math.log(m), err=sj, ln_E=math.log(m), err_lnE=sje, ess=ess, max_weight=qmax, halves_diff=halves, err_wide_dynesty=W['err'])
+    return dict(ok=not why, ess_ok=bool(ess_ok), reason='; '.join(why) if why else 'valid', ln_Z=W['lnz'] + math.log(m), err=sj, ln_E=math.log(m), err_lnE=sje, ess=ess, max_weight=qmax, halves_diff=halves, err_wide_dynesty=W['err'])
 
 def gate(rows, alpha=0.05):
     from scipy.stats import norm, chi2
